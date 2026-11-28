@@ -40,6 +40,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <database/config/user.h>
 #include <session/logic.h>
 
+#include "database/styles.h"
+#include "html/text.h"
+
 
 TEST(notes, database_noteactions)
 {

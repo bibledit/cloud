@@ -23,6 +23,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <unittests/utilities.h>
 #include <filter/merge.h>
 #include <filter/url.h>
+#include <classes/merge.h>
 
 
 TEST (filter, merge)

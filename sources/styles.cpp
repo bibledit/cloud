@@ -21,6 +21,8 @@
 #include <filter/string.h>
 #include <filter/url.h>
 
+#include "filter/string.hpp"
+
 
 std::string sources_style_parse_create_c_comment (std::string key)
 {

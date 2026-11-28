@@ -19,6 +19,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #include <config/libraries.h>
 #ifdef HAVE_GTEST
+#include "html/text.h"
+#include "odf/text.h"
+#include "text/text.h"
+
 #include <gtest/gtest.h>
 #include <unittests/utilities.h>
 #include <database/config/bible.h>
@@ -28,6 +32,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <filter/string.h>
 #include <filter/diff.h>
 #include "usfm.h"
+#include "styles/logic.h"
 
 constexpr auto bible{"unittest"};
 

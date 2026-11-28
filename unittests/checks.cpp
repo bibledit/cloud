@@ -35,8 +35,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <checks/space.h>
 #include <checks/verses.h>
 
+#include "styles/logic.h"
 
-TEST (checks, database)
+
+TEST(checks, database)
 {
   {
     // Test optimize.

@@ -746,7 +746,7 @@ if (HAVE_LINUX)
             executable/client.cpp
     )
     set_target_properties(client PROPERTIES OUTPUT_NAME "bibledit")
-    target_link_libraries(client bibledit)
+    target_link_libraries(client PRIVATE bibledit)
 endif ()
 
 
@@ -876,12 +876,6 @@ find_package(ICU 60.0 COMPONENTS i18n uc)
 if (ICU_FOUND)
 	set(HAVE_ICU ON)
 	target_link_libraries(bibledit PUBLIC ICU::i18n ICU::uc)
-endif ()
-
-find_package(MbedTLS 3.0.0 CONFIG)
-if (MbedTLS_FOUND)
-	set(HAVE_LIBMBEDTLS ON)
-	target_link_libraries(bibledit PUBLIC MbedTLS::mbedtls MbedTLS::mbedx509 MbedTLS::mbedcrypto)
 endif ()
 
 pkg_check_modules(UTF8PROC IMPORTED_TARGET libutf8proc)

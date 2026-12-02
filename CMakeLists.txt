@@ -861,12 +861,7 @@ target_link_libraries(bibledit PUBLIC
 
 if (HAVE_CLOUD)
 	find_package(CURL 7.20.0 REQUIRED)
-	find_package(OpenSSL 1.1.1 REQUIRED)
-	target_link_libraries(bibledit PUBLIC
-		CURL::libcurl
-		OpenSSL::SSL
-		OpenSSL::Crypto
-	)
+	target_link_libraries(bibledit PUBLIC CURL::libcurl)
 endif ()
 
 find_package(LibXml2 2.9.0 REQUIRED)
@@ -876,6 +871,12 @@ find_package(ICU 60.0 COMPONENTS i18n uc)
 if (ICU_FOUND)
 	set(HAVE_ICU ON)
 	target_link_libraries(bibledit PUBLIC ICU::i18n ICU::uc)
+endif ()
+
+# Debian phases mbedTLS out -> Use OpenSSL.
+if (HAVE_CLOUD OR HAVE_LINUX)
+	find_package(OpenSSL 3.0.0 REQUIRED)
+	target_link_libraries(bibledit PUBLIC OpenSSL::SSL OpenSSL::Crypto)
 endif ()
 
 pkg_check_modules(UTF8PROC IMPORTED_TARGET libutf8proc)

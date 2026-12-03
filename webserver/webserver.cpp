@@ -47,7 +47,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #endif
 #ifdef HAVE_CLOUD
 #include <microhttpd.h>
+#include <openssl/pem.h>
+#include <openssl/x509.h>
+#include <openssl/x509_vfy.h>
+#include <openssl/err.h>
 #endif
+#include <memory>
 
 
 // Static check on required definitions, taken from the ssl_server.c example.
@@ -1144,6 +1149,62 @@ static void request_completed([[maybe_unused]] void* cls,
 }
 
 
+static bool validate_tls_certificates(const std::string& key, const std::string& certificate)
+{
+    using BioPtr = std::unique_ptr<BIO, decltype(&BIO_free)>;
+    using KeyPtr = std::unique_ptr<EVP_PKEY, decltype(&EVP_PKEY_free)>;
+    using CertPtr = std::unique_ptr<X509, decltype(&X509_free)>;
+
+    const BioPtr key_bio(BIO_new_mem_buf(key.data(), static_cast<int>(key.size())), BIO_free);
+    const BioPtr cert_bio(BIO_new_mem_buf(certificate.data(), static_cast<int>(certificate.size())), BIO_free);
+    if (not key_bio or not cert_bio)
+    {
+        database::logs::log("Cannot create OpenSSL BIO for secure web server certificates");
+        return false;
+    }
+
+    const KeyPtr key_ptr(PEM_read_bio_PrivateKey(key_bio.get(), nullptr, nullptr, nullptr), EVP_PKEY_free);
+    if (not key_ptr)
+    {
+        database::logs::log("Invalid secure web server private key PEM");
+        ERR_clear_error();
+        return false;
+    }
+
+    const CertPtr certificate_ptr(PEM_read_bio_X509(cert_bio.get(), nullptr, nullptr, nullptr), X509_free);
+    if (not certificate_ptr)
+    {
+        database::logs::log("Invalid secure web server certificate PEM");
+        ERR_clear_error();
+        return false;
+    }
+
+    // The private key must match the server certificate.
+    if (X509_check_private_key(certificate_ptr.get(), key_ptr.get()) != 1)
+    {
+        database::logs::log("Secure web server private key and certificate do not match");
+        ERR_clear_error();
+        return false;
+    }
+
+    // Certificate validity period: warnings only.
+    const int not_before = X509_cmp_current_time(X509_get0_notBefore(certificate_ptr.get()));
+    const int not_after = X509_cmp_current_time(X509_get0_notAfter(certificate_ptr.get()));
+    if (not_before == 0 || not_after == 0)
+    {
+        database::logs::log("Cannot determine secure web server certificate validity dates");
+    }
+    else
+    {
+        if (not_before > 0)
+            database::logs::log("Warning: The secure web server certificate is not yet valid");
+        if (not_after < 0)
+            database::logs::log("Warning: The secure web server certificate has expired");
+    }
+
+    return true;
+}
+
 
 #endif
 
@@ -1210,6 +1271,15 @@ void start_secure_web_server() // Todo
         database::logs::log("Cannot read", server_certificate_path, "so not running secure server");
         return;
     }
+
+    // Validate PEM encoding and private key/certificate match.
+    // Expiration and trust problems are warnings.
+    if (not validate_tls_certificates(server_key, server_certificate))
+    {
+        database::logs::log("Invalid TLS certificates, so not running secure server");
+        return;
+    }
+
 
     micro_httpd = MHD_start_daemon(flags, port,
                                    &accept_policy, accept_policy_cls,

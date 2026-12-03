@@ -879,6 +879,11 @@ if (HAVE_CLOUD OR HAVE_LINUX)
 	target_link_libraries(bibledit PUBLIC OpenSSL::SSL OpenSSL::Crypto)
 endif ()
 
+if (HAVE_CLOUD)
+	pkg_check_modules(MICROHTTPD REQUIRED IMPORTED_TARGET libmicrohttpd)
+	target_link_libraries(bibledit PUBLIC PkgConfig::MICROHTTPD)
+endif ()
+
 pkg_check_modules(UTF8PROC IMPORTED_TARGET libutf8proc)
 if (UTF8PROC_FOUND)
 	set(HAVE_UTF8PROC ON)

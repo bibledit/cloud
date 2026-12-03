@@ -322,7 +322,7 @@ static void webserver_process_request (const int conn_fd, const std::string clie
 
 #ifndef HAVE_WINDOWS
 // This http server uses BSD sockets.
-void http_server()
+void plain_web_server()
 {
     bool listener_healthy{true};
 
@@ -871,7 +871,7 @@ void http_server()
 }
 
 
-void https_server()
+void secure_web_server_mbedtls()
 {
     // On clients, don't run the secure web server.
     // It is not possible to get a https certificate for https://localhost anyway.
@@ -1077,6 +1077,19 @@ void https_server()
     mbedtls_entropy_free(&entropy);
     mbedtls_psa_crypto_free();
 }
+
+
+void start_secure_web_server() // Todo
+{
+
+}
+
+
+void stop_secure_web_server() // Todo
+{
+
+}
+
 
 
 // Storage for the worker threads

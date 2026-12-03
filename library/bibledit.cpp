@@ -224,10 +224,10 @@ void bibledit_start_library()
     tasks::tasks_logic_start_thread_pool(config::logic::maximum_simultaneous_background_tasks());
 
     // Run the plain web server in a thread.
-    plain_web_server_thread_ptr = new std::thread(http_server);
+    plain_web_server_thread_ptr = new std::thread(plain_web_server);
 
     // Run the secure web server in a thread.
-    secure_web_server_thread_ptr = new std::thread(https_server);
+    secure_web_server_thread_ptr = new std::thread(secure_web_server_mbedtls);
 
     // Run the timers in a thread.
     timer_thread_ptr = new std::thread(timer_index);

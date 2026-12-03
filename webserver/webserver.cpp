@@ -45,6 +45,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #ifdef HAVE_WINDOWS
 #include <io.h>
 #endif
+#ifdef HAVE_CLOUD
+#include <microhttpd.h>
+#endif
 
 
 // Static check on required definitions, taken from the ssl_server.c example.
@@ -96,6 +99,10 @@ static_assert (false, "MBEDTLS_X509_REMOVE_INFO should not be defined");
 #elif MBEDTLS_VERSION_MAJOR == 3
 #else
 static_assert (false, "MbedTLS version other than 2 or 3");
+#endif
+
+#ifdef HAVE_CLOUD
+static MHD_Daemon* micro_httpd{nullptr};
 #endif
 
 
@@ -1079,15 +1086,122 @@ void secure_web_server_mbedtls()
 }
 
 
+#ifdef HAVE_CLOUD
+
+// Called for each new connection before it is accepted, with the client's address.
+// May handle IP allow lists, deny lists, or simple connection limits.
+static MHD_Result accept_policy([[maybe_unused]] void* cls, [[maybe_unused]] const sockaddr* addr, [[maybe_unused]] socklen_t addrlen) // Todo implement.
+{
+    // Return MHD_YES to accept the connection, MHD_NO to drop it.
+    return MHD_YES;
+}
+
+// Called for every request.
+static MHD_Result request_handler(void* /*cls*/, MHD_Connection* connection,
+                                           const char* url, const char* method, const char* /*version*/,
+                                           const char* /*upload_data*/, size_t* /*upload_data_size*/,
+                                           void** /*con_cls*/)
+{
+    // Only GET is supported, reply 405 to anything else.
+    const bool is_get = (std::strcmp(method, MHD_HTTP_METHOD_GET) == 0);
+
+    const std::string body = is_get ? std::string("Hello! You requested: ") + url + "\n"
+                                    : "Method not allowed\n";
+    const unsigned int status = is_get ? MHD_HTTP_OK : MHD_HTTP_METHOD_NOT_ALLOWED;
+
+    // MHD_RESPMEM_MUST_COPY: libmicrohttpd copies the buffer, so 'body' may go out of scope.
+    MHD_Response* response = MHD_create_response_from_buffer(body.size(), const_cast<char*>(body.data()),
+                                                             MHD_RESPMEM_MUST_COPY);
+    if (not response)
+        return MHD_NO;
+    // text/plain, so the URL is never interpreted as HTML.
+    MHD_add_response_header(response, MHD_HTTP_HEADER_CONTENT_TYPE, "text/plain; charset=utf-8");
+    if (not is_get)
+        MHD_add_response_header(response, MHD_HTTP_HEADER_ALLOW, "GET");
+
+    const MHD_Result result = MHD_queue_response(connection, status, response);
+    MHD_destroy_response(response);
+    return result;
+}
+
+
+static void request_completed([[maybe_unused]] void* cls,
+                              [[maybe_unused]] MHD_Connection* connection,
+                              [[maybe_unused]] void** con_cls,
+                              [[maybe_unused]] MHD_RequestTerminationCode toe) // Todo use this for the post processor.
+{
+    const auto *data = static_cast<std::string *>(*con_cls);
+
+    if (data == nullptr)
+        return;
+
+    // Optional: log why the request terminated.
+    // toe contains the termination reason.
+
+    delete data;
+
+    *con_cls = nullptr;
+}
+
+#endif
+
+
 void start_secure_web_server() // Todo
 {
+#ifdef HAVE_CLOUD
 
+    // Daemon might already run...
+    if (micro_httpd)
+        return;
+
+    constexpr unsigned int flags = MHD_NO_FLAG
+        | MHD_USE_INTERNAL_POLLING_THREAD
+        | MHD_USE_DUAL_STACK // Both IPv4 and IPv6.
+#ifdef __linux__
+        | MHD_USE_EPOLL // The epoll suits many connections on Linux.
+#endif
+    ;
+    const auto port = static_cast<unsigned short>(filter::string::convert_to_int(config::logic::https_network_port())) + 1; // Todo just now, fix later.
+    if (port < 1024)
+    {
+        database::logs::log("Secure web server port number", port, "is too low");
+        return;
+    }
+    constexpr unsigned int thread_count {4};
+    // Pass as first parameter to the callback. Pass state, e.g. pointer to block list.
+    void * accept_policy_cls {nullptr};
+    // Pass as first parameter to the request handler.
+    void* request_handler_cls {nullptr};
+    micro_httpd = MHD_start_daemon(flags, port,
+                                   &accept_policy, accept_policy_cls,
+                                   &request_handler, request_handler_cls,
+                                   MHD_OPTION_CONNECTION_TIMEOUT, 60u, // Idle timeout in seconds.
+                                   MHD_OPTION_THREAD_POOL_SIZE, thread_count, // Worker threads.
+                                   MHD_OPTION_CONNECTION_LIMIT, 200u, // Maximum simultaneous connections.
+                                   MHD_OPTION_NOTIFY_COMPLETED, &request_completed, nullptr, // Callback + its cls.
+                                   // MHD_OPTION_HTTPS_MEM_KEY, key_pem, // TLS private key (PEM string).
+                                   // MHD_OPTION_HTTPS_MEM_CERT, cert_pem, // TLS certificate (PEM string).
+                                   MHD_OPTION_END);
+    if (not micro_httpd)
+    {
+        database::logs::log("Failed to start secure web server:", strerror(errno));
+        return;
+    }
+
+    std::cout << "Secure web server listening on port " << port << std::endl;
+#endif
 }
 
 
 void stop_secure_web_server() // Todo
 {
+#ifdef HAVE_CLOUD
+    // Daemon might not run...
+    if (not micro_httpd)
+        return;
 
+    micro_httpd = nullptr;
+#endif
 }
 
 

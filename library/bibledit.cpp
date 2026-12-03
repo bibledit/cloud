@@ -229,6 +229,9 @@ void bibledit_start_library()
     // Run the secure web server in a thread.
     secure_web_server_thread_ptr = new std::thread(secure_web_server_mbedtls);
 
+    // Start the micro http daemon.
+    start_secure_web_server();
+
     // Run the timers in a thread.
     timer_thread_ptr = new std::thread(timer_index);
 
@@ -371,6 +374,7 @@ void bibledit_stop_library()
     plain_web_server_thread_ptr->join();
     secure_web_server_thread_ptr->join();
     timer_thread_ptr->join();
+    stop_secure_web_server();
 
     // Clear memory.
     delete plain_web_server_thread_ptr;

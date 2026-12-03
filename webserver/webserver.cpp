@@ -1143,6 +1143,8 @@ static void request_completed([[maybe_unused]] void* cls,
     *con_cls = nullptr;
 }
 
+
+
 #endif
 
 
@@ -1154,24 +1156,61 @@ void start_secure_web_server() // Todo
     if (micro_httpd)
         return;
 
+// #define DEBUG 1
     constexpr unsigned int flags = MHD_NO_FLAG
-        | MHD_USE_INTERNAL_POLLING_THREAD
-        | MHD_USE_DUAL_STACK // Both IPv4 and IPv6.
+            | MHD_USE_INTERNAL_POLLING_THREAD
+            | MHD_USE_DUAL_STACK // Both IPv4 and IPv6.
+#ifdef DEBUG
+            | MHD_USE_DEBUG
+#endif
 #ifdef __linux__
         | MHD_USE_EPOLL // The epoll suits many connections on Linux.
 #endif
-    ;
-    const auto port = static_cast<unsigned short>(filter::string::convert_to_int(config::logic::https_network_port())) + 1; // Todo just now, fix later.
+    | MHD_USE_TLS
+        ;
+
+    const uint16_t port = static_cast<decltype(port)>(filter::string::convert_to_int(config::logic::https_network_port())) + 1; // Todo just now, fix later.
     if (port < 1024)
     {
         database::logs::log("Secure web server port number", port, "is too low");
         return;
     }
+
     constexpr unsigned int thread_count {4};
+
     // Pass as first parameter to the callback. Pass state, e.g. pointer to block list.
     void * accept_policy_cls {nullptr};
+
     // Pass as first parameter to the request handler.
     void* request_handler_cls {nullptr};
+
+    // Check whether all the certificates are there and can be read.
+    // If not, log some feedback and don't run the secure web server. // Todo reduce to two to simplify stuff.
+    const std::string server_key_path{config::logic::server_key_path(false)};
+    if (server_key_path.empty())
+    {
+        database::logs::log("Cannot find server private key in", config::logic::server_key_path(true), "so not running secure server");
+        return;
+    }
+    const static std::string server_key = filter_url_file_get_contents(server_key_path);
+    if (server_key.empty())
+    {
+        database::logs::log("Cannot read", server_key_path, "so not running secure server");
+        return;
+    }
+    const std::string server_certificate_path{config::logic::server_certificate_path(false)};
+    if (server_certificate_path.empty())
+    {
+        database::logs::log("Cannot find server certificate in", config::logic::server_certificate_path(true), "so not running secure server");
+        return;
+    }
+    const static std::string server_certificate = filter_url_file_get_contents(server_certificate_path);
+    if (server_certificate.empty())
+    {
+        database::logs::log("Cannot read", server_certificate_path, "so not running secure server");
+        return;
+    }
+
     micro_httpd = MHD_start_daemon(flags, port,
                                    &accept_policy, accept_policy_cls,
                                    &request_handler, request_handler_cls,
@@ -1179,8 +1218,8 @@ void start_secure_web_server() // Todo
                                    MHD_OPTION_THREAD_POOL_SIZE, thread_count, // Worker threads.
                                    MHD_OPTION_CONNECTION_LIMIT, 200u, // Maximum simultaneous connections.
                                    MHD_OPTION_NOTIFY_COMPLETED, &request_completed, nullptr, // Callback + its cls.
-                                   // MHD_OPTION_HTTPS_MEM_KEY, key_pem, // TLS private key (PEM string).
-                                   // MHD_OPTION_HTTPS_MEM_CERT, cert_pem, // TLS certificate (PEM string).
+                                   MHD_OPTION_HTTPS_MEM_KEY, server_key.c_str(), // TLS private key.
+                                   MHD_OPTION_HTTPS_MEM_CERT, server_certificate.c_str(), // TLS certificate.
                                    MHD_OPTION_END);
     if (not micro_httpd)
     {

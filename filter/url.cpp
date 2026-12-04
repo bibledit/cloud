@@ -180,7 +180,7 @@ void redirect_browser(Webserver_Request& webserver_request, const std::string& u
     if (webserver_request.query.contains("topbar") or webserver_request.post_count("topbar"))
         location = filter_url_build_http_query(location, {{"topbar", "0"}});
 
-    webserver_request.header = {"Location", location};
+    webserver_request.header = {http::Location, location};
     webserver_request.response_code = 302;
 }
 
@@ -1572,8 +1572,8 @@ std::string filter_url_http_request_mbed(std::string url, std::string& error,
     // Send the request.
     if (connection_healthy)
     {
-        std::string request = GET;
-        if (!post.empty()) request = POST;
+        std::string request = http::GET;
+        if (!post.empty()) request = http::POST;
         request.append(" ");
         request.append(url);
         request.append(" ");

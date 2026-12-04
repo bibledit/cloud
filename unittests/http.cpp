@@ -58,8 +58,8 @@ TEST(http, parse_post)
 
     // Test POST data of type application/x-www-form-urlencoded.
     for (const std::string& content_type : {
-             std::string(application_x_www_form_urlencoded),
-             std::string(application_x_www_form_urlencoded) + "; charset=UTF-8",
+             std::string(http::application_x_www_form_urlencoded),
+             std::string(http::application_x_www_form_urlencoded) + "; charset=UTF-8",
          })
     {
         Webserver_Request webserver_request{};
@@ -111,7 +111,7 @@ TEST(http, parse_post)
     // Test POSTed content type of text/plain.
     {
         Webserver_Request webserver_request{};
-        webserver_request.content_type = text_plain;
+        webserver_request.content_type = http::text_plain;
 
         {
             const std::string posted{"key=value\r\n"};
@@ -175,7 +175,7 @@ TEST(http, parse_post)
     {
         const std::string test_path{"unittests/tests/"};
         const std::string boundary{"----WebKitFormBoundary1234abcd"};
-        const std::string content_type = std::string(multipart_form_data) + "; boundary=" + boundary;
+        const std::string content_type = std::string(http::multipart_form_data) + "; boundary=" + boundary;
         {
             // Test a single-file upload.
             {
@@ -362,8 +362,16 @@ TEST(http, parse_header)
 TEST(http, constants)
 {
 #ifdef HAVE_CLOUD
-    EXPECT_EQ (GET, MHD_HTTP_METHOD_GET);
-    EXPECT_EQ (POST, MHD_HTTP_METHOD_POST);
+    EXPECT_EQ (http::GET, MHD_HTTP_METHOD_GET);
+    EXPECT_EQ (http::POST, MHD_HTTP_METHOD_POST);
+    EXPECT_EQ (http::Location, MHD_HTTP_HEADER_LOCATION);
+    EXPECT_EQ (http::Accept_Ranges, MHD_HTTP_HEADER_ACCEPT_RANGES);
+    EXPECT_EQ (http::Content_Length, MHD_HTTP_HEADER_CONTENT_LENGTH);
+    EXPECT_EQ (http::Content_Type, MHD_HTTP_HEADER_CONTENT_TYPE);
+    EXPECT_EQ (http::Cache_Control, MHD_HTTP_HEADER_CACHE_CONTROL);
+    EXPECT_EQ (http::ETag, MHD_HTTP_HEADER_ETAG);
+    EXPECT_EQ (http::Set_Cookie, MHD_HTTP_HEADER_SET_COOKIE);
+
 #endif
 }
 

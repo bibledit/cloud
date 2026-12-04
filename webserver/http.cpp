@@ -61,7 +61,7 @@ bool http_parse_header(std::string header, Webserver_Request& webserver_request)
     header = filter::string::trim(header);
 
     // Handle the request line.
-    if (header.starts_with(GET) or header.starts_with(POST))
+    if (header.starts_with(http::GET) or header.starts_with(http::POST))
     {
         if (const std::vector<std::string> parts = filter::string::explode(header, ' '); parts.size() >= 3)
         {
@@ -153,7 +153,7 @@ void http_parse_header (const std::string_view key, const std::string_view value
 void http_process_request_line(const std::string_view method, const std::string_view url,
                                [[maybe_unused]] std::string_view version, Webserver_Request& webserver_request)
 {
-    webserver_request.is_post = (method == POST);
+    webserver_request.is_post = (method == http::POST);
 
     webserver_request.get = url;
 
@@ -276,14 +276,14 @@ void http_assemble_response(Webserver_Request& webserver_request,
     };
     if (not mhd_headers)
         response.push_back("HTTP/1.1 " + http_response_code_fragment);
-    add_header_fn("Accept-Ranges", "bytes");
+    add_header_fn(http::Accept_Ranges, "bytes");
     if (not mhd_headers)
-        response.push_back("Content-Length: " + std::to_string(get_content_length()));
-    add_header_fn("Content-Type", get_content_type());
+        add_header_fn(http::Content_Length, std::to_string(get_content_length()));
+    add_header_fn(http::Content_Type, get_content_type());
     if (not webserver_request.etag.empty())
     {
-        add_header_fn("Cache-Control", "max-age=120");
-        add_header_fn("ETag", webserver_request.etag);
+        add_header_fn(http::Cache_Control, "max-age=120");
+        add_header_fn(http::ETag, webserver_request.etag);
     }
     if (webserver_request.session_identifier.empty() or webserver_request.resend_cookie)
     {
@@ -344,7 +344,7 @@ void http_assemble_response(Webserver_Request& webserver_request,
         std::string cookie = "Session=" + identifier + "; Path=/; Max-Age=2678400; HttpOnly";
         if (webserver_request.secure)
             cookie.append("; SameSite=None; Secure");
-        add_header_fn("Set-Cookie", cookie);
+        add_header_fn(http::Set_Cookie, cookie);
     }
     if (webserver_request.header)
         add_header_fn(webserver_request.header.value().first, webserver_request.header.value().second);
@@ -472,22 +472,22 @@ static void http_parse_post_standard (std::string content, Webserver_Request& we
 {
   // Read and parse the POST data.
   try {
-    if (webserver_request.content_type.find(application_x_www_form_urlencoded) != std::string::npos) {
+    if (webserver_request.content_type.find(http::application_x_www_form_urlencoded) != std::string::npos) {
       webserver_request.post = parse_application_x_www_form_urlencoded(content);
       return;
     }
-    if (webserver_request.content_type == text_plain) {
+    if (webserver_request.content_type == http::text_plain) {
       webserver_request.post = parse_text_plain(content);
       return;
     }
-    if (webserver_request.content_type.find(multipart_form_data) != std::string::npos) {
+    if (webserver_request.content_type.find(http::multipart_form_data) != std::string::npos) {
       parse_multipart_form_data(content, webserver_request.post);
       return;
     }
     throw std::runtime_error("Cannot parse content type " + webserver_request.content_type);
   }
   catch (const std::exception& exception) {
-    database::logs::log("POST parsing error:", exception.what());
+    database::logs::log(http::POST, "parsing error:", exception.what());
   }
 }
 

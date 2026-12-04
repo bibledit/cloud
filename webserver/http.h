@@ -23,11 +23,21 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <string_view>
 class Webserver_Request;
 
+namespace http {
 constexpr const char* GET {"GET"};
 constexpr const char* POST {"POST"};
 constexpr const char* application_x_www_form_urlencoded {"application/x-www-form-urlencoded"};
 constexpr const char* text_plain {"text/plain"};
 constexpr const char* multipart_form_data {"multipart/form-data"};
+constexpr const char* Location {"Location"};
+constexpr const char* Accept_Ranges {"Accept-Ranges"};
+constexpr const char* Content_Length {"Content-Length"};
+constexpr const char* Content_Type {"Content-Type"};
+constexpr const char* Cache_Control {"Cache-Control"};
+constexpr const char* ETag {"ETag"};
+constexpr const char* Set_Cookie {"Set-Cookie"};
+
+}
 
 bool http_parse_header (std::string header, Webserver_Request& webserver_request);
 void http_parse_header (std::string_view key, std::string_view value, Webserver_Request& webserver_request);

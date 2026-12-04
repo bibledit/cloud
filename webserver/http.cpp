@@ -61,7 +61,7 @@ bool http_parse_header(std::string header, Webserver_Request& webserver_request)
     header = filter::string::trim(header);
 
     // Handle the request line.
-    if (header.starts_with("GET") or header.starts_with("POST"))
+    if (header.starts_with(GET) or header.starts_with(POST))
     {
         if (const std::vector<std::string> parts = filter::string::explode(header, ' '); parts.size() >= 3)
         {
@@ -93,7 +93,7 @@ bool http_parse_header(std::string header, Webserver_Request& webserver_request)
 }
 
 
-void http_parse_header (std::string_view key, std::string_view value, Webserver_Request& webserver_request) // Todo
+void http_parse_header (std::string_view key, const std::string_view value, Webserver_Request& webserver_request)
 {
     // Extract the User-Agent from a header like this:
     // User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/38.0.2125.104 Safari/537.36
@@ -111,7 +111,7 @@ void http_parse_header (std::string_view key, std::string_view value, Webserver_
     // Host: localhost:8080
     // Host: <empty>
     if (key == "Host")
-        webserver_request.host = http_parse_host(std::string(value)); // Todo make this more efficient.
+        webserver_request.host = http_parse_host(value);
 
     // Extract the Content-Type from a header like this:
     // Content-Type: application/x-www-form-urlencoded
@@ -120,7 +120,7 @@ void http_parse_header (std::string_view key, std::string_view value, Webserver_
 
     // Extract the Content-Length from a header.
     if (key == "Content-Length")
-        webserver_request.content_length = filter::string::convert_to_int(std::string(value)); // Todo make this more efficient.
+        webserver_request.content_length = filter::string::convert_to_int(value);
 
     // Extract the ETag from a header.
     if (key == "If-None-Match")
@@ -151,9 +151,9 @@ void http_parse_header (std::string_view key, std::string_view value, Webserver_
 // GET /css/stylesheet.css?1.0.1 HTTP/1.1
 // POST /session/login?request= HTTP/1.1
 void http_process_request_line(const std::string_view method, const std::string_view url,
-                               [[maybe_unused]] std::string_view version, Webserver_Request& webserver_request) // Todo write it.
+                               [[maybe_unused]] std::string_view version, Webserver_Request& webserver_request)
 {
-    webserver_request.is_post = (method == "POST");
+    webserver_request.is_post = (method == POST);
 
     webserver_request.get = url;
 
@@ -184,7 +184,6 @@ void http_process_request_line(const std::string_view method, const std::string_
                 // Handle normal situation: Both key and value are given.
                 if (key_value.size() == 2)
                     value = filter_url_url_decode(key_value.back());
-                // Todo Testing this well working here.
                 webserver_request.query.insert_or_assign(std::move(key_value.front()), std::move(value));
             }
         }
@@ -381,25 +380,18 @@ void http_stream_file (Webserver_Request& webserver_request, bool enable_cache)
 // localhost:8080
 // [::1]:8080
 // [fe80::601:25ff:fe07:6801]:8080
-std::string http_parse_host (const std::string& line)
+std::string http_parse_host(std::string_view line)
 {
-  std::string host{};
-
-  size_t ipv6_opener = line.find ("[");
-  size_t ipv6_closer = line.find ("]");
-  if ((ipv6_opener != std::string::npos) && (ipv6_closer != std::string::npos)) {
-    // Square brackets? That's IPv6.
-    host = line.substr (0, ++ipv6_closer);
-  } else {
-    // IPv4.
-    host = line;
-    size_t pos = line.find (":");
-    if (pos != std::string::npos) {
-      host = host.substr (0, pos);
+    const auto ipv6_opener = line.find('[');
+    const auto ipv6_closer = line.find(']');
+    if (ipv6_opener != std::string_view::npos and ipv6_closer != std::string_view::npos)
+    {
+        // Square brackets? That's IPv6. Keep the brackets, drop the port.
+        return std::string{line.substr(0, ipv6_closer + 1)};
     }
-  }
 
-  return host;
+    // IPv4 or host name: Drop the port, if any.
+    return std::string{line.substr(0, line.find(':'))};
 }
 
 

@@ -35,4 +35,4 @@ void http_process_request_line (std::string_view method, std::string_view url, s
 void http_parse_post (std::string content, Webserver_Request& webserver_request);
 void http_assemble_response (Webserver_Request& webserver_request);
 void http_stream_file (Webserver_Request& webserver_request, bool enable_cache);
-std::string http_parse_host (const std::string & line);
+std::string http_parse_host (std::string_view line);

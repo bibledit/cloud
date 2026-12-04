@@ -1153,7 +1153,7 @@ static bool validate_tls_certificates(const std::string& key, const std::string&
 
 // Called for each new connection before it is accepted, with the client's address.
 // May handle IP allow lists, deny lists, or simple connection limits.
-static MHD_Result accept_policy([[maybe_unused]] void* cls, [[maybe_unused]] const sockaddr* addr, [[maybe_unused]] socklen_t addrlen) // Todo implement.
+static MHD_Result accept_policy([[maybe_unused]] void* cls, [[maybe_unused]] const sockaddr* addr, [[maybe_unused]] socklen_t addrlen)
 {
     // Return MHD_YES to accept the connection, MHD_NO to drop it.
     return MHD_YES;
@@ -1466,7 +1466,7 @@ void start_secure_web_server()
     // Todo | MHD_USE_TLS
         ;
 
-    const uint16_t port = static_cast<decltype(port)>(filter::string::convert_to_int(config::logic::https_network_port())) + 1; // Todo just now, fix later.
+    const uint16_t port = static_cast<decltype(port)>(filter::string::convert_to_int(config::logic::https_network_port())) + 1; // Todo +1 just now, fix later.
     if (port < 1024)
     {
         database::logs::log("Secure web server port number", port, "is too low");

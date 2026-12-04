@@ -43,6 +43,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include "mbedtls/error.h"
 #include "mbedtls/net_sockets.h"
 #include "mbedtls/ssl.h"
+#include "webserver/http.h"
 #pragma GCC diagnostic pop
 #ifdef HAVE_WINDOWS
 #pragma comment(lib, "bcrypt.lib")
@@ -1573,8 +1574,8 @@ std::string filter_url_http_request_mbed(std::string url, std::string& error,
     // Send the request.
     if (connection_healthy)
     {
-        std::string request = "GET";
-        if (!post.empty()) request = "POST";
+        std::string request = GET;
+        if (!post.empty()) request = POST;
         request.append(" ");
         request.append(url);
         request.append(" ");

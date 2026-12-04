@@ -53,7 +53,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <openssl/err.h>
 #endif
 #include <memory>
-
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
 // Static check on required definitions, taken from the ssl_server.c example.
 #ifndef MBEDTLS_BIGNUM_C
@@ -1401,17 +1403,29 @@ static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* co
 
 
 
-    // Only GET is supported, reply 405 to anything else.
-//    const bool is_get = (std::strcmp(method, MHD_HTTP_METHOD_GET) == 0);
 
-    // const std::string body = is_get ? std::string("Hello! You requested: ") + url + "\n"
-    //                                 : "Method not allowed\n";
-    // const unsigned int status = is_get ? MHD_HTTP_OK : MHD_HTTP_METHOD_NOT_ALLOWED;
-
-    // MHD_RESPMEM_MUST_COPY: libmicrohttpd copies the buffer, so 'body' may go out of scope.
-    MHD_Response* response = MHD_create_response_from_buffer(request.reply.size(),
-                                                             request.reply.data(),
-                                                             MHD_RESPMEM_MUST_COPY);
+    MHD_Response* response{nullptr};
+    if (request.stream_file.empty())
+    {
+        // The response contains the generated data.
+        // Let the micro HTTP daemon copy the buffer, so 'body' may go out of scope.
+        response = MHD_create_response_from_buffer(request.reply.size(), request.reply.data(), MHD_RESPMEM_MUST_COPY);
+    } else
+    {
+        // Streaming a file.
+        const int fd = open(request.stream_file.c_str(), O_RDONLY | O_CLOEXEC);
+        if (fd < 0)
+            return MHD_NO; // Or queue a 404 response.
+        struct stat st{};
+        if (fstat(fd, &st) != 0 or not S_ISREG(st.st_mode))
+        {
+            close(fd);
+            return MHD_NO;
+        }
+        response = MHD_create_response_from_fd64(static_cast<uint64_t>(st.st_size), fd);
+        if (not response)
+            close(fd); // MHD only takes ownership of the descriptor on success.
+    }
     if (not response)
         return MHD_NO;
     std::ranges::for_each(mhd_headers, [response](const auto& key_value)

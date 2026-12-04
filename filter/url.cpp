@@ -967,7 +967,7 @@ std::string filter_url_http_post(const std::string& url, [[maybe_unused]] std::s
             curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &http_code);
             if (http_code != 200)
             {
-                error.append("Server response " + filter_url_http_response_code_text(static_cast<int>(http_code)));
+                error.append("Server response " + filter_url_http_response_code_text(static_cast<unsigned int>(http_code)));
             }
         }
         else
@@ -983,7 +983,7 @@ std::string filter_url_http_post(const std::string& url, [[maybe_unused]] std::s
 }
 
 
-std::string filter_url_http_response_code_text(int code)
+std::string filter_url_http_response_code_text(unsigned int code)
 {
     std::string text = std::to_string(code);
     text.append(" ");

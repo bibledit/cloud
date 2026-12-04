@@ -72,7 +72,7 @@ public:
     // Body to be sent back to the browser.
     std::string reply{};
     // Response code to be sent to the browser.
-    int response_code{200};
+    unsigned response_code{200};
     // The requested file's size for browser caching.
     std::string etag{};
     // The content type of the response.

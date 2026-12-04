@@ -1208,14 +1208,13 @@ static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* co
                                   [[maybe_unused]] const char* upload_data, [[maybe_unused]] size_t* upload_data_size,
                                   [[maybe_unused]] void** con_cls)
 {
-    // The environment for this request.
-    // It gets passed around from function to function during the entire request.
+    // The live object for this request. Enables parallel requests.
     Webserver_Request request{};
 
-    // This is the secure http server.
+    // This is the secure web server.
     request.secure = true;
 
-    // The gathered HTTP headers for the micro http daemon.
+    // Will contain the HTTP headers from the micro HTTP daemon.
     std::vector<std::pair<std::string,std::string>> mhd_headers{};
 
     try
@@ -1233,7 +1232,7 @@ static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* co
             MHD_get_connection_values(connection, MHD_HEADER_KIND, &header_iterator, &request);
         }
 
-        /* Todo: Do the POST still.
+        /* Todo: Do the POST handler.
         if (request.is_post)
         {
             // In the case of a POST request, more data follows:
@@ -1272,123 +1271,6 @@ static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* co
         // Assemble response.
         bootstrap_index(request);
         http_assemble_response(request, &mhd_headers);
-
-
-  /*
-
-
-
-            // Write the response to the browser.
-            const char* output = request.reply.c_str();
-            const auto* buf = reinterpret_cast<const unsigned char*>(output);
-            // The C function strlen () fails on null characters in the reply, so take string::size()
-            size_t len = request.reply.size();
-            while (connection_healthy && len > 0)
-            {
-                // Function
-                // int ret = mbedtls_ssl_write (&ssl, buf, len)
-                // will do partial writes in some cases.
-                // If the return value is non-negative but less than length,
-                // the function must be called again with updated arguments:
-                // buf + ret, len - ret
-                // until it returns a value equal to the last 'len' argument.
-                ret = mbedtls_ssl_write(&ssl, buf, len);
-                if (ret > 0)
-                {
-                    buf += ret;
-                    len -= static_cast<size_t>(ret);
-                }
-                else
-                {
-                    // When it returns MBEDTLS_ERR_SSL_WANT_WRITE/READ,
-                    // it must be called later with the *same* arguments,
-                    // until it returns a positive value.
-                    if (ret == MBEDTLS_ERR_SSL_WANT_READ) continue;
-                    if (ret == MBEDTLS_ERR_SSL_WANT_WRITE) continue;
-                    filter_url_display_mbed_tls_error(ret, nullptr, true, request.remote_address);
-                    connection_healthy = false;
-                }
-            }
-
-            // When streaming a file, copy file contents straight from disk to the network file descriptor.
-            // Do not load the entire file into memory.
-            // This enables large file transfers on low-memory devices.
-            if (!request.stream_file.empty())
-            {
-                int filefd =
-#ifdef HAVE_WINDOWS
-                    _open
-#else
-                    open
-#endif
-                    (request.stream_file.c_str(), O_RDONLY);
-                unsigned char buffer[1024];
-                int bytecount;
-                do
-                {
-                    bytecount = static_cast<int>(
-#ifdef HAVE_WINDOWS
-                        _read
-#else
-                        read
-#endif
-                        (filefd, buffer, 1024));
-                    int remaining_length = bytecount;
-                    const auto* buffer_ptr = reinterpret_cast<const unsigned char*>(&buffer);
-                    while (connection_healthy && remaining_length > 0)
-                    {
-                        // Function
-                        // int ret = mbedtls_ssl_write (&ssl, buf, len)
-                        // will do partial writes in some cases.
-                        // If the return value is non-negative but less than length,
-                        // the function must be called again with updated arguments:
-                        // buf + ret, len - ret
-                        // until it returns a value equal to the last 'len' argument.
-                        ret = mbedtls_ssl_write(&ssl, buffer_ptr, static_cast<size_t>(remaining_length));
-                        if (ret > 0)
-                        {
-                            buffer_ptr += ret;
-                            remaining_length -= ret;
-                        }
-                        else
-                        {
-                            // When it returns MBEDTLS_ERR_SSL_WANT_WRITE/READ,
-                            // it must be called later with the *same* arguments,
-                            // until it returns a positive value.
-                            if (ret == MBEDTLS_ERR_SSL_WANT_READ) continue;
-                            if (ret == MBEDTLS_ERR_SSL_WANT_WRITE) continue;
-                            filter_url_display_mbed_tls_error(ret, nullptr, true, request.remote_address);
-                            connection_healthy = false;
-                        }
-                    }
-                }
-                while (bytecount > 0);
-#ifdef HAVE_WINDOWS
-                _close
-#else
-                close
-#endif
-                    (filefd);
-            }
-
-            // Close SSL/TLS connection.
-            if (connection_healthy)
-            {
-                while ((ret = mbedtls_ssl_close_notify(&ssl)) < 0)
-                {
-                    if (ret == MBEDTLS_ERR_SSL_WANT_READ) continue;
-                    if (ret == MBEDTLS_ERR_SSL_WANT_WRITE) continue;
-                    filter_url_display_mbed_tls_error(ret, nullptr, true, request.remote_address);
-                    connection_healthy = false;
-                    break;
-                }
-            }
-        }
-
-}
-*/
-
-
     }
     catch (const std::exception& e)
     {
@@ -1399,12 +1281,7 @@ static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* co
         database::logs::log("Secure web server general internal error");
     }
 
-
-
-
-
-
-    MHD_Response* response{nullptr};
+    MHD_Response* response;
     if (request.stream_file.empty())
     {
         // The response contains the generated data.
@@ -1412,7 +1289,9 @@ static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* co
         response = MHD_create_response_from_buffer(request.reply.size(), request.reply.data(), MHD_RESPMEM_MUST_COPY);
     } else
     {
-        // Streaming a file.
+        // Streaming a file copies file data straight from disk to the network file descriptor.
+        // It does not load the file into memory.
+        // This enables large file transfers on low-memory devices.
         const int fd = open(request.stream_file.c_str(), O_RDONLY | O_CLOEXEC);
         if (fd < 0)
             return MHD_NO; // Or queue a 404 response.
@@ -1428,11 +1307,15 @@ static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* co
     }
     if (not response)
         return MHD_NO;
-    std::ranges::for_each(mhd_headers, [response](const auto& key_value)
+    try
     {
-        MHD_add_response_header(response, key_value.first.c_str(), key_value.second.c_str());
-    });
-    const MHD_Result result = MHD_queue_response(connection, static_cast<unsigned>(request.response_code), response);
+        std::ranges::for_each(mhd_headers, [response](const auto& key_value)
+        {
+            MHD_add_response_header(response, key_value.first.c_str(), key_value.second.c_str());
+        });
+    }
+    catch (...) { }
+    const MHD_Result result = MHD_queue_response(connection, request.response_code, response);
     MHD_destroy_response(response);
     return result;
 }

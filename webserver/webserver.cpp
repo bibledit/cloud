@@ -1213,6 +1213,9 @@ static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* co
     // This is the secure http server.
     request.secure = true;
 
+    // The gathered HTTP headers for the micro http daemon.
+    std::vector<std::pair<std::string,std::string>> mhd_headers{};
+
     try
     {
         // Store the client address.
@@ -1266,7 +1269,7 @@ static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* co
 
         // Assemble response.
         bootstrap_index(request);
-        http_assemble_response(request);
+        http_assemble_response(request, &mhd_headers);
 
 
   /*
@@ -1411,12 +1414,10 @@ static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* co
                                                              MHD_RESPMEM_MUST_COPY);
     if (not response)
         return MHD_NO;
-
-    // // text/plain, so the URL is never interpreted as HTML.
-    // MHD_add_response_header(response, MHD_HTTP_HEADER_CONTENT_TYPE, "text/plain; charset=utf-8");
-    // if (not is_get)
-    //     MHD_add_response_header(response, MHD_HTTP_HEADER_ALLOW, "GET");
-
+    std::ranges::for_each(mhd_headers, [response](const auto& key_value)
+    {
+        MHD_add_response_header(response, key_value.first.c_str(), key_value.second.c_str());
+    });
     const MHD_Result result = MHD_queue_response(connection, static_cast<unsigned>(request.response_code), response);
     MHD_destroy_response(response);
     return result;

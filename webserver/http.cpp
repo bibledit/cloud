@@ -93,7 +93,7 @@ bool http_parse_header(std::string header, Webserver_Request& webserver_request)
 }
 
 
-void http_parse_header (std::string_view key, const std::string_view value, Webserver_Request& webserver_request)
+void http_parse_header (const std::string_view key, const std::string_view value, Webserver_Request& webserver_request)
 {
     // Extract the User-Agent from a header like this:
     // User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/38.0.2125.104 Safari/537.36
@@ -211,139 +211,177 @@ void http_parse_post (std::string content, Webserver_Request& webserver_request)
 }
 
 
-/*
-The function assembles the response to be given to the browser.
-code: an integer response code, normally this is 200.
-header: An extra header to be sent with the response. May be empty.
-contents: the response body to be sent.
-The function inserts the correct headers,
-and creates the entire result to be sent back to the browser.
-*/
-void http_assemble_response (Webserver_Request& webserver_request)
+// The function assembles the response to be given to the browser.
+// code: an integer response code, normally this is 200.
+// header: An extra header to be sent with the response. May be empty.
+// contents: the response body to be sent.
+// The function inserts the correct headers,
+// and creates the entire result to be sent to the browser.
+// In case parameter mhd_headers is given, instead of adding the headers to the response body,
+// it now adds the relevant headers for the micro http daemon.
+void http_assemble_response(Webserver_Request& webserver_request,
+                            std::vector<std::pair<std::string, std::string>>* mhd_headers)
 {
-  std::ostringstream length{};
-  if (webserver_request.stream_file.empty()) {
-    // Serving data: Take the length from the size of the reply.
-    length << webserver_request.reply.size ();
-  } else {
-    // Streaming a file: Take the file size as the length.
-    length << filter_url_filesize (webserver_request.stream_file);
-  }
+    const auto get_content_length = [&]
+    {
+        // Serving data: Take the length from the size of the reply.
+        if (webserver_request.stream_file.empty())
+            return webserver_request.reply.size();
+        // Streaming a file: Take the file size as the length.
+        return static_cast<std::size_t>(filter_url_filesize(webserver_request.stream_file));
+    };
 
-  // Assemble the HTTP response code fragment.
-  const std::string http_response_code_fragment = filter_url_http_response_code_text (webserver_request.response_code);
-  
-  // Assemble the Content-Type.
-  std::string extension = filter_url_get_extension (webserver_request.get);
-  extension = filter::string::unicode_string_casefold (extension);
-  std::string content_type = filter_url_get_mime_type (extension);
-  if (extension == "usfm") content_type = "text/plain";
-  if (extension.empty()) content_type = "text/html";
-  if (extension == "sh") content_type = "application/octet-stream";
-  if (extension == "sqlite") content_type = "application/octet-stream";
-  if (extension == "download") content_type = "application/octet-stream";
-  // If still empty, take the default binary content type.
-  if (content_type.empty()) content_type = "application/octet-stream";
-  // If already defined, take that.
-  if (!webserver_request.response_content_type.empty ()) content_type = webserver_request.response_content_type;
+    // Assemble the HTTP response code fragment.
+    const std::string http_response_code_fragment = filter_url_http_response_code_text(webserver_request.response_code);
 
-  // Assemble the complete response for the browser.
-  std::vector <std::string> response{};
-  response.push_back ("HTTP/1.1 " + http_response_code_fragment);
-  response.push_back ("Accept-Ranges: bytes");
-  response.push_back ("Content-Length: " + length.str());
-  response.push_back ("Content-Type: " + content_type);
-  if (!webserver_request.etag.empty ()) {
-    response.push_back ("Cache-Control: max-age=120");
-    response.push_back ("ETag: " + webserver_request.etag);
-  }
-  if (webserver_request.session_identifier.empty () || webserver_request.resend_cookie) {
-    // If the browser did not send a cookie to the server, the server sends a new one to the browser.
-    // Once a day, it resends the existing one, to refresh it in the browser.
-    
-    // The cookie consists of the following components:
-    // * Name
-    // * Value
-    // * Zero or more attributes
-    
-    // Create a new identifier, and stores it in the cookie as name "Session".
-    // The identifier is a long string of random letters and numbers.
-    
-    // The Path is given as / because typically the client connects to e.g. bibledit.org:8080/.
-    // It would be good if the port number can be used with cookies also,
-    // but it can't, see https://tools.ietf.org/html/rfc6265.
+    // Assemble the Content-Type.
+    const auto get_content_type = [&]() -> std::string
+    {
+        // If already defined, take that.
+        if (not webserver_request.response_content_type.empty())
+            return webserver_request.response_content_type;
+        // Content derived from extension.
+        const std::string extension = filter::string::unicode_string_casefold(filter_url_get_extension(webserver_request.get));
+        if (extension == "usfm")
+            return "text/plain";
+        if (extension.empty())
+            return "text/html";
+        if (extension == "sh")
+            return "application/octet-stream";
+        if (extension == "sqlite")
+            return "application/octet-stream";
+        if (extension == "download")
+            return "application/octet-stream";
+        // Nothing found: Derive from MIME type.
+        if (const std::string ct = filter_url_get_mime_type(extension); not ct.empty())
+            return ct;
+        // No content type found: Take the default binary content type.
+        return "application/octet-stream";
+    };
 
-    // The Max-Age attribute is used to set the cookie’s expiration
-    // as an interval of seconds in the future,
-    // relative to the time the browser received the cookie.
-    // If the expiry information were omitted from the cookie, closing the browser would remove the cookie.
-    
-    // The Secure attribute is set.
-    // It is meant to keep cookie communication limited to encrypted transmission,
-    // directing browsers to use cookies only via secure/encrypted connections.
-    // Cookies with the Secure attribute should only be set over a secure connection.
-    // If the Secure attribute is set and the connection is over http,
-    // then the browser indicates:
-    // This attempt to set a cookie via a Set-Cookie header was blocked
-    // because it had the "Secure" attribute but was not received over a secure connection.
-    // The result of this is that a user cannot login to Bibledit Cloud over a plain connection.
-    // The localhost binding works because most browsers have special-case code
-    // to treat connections to that host name as "secure", even if they don't use HTTPS.
+    // Assemble the complete response for the browser.
+    // The embedded web server needs all the headers.
+    // The micro HTTP daemon needs fewer headers as it adds some on its own.
+    std::vector<std::string> response{};
+    const auto add_header_fn = [&](std::string_view key, std::string_view value)
+    {
+        if (mhd_headers)
+            mhd_headers->emplace_back(key, value);
+        else
+        {
+            std::string header;
+            header.append(key).append(": ").append(value);
+            response.emplace_back(std::move(header));
+        }
+    };
+    if (not mhd_headers)
+        response.push_back("HTTP/1.1 " + http_response_code_fragment);
+    add_header_fn("Accept-Ranges", "bytes");
+    if (not mhd_headers)
+        response.push_back("Content-Length: " + std::to_string(get_content_length()));
+    add_header_fn("Content-Type", get_content_type());
+    if (not webserver_request.etag.empty())
+    {
+        add_header_fn("Cache-Control", "max-age=120");
+        add_header_fn("ETag", webserver_request.etag);
+    }
+    if (webserver_request.session_identifier.empty() or webserver_request.resend_cookie)
+    {
+        // If the browser did not send a cookie to the server, the server sends a new one to the browser.
+        // Once a day, it resends the existing one, to refresh it in the browser.
 
-    // The HttpOnly attribute means that the cookie can be accessed by the HTTP API only,
-    // and not by for example Javascript running in the browser.
-    // This provides extra security.
-    
-    // The setting "SameSite" is set to "None" to enable cookies while embedded in e.g. NextCloud,
-    // which works via an iframe on a different origin.
-    // If set to "None", this only works on a secure connection.
-    // On a plain connection, the browser says:
-    // This attempt to set a cookie via a Set-Cookie header was blocked
-    // because it had the "SameSite=None" attribute but did not have the "Secure" attribute,
-    // which is required in order to use "SameSite=None".
+        // The cookie consists of the following components:
+        // * Name
+        // * Value
+        // * Zero or more attributes
 
-    // If a user het logged into Bibledit via https,
-    // and then next logs in via http, a plain connection,
-    // then login fails.
-    // The browser says this:
-    // This attempt to set a cookie via a Set-Cookie header was blocked
-    // because it was not sent over a secure connection
-    // and would have overwritten a cookie with the Secure attribute.
-    std::string identifier = webserver_request.session_identifier;
-    if (identifier.empty ())
-      identifier = filter::string::get_new_random_string ();
-    std::string cookie = "Session=" + identifier + "; Path=/; Max-Age=2678400; HttpOnly";
-    if (webserver_request.secure)
-      cookie.append("; SameSite=None; Secure");
-    response.push_back ("Set-Cookie: " + cookie);
-  }
-  if (!webserver_request.header.empty ()) 
-    response.push_back (webserver_request.header);
-  response.push_back (std::string());
-  if (webserver_request.stream_file.empty()) {
-    // Serving data: Add the data from the "reply" property.
-    response.push_back (webserver_request.reply);
-  } else {
-    // Streaming a file: Add empty string.
-    // This triggers adding the new line between headers and body.
-    response.push_back (std::string());
-  }
-  
-  std::string assembly{};
-  for (unsigned int i = 0; i < response.size (); i++) {
-    if (i > 0) assembly += "\n";
-    assembly += response [i];
-  }
-  webserver_request.reply = assembly;
+        // Create a new identifier, and stores it in the cookie as name "Session".
+        // The identifier is a long string of random letters and numbers.
+
+        // The Path is given as / because typically the client connects to e.g. bibledit.org:8080/.
+        // It would be good if the port number can be used with cookies also,
+        // but it can't, see https://tools.ietf.org/html/rfc6265.
+
+        // The Max-Age attribute is used to set the cookie’s expiration
+        // as an interval of seconds in the future,
+        // relative to the time the browser received the cookie.
+        // If the expiry information were omitted from the cookie, closing the browser would remove the cookie.
+
+        // The Secure attribute is set.
+        // It is meant to keep cookie communication limited to encrypted transmission,
+        // directing browsers to use cookies only via secure/encrypted connections.
+        // Cookies with the Secure attribute should only be set over a secure connection.
+        // If the Secure attribute is set and the connection is over http,
+        // then the browser indicates:
+        // This attempt to set a cookie via a Set-Cookie header was blocked
+        // because it had the "Secure" attribute but was not received over a secure connection.
+        // The result of this is that a user cannot login to Bibledit Cloud over a plain connection.
+        // The localhost binding works because most browsers have special-case code
+        // to treat connections to that host name as "secure", even if they don't use HTTPS.
+
+        // The HttpOnly attribute means that the cookie can be accessed by the HTTP API only,
+        // and not by for example JavaScript running in the browser.
+        // This provides extra security.
+
+        // The setting "SameSite" is set to "None" to enable cookies while embedded in e.g. NextCloud,
+        // which works via an iframe on a different origin.
+        // If set to "None", this only works on a secure connection.
+        // On a plain connection, the browser says:
+        // This attempt to set a cookie via a Set-Cookie header was blocked
+        // because it had the "SameSite=None" attribute but did not have the "Secure" attribute,
+        // which is required in order to use "SameSite=None".
+
+        // If a user het logged into Bibledit via https,
+        // and then next logs in via http, a plain connection,
+        // then login fails.
+        // The browser says this:
+        // This attempt to set a cookie via a Set-Cookie header was blocked
+        // because it was not sent over a secure connection
+        // and would have overwritten a cookie with the Secure attribute.
+        std::string identifier = webserver_request.session_identifier;
+        if (identifier.empty())
+            identifier = filter::string::get_new_random_string();
+        std::string cookie = "Session=" + identifier + "; Path=/; Max-Age=2678400; HttpOnly";
+        if (webserver_request.secure)
+            cookie.append("; SameSite=None; Secure");
+        add_header_fn("Set-Cookie", cookie);
+    }
+    if (webserver_request.header)
+        add_header_fn(webserver_request.header.value().first, webserver_request.header.value().second);
+    if (not mhd_headers)
+        response.emplace_back();
+    if (webserver_request.stream_file.empty())
+    {
+        // Serving data: Add the data from the "reply" property.
+        response.push_back(webserver_request.reply);
+    }
+    else
+    {
+        // Streaming a file: Add empty string.
+        // This triggers adding the new line between headers and body.
+        if (not mhd_headers)
+            response.emplace_back();
+    }
+
+    if (not mhd_headers)
+    {
+        std::string assembly{};
+        for (unsigned int i = 0; i < response.size(); ++i)
+        {
+            if (i) assembly += '\n';
+            assembly.append(response[i]);
+        }
+        webserver_request.reply = std::move(assembly);
+    }
 }
 
 
 // This function serves a file and enables caching by the browser.
 // It enables streaming the file straight from disk to the network connection,
 // without loading it in memory first.
-// By doing so, it uses little memory, independent from the size of the file it serves.
+// By doing so, it uses little memory, independent of the size of the file it serves.
 // $enable_cache: Whether to enable caching by the browser.
-void http_stream_file (Webserver_Request& webserver_request, bool enable_cache)
+void http_stream_file (Webserver_Request& webserver_request, const bool enable_cache)
 {
   // Full path to the file.
   const std::string url = filter_url_url_decode (webserver_request.get);

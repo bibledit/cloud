@@ -33,6 +33,6 @@ bool http_parse_header (std::string header, Webserver_Request& webserver_request
 void http_parse_header (std::string_view key, std::string_view value, Webserver_Request& webserver_request);
 void http_process_request_line (std::string_view method, std::string_view url, std::string_view version, Webserver_Request& webserver_request);
 void http_parse_post (std::string content, Webserver_Request& webserver_request);
-void http_assemble_response (Webserver_Request& webserver_request);
+void http_assemble_response (Webserver_Request& webserver_request, std::vector<std::pair<std::string,std::string>>* mhd_headers = nullptr);
 void http_stream_file (Webserver_Request& webserver_request, bool enable_cache);
 std::string http_parse_host (std::string_view line);

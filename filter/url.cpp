@@ -178,11 +178,9 @@ void redirect_browser(Webserver_Request& webserver_request, const std::string& u
     // If the page contains the topbar suppressing query,
     // the same query will be appended to the URL of the redirected page.
     if (webserver_request.query.contains("topbar") or webserver_request.post_count("topbar"))
-    {
         location = filter_url_build_http_query(location, {{"topbar", "0"}});
-    }
 
-    webserver_request.header = "Location: " + location;
+    webserver_request.header = {"Location", location};
     webserver_request.response_code = 302;
 }
 

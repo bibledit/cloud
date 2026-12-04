@@ -55,117 +55,143 @@ static void remove_cr_lf_at_end(std::string& post);
 // The function extracts the relevant information from one line of the headers.
 //
 // It returns true if a header was (or could have been) parsed.
-bool http_parse_header (std::string header, Webserver_Request& webserver_request)
+bool http_parse_header(std::string header, Webserver_Request& webserver_request)
 {
-  // Clean the header line.
-  header = filter::string::trim(std::move(header));
+    // Clean the header line.
+    header = filter::string::trim(header);
 
-  // Deal with a header like this: GET /css/stylesheet.css?1.0.1 HTTP/1.1
-  // Or like this: POST /session/login?request= HTTP/1.1
-  bool is_get_request { false };
-  if (header.substr (0, 3) == "GET") is_get_request = true;
-  if (header.substr (0, 4) == "POST") {
-    is_get_request = true;
-    webserver_request.is_post = true;
-  }
-  if (is_get_request) {
+    // Handle the request line.
+    if (header.starts_with("GET") or header.starts_with("POST"))
+    {
+        if (const std::vector<std::string> parts = filter::string::explode(header, ' '); parts.size() >= 3)
+        {
+            http_process_request_line (parts.at(0), parts.at(1), parts.at(2), webserver_request);
+            return true;
+        }
+    }
+
+    // Split the header line on the first colon.
+    std::string_view header_view{header};
+    std::string_view key{};
+    std::string_view value{};
+    if (const size_t pos = header_view.find(':'); pos != std::string_view::npos)
+    {
+        key = header_view.substr(0, pos);
+        value = header_view.substr(pos + 1);
+        // Remove the optional space before and after the value.
+        if (value.starts_with(' '))
+            value.remove_prefix(1);
+        if (value.ends_with(' '))
+            value.remove_suffix(1);
+    }
+
+    // Parse the HTTP header.
+    http_parse_header(key, value, webserver_request);
+
+    // Something was or could have been parsed if the header contained something.
+    return not header.empty();
+}
+
+
+void http_parse_header (std::string_view key, std::string_view value, Webserver_Request& webserver_request) // Todo
+{
+    // Extract the User-Agent from a header like this:
+    // User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/38.0.2125.104 Safari/537.36
+    if (key == "User-Agent")
+        webserver_request.user_agent = value;
+
+    // Extract the Accept-Language from a header like this:
+    // Accept-Language: sn,en-US;q=0.8,en;q=0.6
+    if (key == "Accept-Language")
+        webserver_request.accept_language = value;
+
+    // Extract the host from headers like this:
+    // Host: 192.168.1.139:8080
+    // Host: [::1]:8080
+    // Host: localhost:8080
+    // Host: <empty>
+    if (key == "Host")
+        webserver_request.host = http_parse_host(std::string(value)); // Todo make this more efficient.
+
+    // Extract the Content-Type from a header like this:
+    // Content-Type: application/x-www-form-urlencoded
+    if (key == "Content-Type")
+        webserver_request.content_type = value;
+
+    // Extract the Content-Length from a header.
+    if (key == "Content-Length")
+        webserver_request.content_length = filter::string::convert_to_int(std::string(value)); // Todo make this more efficient.
+
+    // Extract the ETag from a header.
+    if (key == "If-None-Match")
+        webserver_request.if_none_match = value;
+
+    // Extract the relevant cookie.
+    // When the browser has more than one cookie, it sends them all, e.g.:
+    // Cookie: Session=abcdefghijklmnopqrstuvwxyz; foo=bar; extra=clutter
+    // Bibledit is only interested in the "Session" one.
+    if (key == "Cookie")
+    {
+        std::string cookie_data (value);
+        if (size_t pos = cookie_data.find("Session="); pos != std::string::npos)
+        {
+            cookie_data.erase(0, pos + 8);
+            pos = cookie_data.find(';');
+            if (pos != std::string::npos)
+                cookie_data.erase(pos);
+        }
+        webserver_request.session_identifier = cookie_data;
+    }
+}
+
+
+// Examples:
+// GET /index.html HTTP/1.1
+// POST /api/data HTTP/1.1
+// GET /css/stylesheet.css?1.0.1 HTTP/1.1
+// POST /session/login?request= HTTP/1.1
+void http_process_request_line(const std::string_view method, const std::string_view url,
+                               [[maybe_unused]] std::string_view version, Webserver_Request& webserver_request) // Todo write it.
+{
+    webserver_request.is_post = (method == "POST");
+
+    webserver_request.get = url;
+
+    // The GET or POST value may be, for example: stylesheet.css?1.0.1.
+    // Split it up into two parts: The part before the ?, and the part after the ?.
     std::string query_data{};
-    const std::vector<std::string> get = filter::string::explode(header, ' ');
-    if (get.size() >= 2) {
-      webserver_request.get = get.at(1);
-      // The GET or POST value may be, for example: stylesheet.css?1.0.1.
-      // Split it up into two parts: The part before the ?, and the part after the ?.
-      std::istringstream issquery (webserver_request.get);
-      int counter {0};
-      std::string s{};
-      while (getline (issquery, s, '?')) {
-        if (counter == 0) webserver_request.get = s;
-        if (counter == 1) query_data = s;
-        counter++;
-      }
+    if (const auto pos = webserver_request.get.find('?'); pos != std::string::npos)
+    {
+        query_data = webserver_request.get.substr(pos + 1);
+        webserver_request.get.resize(pos);
     }
+
     // Read and parse the GET data.
-    try {
-      if (!query_data.empty ()) {
-        // Example input data: key1=value1&key2=value2#fragment
-        // Remove the optional fragment.
-        // Explode the data on the ampersand ( & ) and then on the equal sign ( = ).
-        if (const size_t pos = query_data.find("#"); pos != std::string::npos) {
-          query_data.erase(pos);
+    if (not query_data.empty())
+    {
+        try
+        {
+            // Example input data: key1=value1&key2=value2#fragment
+            // Remove the optional fragment.
+            // Explode the data on the ampersand ( & ) and then on the equal sign ( = ).
+            if (const size_t pos = query_data.find('#'); pos != std::string::npos)
+                query_data.erase(pos);
+            for (const auto& fragment : filter::string::explode(query_data, '&'))
+            {
+                std::vector<std::string> key_value = filter::string::explode(fragment, '=');
+                // Handle situation that only the key is given.
+                std::string value{};
+                // Handle normal situation: Both key and value are given.
+                if (key_value.size() == 2)
+                    value = filter_url_url_decode(key_value.back());
+                // Todo Testing this well working here.
+                webserver_request.query.insert_or_assign(std::move(key_value.front()), std::move(value));
+            }
         }
-        std::vector<std::string> keys_values = filter::string::explode(std::move(query_data), '&');
-        for (const auto& fragment : keys_values) {
-          std::vector<std::string> key_value = filter::string::explode(fragment, '=');
-          // Handle situation that only the key is given.
-          if (key_value.size() == 1)
-            webserver_request.query[key_value.at(0)] = std::string();
-          // Handle normal situation: Both key and value are given.
-          if (key_value.size() == 2)
-            webserver_request.query[key_value.at(0)] = filter_url_url_decode(key_value.at(1));
+        catch (...)
+        {
         }
-      }
-    } catch (...) {
     }
-  }
-  
-  // Extract the User-Agent from a header like this:
-  // User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/38.0.2125.104 Safari/537.36
-  if (header.substr (0, 10) == "User-Agent") {
-    webserver_request.user_agent = header.substr (12);
-  }
-  
-  // Extract the Accept-Language from a header like this:
-  // Accept-Language: sn,en-US;q=0.8,en;q=0.6
-  if (header.substr (0, 15) == "Accept-Language") {
-    webserver_request.accept_language = header.substr (17);
-  }
-  
-  // Extract the host from headers like this:
-  // Host: 192.168.1.139:8080
-  // Host: [::1]:8080
-  // Host: localhost:8080
-  // Host: <empty>
-  if (header.substr (0, 4) == "Host") {
-    if (header.size () >= 6) {
-      webserver_request.host = http_parse_host (header.substr (6));
-    }
-  }
-  
-  // Extract the Content-Type from a header like this:
-  // Content-Type: application/x-www-form-urlencoded
-  if (header.substr (0, 12) == "Content-Type") {
-    webserver_request.content_type = header.substr (14);
-  }
-
-  // Extract the Content-Length from a header.
-  if (header.substr (0, 14) == "Content-Length") {
-    webserver_request.content_length = filter::string::convert_to_int (header.substr (16));
-  }
-  
-  // Extract the ETag from a header.
-  if (header.substr (0, 13) == "If-None-Match") {
-    webserver_request.if_none_match = header.substr (15);
-  }
-
-  // Extract the relevant cookie.
-  // When the browser has more than one cookies, it sends them all, e.g.:
-  // Cookie: Session=abcdefghijklmnopqrstuvwxyz; foo=bar; extra=clutter
-  // Bibledit is only interested in the "Session" one.
-  if (header.substr (0, 6) == "Cookie") {
-    std::string cookie_data = header.substr (8);
-    size_t pos = cookie_data.find ("Session=");
-    if (pos != std::string::npos) {
-      cookie_data.erase (0, pos + 8);
-      pos = cookie_data.find (";");
-      if (pos != std::string::npos) {
-        cookie_data.erase (pos);
-      }
-    }
-    webserver_request.session_identifier = cookie_data;
-  }
-  
-  // Something was or could have been parsed if the header contained something.
-  return !header.empty ();
 }
 
 

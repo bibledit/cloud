@@ -20,13 +20,18 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #pragma once
 
 #include <string>
+#include <string_view>
 class Webserver_Request;
 
+constexpr const char* GET {"GET"};
+constexpr const char* POST {"POST"};
 constexpr const char* application_x_www_form_urlencoded {"application/x-www-form-urlencoded"};
 constexpr const char* text_plain {"text/plain"};
 constexpr const char* multipart_form_data {"multipart/form-data"};
 
 bool http_parse_header (std::string header, Webserver_Request& webserver_request);
+void http_parse_header (std::string_view key, std::string_view value, Webserver_Request& webserver_request);
+void http_process_request_line (std::string_view method, std::string_view url, std::string_view version, Webserver_Request& webserver_request);
 void http_parse_post (std::string content, Webserver_Request& webserver_request);
 void http_assemble_response (Webserver_Request& webserver_request);
 void http_stream_file (Webserver_Request& webserver_request, bool enable_cache);

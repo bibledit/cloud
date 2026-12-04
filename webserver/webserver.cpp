@@ -1017,7 +1017,7 @@ void secure_web_server_mbedtls()
         return;
     }
 
-    // Setup the listening TCP socket.
+    // Set up the listening TCP socket.
     ret = mbedtls_net_bind(&listen_fd, nullptr, network_port.c_str(), MBEDTLS_NET_PROTO_TCP);
     if (ret != 0)
     {
@@ -1093,61 +1093,6 @@ void secure_web_server_mbedtls()
 
 #ifdef HAVE_CLOUD
 
-// Called for each new connection before it is accepted, with the client's address.
-// May handle IP allow lists, deny lists, or simple connection limits.
-static MHD_Result accept_policy([[maybe_unused]] void* cls, [[maybe_unused]] const sockaddr* addr, [[maybe_unused]] socklen_t addrlen) // Todo implement.
-{
-    // Return MHD_YES to accept the connection, MHD_NO to drop it.
-    return MHD_YES;
-}
-
-// Called for every request.
-static MHD_Result request_handler(void* /*cls*/, MHD_Connection* connection,
-                                           const char* url, const char* method, const char* /*version*/,
-                                           const char* /*upload_data*/, size_t* /*upload_data_size*/,
-                                           void** /*con_cls*/)
-{
-    // Only GET is supported, reply 405 to anything else.
-    const bool is_get = (std::strcmp(method, MHD_HTTP_METHOD_GET) == 0);
-
-    const std::string body = is_get ? std::string("Hello! You requested: ") + url + "\n"
-                                    : "Method not allowed\n";
-    const unsigned int status = is_get ? MHD_HTTP_OK : MHD_HTTP_METHOD_NOT_ALLOWED;
-
-    // MHD_RESPMEM_MUST_COPY: libmicrohttpd copies the buffer, so 'body' may go out of scope.
-    MHD_Response* response = MHD_create_response_from_buffer(body.size(), const_cast<char*>(body.data()),
-                                                             MHD_RESPMEM_MUST_COPY);
-    if (not response)
-        return MHD_NO;
-    // text/plain, so the URL is never interpreted as HTML.
-    MHD_add_response_header(response, MHD_HTTP_HEADER_CONTENT_TYPE, "text/plain; charset=utf-8");
-    if (not is_get)
-        MHD_add_response_header(response, MHD_HTTP_HEADER_ALLOW, "GET");
-
-    const MHD_Result result = MHD_queue_response(connection, status, response);
-    MHD_destroy_response(response);
-    return result;
-}
-
-
-static void request_completed([[maybe_unused]] void* cls,
-                              [[maybe_unused]] MHD_Connection* connection,
-                              [[maybe_unused]] void** con_cls,
-                              [[maybe_unused]] MHD_RequestTerminationCode toe) // Todo use this for the post processor.
-{
-    const auto *data = static_cast<std::string *>(*con_cls);
-
-    if (data == nullptr)
-        return;
-
-    // Optional: log why the request terminated.
-    // toe contains the termination reason.
-
-    delete data;
-
-    *con_cls = nullptr;
-}
-
 
 static bool validate_tls_certificates(const std::string& key, const std::string& certificate)
 {
@@ -1206,10 +1151,301 @@ static bool validate_tls_certificates(const std::string& key, const std::string&
 }
 
 
+// Called for each new connection before it is accepted, with the client's address.
+// May handle IP allow lists, deny lists, or simple connection limits.
+static MHD_Result accept_policy([[maybe_unused]] void* cls, [[maybe_unused]] const sockaddr* addr, [[maybe_unused]] socklen_t addrlen) // Todo implement.
+{
+    // Return MHD_YES to accept the connection, MHD_NO to drop it.
+    return MHD_YES;
+}
+
+
+// Return the client's remote IPv4 address in dotted notation,
+// or the IPv6 address in colon-hexadecimal notation.
+static std::string get_client_address(MHD_Connection* connection)
+{
+    const auto *info = MHD_get_connection_info(connection, MHD_CONNECTION_INFO_CLIENT_ADDRESS);
+    if (not info)
+        return {};
+    if (not info->client_addr)
+        return {};
+    char remote_address[INET6_ADDRSTRLEN]{};
+    const auto* addr = info->client_addr;
+    if (addr->sa_family == AF_INET)
+    {
+        const auto* s = reinterpret_cast<const sockaddr_in*>(addr);
+        inet_ntop(AF_INET, &s->sin_addr, remote_address, sizeof(remote_address));
+    }
+    else if (addr->sa_family == AF_INET6)
+    {
+        const auto* s = reinterpret_cast<const sockaddr_in6*>(addr);
+        inet_ntop(AF_INET6, &s->sin6_addr, remote_address, sizeof(remote_address));
+    }
+    std::string address = remote_address;
+    convert_ipv6_notation_to_pure_ipv4_notation(address);
+    return address;
+}
+
+
+static MHD_Result header_iterator(void* cls, const MHD_ValueKind kind, const char* key, const char* value)
+{
+    if (kind == MHD_HEADER_KIND and key and value)
+    {
+        auto* request_ptr = static_cast<Webserver_Request*>(cls);
+        std::string line;
+        line.append(key).append(": ").append(value);
+        http_parse_header(line, *request_ptr);
+    }
+    return MHD_YES;
+}
+
+
+// Processes a single request from a web client.
+static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* connection,
+                                  const char* url, const char* method, [[maybe_unused]] const char* version,
+                                  [[maybe_unused]] const char* upload_data, [[maybe_unused]] size_t* upload_data_size,
+                                  [[maybe_unused]] void** con_cls)
+{
+    // The environment for this request.
+    // It gets passed around from function to function during the entire request.
+    Webserver_Request request{};
+
+    // This is the secure http server.
+    request.secure = true;
+
+    try
+    {
+        // Store the client address.
+        request.remote_address = get_client_address(connection);
+
+        // Parse the HTTP headers.
+        {
+            std::string request_line; // E.g. GET /index.html HTTP/1.1 or POST /api/data HTTP/1.1
+            request_line.append(method).append(" ").append(url).append(" ").append(version);
+            http_parse_header(request_line, request);
+            http_process_request_line(method, url, version, request);
+            std::vector<std::string> headers;
+            MHD_get_connection_values(connection, MHD_HEADER_KIND, &header_iterator, &request);
+        }
+
+        /* Todo: Do the POST still.
+        if (request.is_post)
+        {
+            // In the case of a POST request, more data follows:
+            // The POST request itself.
+            // The length of that data is indicated in the header's Content-Length line.
+            // Read that data.
+            std::string post_data{};
+            bool done_reading = false;
+            int total_bytes_read = 0;
+            while (connection_healthy && !done_reading)
+            {
+                unsigned char buffer[1] = {};
+                ret = mbedtls_ssl_read(&ssl, buffer, 1);
+                if (ret == MBEDTLS_ERR_SSL_WANT_READ) continue;
+                if (ret == MBEDTLS_ERR_SSL_WANT_WRITE) continue;
+                if (ret == 0) done_reading = true; // 0: EOF
+                if (ret < 0) connection_healthy = false;
+                if (connection_healthy && !done_reading)
+                {
+                    char c = static_cast<char>(buffer[0]);
+                    post_data += c;
+                    total_bytes_read++;
+                }
+                // "Content-Length" bytes read: Done.
+                if (total_bytes_read >= request.content_length) done_reading = true;
+            }
+            if (total_bytes_read < request.content_length) connection_healthy = false;
+            // Parse the POSTed data.
+            if (connection_healthy)
+            {
+                http_parse_post(post_data, request);
+            }
+        }
+        */
+
+        // Assemble response.
+        bootstrap_index(request);
+        http_assemble_response(request);
+
+
+  /*
+
+
+
+            // Write the response to the browser.
+            const char* output = request.reply.c_str();
+            const auto* buf = reinterpret_cast<const unsigned char*>(output);
+            // The C function strlen () fails on null characters in the reply, so take string::size()
+            size_t len = request.reply.size();
+            while (connection_healthy && len > 0)
+            {
+                // Function
+                // int ret = mbedtls_ssl_write (&ssl, buf, len)
+                // will do partial writes in some cases.
+                // If the return value is non-negative but less than length,
+                // the function must be called again with updated arguments:
+                // buf + ret, len - ret
+                // until it returns a value equal to the last 'len' argument.
+                ret = mbedtls_ssl_write(&ssl, buf, len);
+                if (ret > 0)
+                {
+                    buf += ret;
+                    len -= static_cast<size_t>(ret);
+                }
+                else
+                {
+                    // When it returns MBEDTLS_ERR_SSL_WANT_WRITE/READ,
+                    // it must be called later with the *same* arguments,
+                    // until it returns a positive value.
+                    if (ret == MBEDTLS_ERR_SSL_WANT_READ) continue;
+                    if (ret == MBEDTLS_ERR_SSL_WANT_WRITE) continue;
+                    filter_url_display_mbed_tls_error(ret, nullptr, true, request.remote_address);
+                    connection_healthy = false;
+                }
+            }
+
+            // When streaming a file, copy file contents straight from disk to the network file descriptor.
+            // Do not load the entire file into memory.
+            // This enables large file transfers on low-memory devices.
+            if (!request.stream_file.empty())
+            {
+                int filefd =
+#ifdef HAVE_WINDOWS
+                    _open
+#else
+                    open
+#endif
+                    (request.stream_file.c_str(), O_RDONLY);
+                unsigned char buffer[1024];
+                int bytecount;
+                do
+                {
+                    bytecount = static_cast<int>(
+#ifdef HAVE_WINDOWS
+                        _read
+#else
+                        read
+#endif
+                        (filefd, buffer, 1024));
+                    int remaining_length = bytecount;
+                    const auto* buffer_ptr = reinterpret_cast<const unsigned char*>(&buffer);
+                    while (connection_healthy && remaining_length > 0)
+                    {
+                        // Function
+                        // int ret = mbedtls_ssl_write (&ssl, buf, len)
+                        // will do partial writes in some cases.
+                        // If the return value is non-negative but less than length,
+                        // the function must be called again with updated arguments:
+                        // buf + ret, len - ret
+                        // until it returns a value equal to the last 'len' argument.
+                        ret = mbedtls_ssl_write(&ssl, buffer_ptr, static_cast<size_t>(remaining_length));
+                        if (ret > 0)
+                        {
+                            buffer_ptr += ret;
+                            remaining_length -= ret;
+                        }
+                        else
+                        {
+                            // When it returns MBEDTLS_ERR_SSL_WANT_WRITE/READ,
+                            // it must be called later with the *same* arguments,
+                            // until it returns a positive value.
+                            if (ret == MBEDTLS_ERR_SSL_WANT_READ) continue;
+                            if (ret == MBEDTLS_ERR_SSL_WANT_WRITE) continue;
+                            filter_url_display_mbed_tls_error(ret, nullptr, true, request.remote_address);
+                            connection_healthy = false;
+                        }
+                    }
+                }
+                while (bytecount > 0);
+#ifdef HAVE_WINDOWS
+                _close
+#else
+                close
+#endif
+                    (filefd);
+            }
+
+            // Close SSL/TLS connection.
+            if (connection_healthy)
+            {
+                while ((ret = mbedtls_ssl_close_notify(&ssl)) < 0)
+                {
+                    if (ret == MBEDTLS_ERR_SSL_WANT_READ) continue;
+                    if (ret == MBEDTLS_ERR_SSL_WANT_WRITE) continue;
+                    filter_url_display_mbed_tls_error(ret, nullptr, true, request.remote_address);
+                    connection_healthy = false;
+                    break;
+                }
+            }
+        }
+
+}
+*/
+
+
+    }
+    catch (const std::exception& e)
+    {
+        database::logs::log("Secure web server internal error:", e.what());
+    }
+    catch (...)
+    {
+        database::logs::log("Secure web server general internal error");
+    }
+
+
+
+
+
+    // Only GET is supported, reply 405 to anything else.
+//    const bool is_get = (std::strcmp(method, MHD_HTTP_METHOD_GET) == 0);
+
+    // const std::string body = is_get ? std::string("Hello! You requested: ") + url + "\n"
+    //                                 : "Method not allowed\n";
+    // const unsigned int status = is_get ? MHD_HTTP_OK : MHD_HTTP_METHOD_NOT_ALLOWED;
+
+    // MHD_RESPMEM_MUST_COPY: libmicrohttpd copies the buffer, so 'body' may go out of scope.
+    MHD_Response* response = MHD_create_response_from_buffer(request.reply.size(),
+                                                             request.reply.data(),
+                                                             MHD_RESPMEM_MUST_COPY);
+    if (not response)
+        return MHD_NO;
+
+    // // text/plain, so the URL is never interpreted as HTML.
+    // MHD_add_response_header(response, MHD_HTTP_HEADER_CONTENT_TYPE, "text/plain; charset=utf-8");
+    // if (not is_get)
+    //     MHD_add_response_header(response, MHD_HTTP_HEADER_ALLOW, "GET");
+
+    const MHD_Result result = MHD_queue_response(connection, static_cast<unsigned>(request.response_code), response);
+    MHD_destroy_response(response);
+    return result;
+}
+
+
+static void request_completed([[maybe_unused]] void* cls,
+                              [[maybe_unused]] MHD_Connection* connection,
+                              [[maybe_unused]] void** con_cls,
+                              [[maybe_unused]] MHD_RequestTerminationCode toe) // Todo use this for the post processor.
+{
+    const auto *data = static_cast<std::string *>(*con_cls);
+
+    if (data == nullptr)
+        return;
+
+    // Optional: log why the request terminated.
+    // toe contains the termination reason.
+
+    delete data;
+
+    *con_cls = nullptr;
+}
+
+
 #endif
 
 
-void start_secure_web_server() // Todo
+void start_secure_web_server()
 {
 #ifdef HAVE_CLOUD
 
@@ -1227,7 +1463,7 @@ void start_secure_web_server() // Todo
 #ifdef __linux__
         | MHD_USE_EPOLL // The epoll suits many connections on Linux.
 #endif
-    | MHD_USE_TLS
+    // Todo | MHD_USE_TLS
         ;
 
     const uint16_t port = static_cast<decltype(port)>(filter::string::convert_to_int(config::logic::https_network_port())) + 1; // Todo just now, fix later.
@@ -1246,7 +1482,7 @@ void start_secure_web_server() // Todo
     void* request_handler_cls {nullptr};
 
     // Check whether all the certificates are there and can be read.
-    // If not, log some feedback and don't run the secure web server. // Todo reduce to two to simplify stuff.
+    // If not, log some feedback and don't run the secure web server.
     const std::string server_key_path{config::logic::server_key_path(false)};
     if (server_key_path.empty())
     {
@@ -1280,7 +1516,6 @@ void start_secure_web_server() // Todo
         return;
     }
 
-
     micro_httpd = MHD_start_daemon(flags, port,
                                    &accept_policy, accept_policy_cls,
                                    &request_handler, request_handler_cls,
@@ -1302,13 +1537,12 @@ void start_secure_web_server() // Todo
 }
 
 
-void stop_secure_web_server() // Todo
+void stop_secure_web_server()
 {
 #ifdef HAVE_CLOUD
-    // Daemon might not run...
-    if (not micro_httpd)
+    if (not micro_httpd) // Daemon might not run.
         return;
-
+    MHD_stop_daemon(micro_httpd); // Stop it and wait till done.
     micro_httpd = nullptr;
 #endif
 }

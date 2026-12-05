@@ -51,7 +51,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 static bool bibledit_started{false};
 static std::thread * timer_thread_ptr {nullptr};
 static std::thread * plain_web_server_thread_ptr {nullptr};
-static std::thread * secure_web_server_thread_ptr {nullptr};
 
 
 // Get Bibledit's version number.
@@ -226,9 +225,6 @@ void bibledit_start_library()
     // Run the plain web server in a thread.
     plain_web_server_thread_ptr = new std::thread(plain_web_server);
 
-    // Run the secure web server in a thread.
-    secure_web_server_thread_ptr = new std::thread(secure_web_server_mbedtls);
-
     // Start the micro http daemon.
     start_secure_web_server();
 
@@ -372,16 +368,13 @@ void bibledit_stop_library()
 
     // Wait till the servers and the timers shut down.
     plain_web_server_thread_ptr->join();
-    secure_web_server_thread_ptr->join();
     timer_thread_ptr->join();
     stop_secure_web_server();
 
     // Clear memory.
     delete plain_web_server_thread_ptr;
-    delete secure_web_server_thread_ptr;
     delete timer_thread_ptr;
     plain_web_server_thread_ptr = nullptr;
-    secure_web_server_thread_ptr = nullptr;
     timer_thread_ptr = nullptr;
 }
 

@@ -1203,16 +1203,36 @@ static MHD_Result header_iterator(void* cls, const MHD_ValueKind kind, const cha
 
 
 // Processes a single request from a web client.
-static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* connection,
+static MHD_Result request_handler([[maybe_unused]] void* closure, MHD_Connection* connection,
                                   const char* url, const char* method, [[maybe_unused]] const char* version,
-                                  [[maybe_unused]] const char* upload_data, [[maybe_unused]] size_t* upload_data_size,
-                                  [[maybe_unused]] void** con_cls)
+                                  const char* upload_data, size_t* upload_data_size,
+                                  void** request_closure)
 {
+    // First POST call: Set up per-request state, then return.
+    if (*request_closure == nullptr) {
+        *request_closure = new std::string(); // Must match destructor in request terminate handler.
+        return MHD_YES;
+    }
+    auto* post_data = static_cast<std::string*>(*request_closure);
+
+    // Subsequent POST calls: Data arrives in chunks.
+    if (*upload_data_size > 0) {
+        post_data->append(upload_data, *upload_data_size);
+        *upload_data_size = 0;  // tell MHD the chunk was consumed.
+        return MHD_YES;
+    }
+
+    // The final POST call where upload_data_size == 0: POST body is complete.
+    // The single GET call.
+
     // The live object for this request. Enables parallel requests.
     Webserver_Request request{};
 
     // This is the secure web server.
     request.secure = true;
+
+    // Whether a POST request.
+    request.is_post = not post_data->empty();
 
     // Will contain the HTTP headers from the micro HTTP daemon.
     std::vector<std::pair<std::string,std::string>> mhd_headers{};
@@ -1232,41 +1252,9 @@ static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* co
             MHD_get_connection_values(connection, MHD_HEADER_KIND, &header_iterator, &request);
         }
 
-        /* Todo: Do the POST handler.
+        // Parse POSTed data if any.
         if (request.is_post)
-        {
-            // In the case of a POST request, more data follows:
-            // The POST request itself.
-            // The length of that data is indicated in the header's Content-Length line.
-            // Read that data.
-            std::string post_data{};
-            bool done_reading = false;
-            int total_bytes_read = 0;
-            while (connection_healthy && !done_reading)
-            {
-                unsigned char buffer[1] = {};
-                ret = mbedtls_ssl_read(&ssl, buffer, 1);
-                if (ret == MBEDTLS_ERR_SSL_WANT_READ) continue;
-                if (ret == MBEDTLS_ERR_SSL_WANT_WRITE) continue;
-                if (ret == 0) done_reading = true; // 0: EOF
-                if (ret < 0) connection_healthy = false;
-                if (connection_healthy && !done_reading)
-                {
-                    char c = static_cast<char>(buffer[0]);
-                    post_data += c;
-                    total_bytes_read++;
-                }
-                // "Content-Length" bytes read: Done.
-                if (total_bytes_read >= request.content_length) done_reading = true;
-            }
-            if (total_bytes_read < request.content_length) connection_healthy = false;
-            // Parse the POSTed data.
-            if (connection_healthy)
-            {
-                http_parse_post(post_data, request);
-            }
-        }
-        */
+            http_parse_post(*post_data, request);
 
         // Assemble response.
         bootstrap_index(request);
@@ -1321,22 +1309,46 @@ static MHD_Result request_handler([[maybe_unused]] void* cls, MHD_Connection* co
 }
 
 
-static void request_completed([[maybe_unused]] void* cls,
-                              [[maybe_unused]] MHD_Connection* connection,
-                              [[maybe_unused]] void** con_cls,
-                              [[maybe_unused]] MHD_RequestTerminationCode toe) // Todo use this for the post processor.
+static void request_completed(
+    // Custom pointer passed as the second argument of MHD_OPTION_NOTIFY_COMPLETED on starting the daemon.
+    [[maybe_unused]] void* closure,
+    // The MHD_Connection the request was received on.
+    [[maybe_unused]] MHD_Connection* connection,
+    // The per-request pointer set in the handler callback.
+    void** request_closure,
+    // The reason the request ended.
+    const MHD_RequestTerminationCode request_termination_code)
 {
-    const auto *data = static_cast<std::string *>(*con_cls);
+    if (*request_closure)
+    {
+        delete static_cast<std::string*>(*request_closure);
+        *request_closure = nullptr;
+    }
 
-    if (data == nullptr)
-        return;
-
-    // Optional: log why the request terminated.
-    // toe contains the termination reason.
-
-    delete data;
-
-    *con_cls = nullptr;
+    if (request_termination_code != MHD_REQUEST_TERMINATED_COMPLETED_OK)
+    {
+        constexpr auto termination_code_to_string = [](const MHD_RequestTerminationCode code)
+        {
+            switch (code)
+            {
+            case MHD_REQUEST_TERMINATED_COMPLETED_OK:
+                return "Completed OK";
+            case MHD_REQUEST_TERMINATED_WITH_ERROR:
+                return "Terminated with error";
+            case MHD_REQUEST_TERMINATED_TIMEOUT_REACHED:
+                return "Timeout reached";
+            case MHD_REQUEST_TERMINATED_DAEMON_SHUTDOWN:
+                return "Daemon shutdown";
+            case MHD_REQUEST_TERMINATED_READ_ERROR:
+                return "Read error";
+            case MHD_REQUEST_TERMINATED_CLIENT_ABORT:
+                return "Client abort";
+            default:
+                return "Unknown";
+            }
+        };
+        database::logs::log("Web request terminated:", termination_code_to_string(request_termination_code));
+    }
 }
 
 
@@ -1374,7 +1386,7 @@ void start_secure_web_server()
     constexpr unsigned int thread_count {4};
 
     // Pass as first parameter to the callback. Pass state, e.g. pointer to block list.
-    void * accept_policy_cls {nullptr};
+    void* accept_policy_cls {nullptr};
 
     // Pass as first parameter to the request handler.
     void* request_handler_cls {nullptr};

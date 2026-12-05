@@ -887,6 +887,7 @@ void http_server()
 
 void secure_web_server_mbedtls()
 {
+    //return; // Todo
     // On clients, don't run the secure web server.
     // It is not possible to get a https certificate for https://localhost anyway.
     // Not running this secure server saves valuable system resources on low power devices.
@@ -1189,19 +1190,6 @@ static std::string get_client_address(MHD_Connection* connection)
 }
 
 
-static MHD_Result header_iterator(void* cls, const MHD_ValueKind kind, const char* key, const char* value)
-{
-    if (kind == MHD_HEADER_KIND and key and value)
-    {
-        auto* request_ptr = static_cast<Webserver_Request*>(cls);
-        std::string line;
-        line.append(key).append(": ").append(value);
-        http_parse_header(line, *request_ptr);
-    }
-    return MHD_YES;
-}
-
-
 // Processes a single request from a web client.
 static MHD_Result request_handler([[maybe_unused]] void* closure, MHD_Connection* connection,
                                   const char* url, const char* method, [[maybe_unused]] const char* version,
@@ -1244,12 +1232,32 @@ static MHD_Result request_handler([[maybe_unused]] void* closure, MHD_Connection
 
         // Parse the HTTP headers.
         {
-            std::string request_line; // E.g. GET /index.html HTTP/1.1 or POST /api/data HTTP/1.1
-            request_line.append(method).append(" ").append(url).append(" ").append(version);
-            http_parse_header(request_line, request);
+            // Browser URL examples:
+            //  GET /index.html HTTP/1.1
+            //  POST /api/data HTTP/1.1
+            // The url passed would contain just /index
+            // Get the query keys/values separately.
+            // MHD has already percent-decoded the value(s).
+            const auto query_iterator = [](void* opaque_query, enum MHD_ValueKind, const char* key, const char* value) -> MHD_Result
+            {
+                auto* query = static_cast<decltype(request.query)*>(opaque_query);
+                query->insert_or_assign(key ? key : "", value ? value : "");
+                return MHD_YES;  // continue iterating
+            };
+            MHD_get_connection_values(connection, MHD_GET_ARGUMENT_KIND, query_iterator, &request.query);
             http_process_request_line(method, url, version, request);
-            std::vector<std::string> headers;
-            MHD_get_connection_values(connection, MHD_HEADER_KIND, &header_iterator, &request);
+            const auto header_iterator = [] (void* opaque_request, const MHD_ValueKind kind, const char* key, const char* value)
+            {
+                if (kind == MHD_HEADER_KIND and key and value)
+                {
+                    auto* request_ptr = static_cast<Webserver_Request*>(opaque_request);
+                    std::string line;
+                    line.append(key).append(": ").append(value);
+                    http_parse_header(line, *request_ptr);
+                }
+                return MHD_YES;
+            };
+            MHD_get_connection_values(connection, MHD_HEADER_KIND, header_iterator, &request);
         }
 
         // Parse POSTed data if any.
@@ -1357,6 +1365,10 @@ static void request_completed(
 
 void start_secure_web_server()
 {
+    // Todo
+    return;
+
+    
 #ifdef HAVE_CLOUD
 
     // Daemon might already run...
@@ -1376,7 +1388,7 @@ void start_secure_web_server()
     // Todo | MHD_USE_TLS
         ;
 
-    const uint16_t port = static_cast<decltype(port)>(filter::string::convert_to_int(config::logic::https_network_port())) + 1; // Todo +1 just now, fix later.
+    const uint16_t port = static_cast<decltype(port)>(filter::string::convert_to_int(config::logic::https_network_port()));
     if (port < 1024)
     {
         database::logs::log("Secure web server port number", port, "is too low");

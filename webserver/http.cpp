@@ -153,7 +153,7 @@ void http_parse_header (const std::string_view key, const std::string_view value
 void http_process_request_line(const std::string_view method, const std::string_view url,
                                [[maybe_unused]] std::string_view version, Webserver_Request& webserver_request)
 {
-    webserver_request.is_post = (method == http::POST);
+    webserver_request.is_post = method == http::POST;
 
     webserver_request.get = url;
 

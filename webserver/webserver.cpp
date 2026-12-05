@@ -887,7 +887,7 @@ void http_server()
 
 void secure_web_server_mbedtls()
 {
-    //return; // Todo
+    return; // Todo
     // On clients, don't run the secure web server.
     // It is not possible to get a https certificate for https://localhost anyway.
     // Not running this secure server saves valuable system resources on low power devices.
@@ -1365,10 +1365,6 @@ static void request_completed(
 
 void start_secure_web_server()
 {
-    // Todo
-    return;
-
-    
 #ifdef HAVE_CLOUD
 
     // Daemon might already run...
@@ -1385,7 +1381,7 @@ void start_secure_web_server()
 #ifdef __linux__
         | MHD_USE_EPOLL // The epoll suits many connections on Linux.
 #endif
-    // Todo | MHD_USE_TLS
+    | MHD_USE_TLS
         ;
 
     const uint16_t port = static_cast<decltype(port)>(filter::string::convert_to_int(config::logic::https_network_port()));

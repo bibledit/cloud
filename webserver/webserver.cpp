@@ -16,7 +16,7 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
-
+#include <config.h>
 #include <bootstrap/bootstrap.h>
 #include <config/globals.h>
 #include <database/logs.h>
@@ -25,23 +25,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <webserver/http.h>
 #include <webserver/request.h>
 #include <webserver/webserver.h>
-#pragma GCC diagnostic push
-#pragma clang diagnostic ignored "-Wc99-extensions"
-#pragma clang diagnostic ignored "-Wzero-as-null-pointer-constant"
-#pragma clang diagnostic ignored "-Wold-style-cast"
-#pragma clang diagnostic ignored "-Wswitch-enum"
-#include <mbedtls/platform.h>
-#include <mbedtls/version.h>
-#include "assets/page.h"
-#include "mbedtls/ctr_drbg.h"
-#include "mbedtls/debug.h"
-#include "mbedtls/entropy.h"
-#include "mbedtls/error.h"
-#include "mbedtls/net_sockets.h"
-#include "mbedtls/ssl.h"
-#include "mbedtls/ssl_cache.h"
-#include "mbedtls/x509.h"
-#pragma GCC diagnostic pop
 #ifdef HAVE_WINDOWS
 #include <io.h>
 #endif
@@ -51,62 +34,36 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <openssl/x509.h>
 #include <openssl/x509_vfy.h>
 #include <openssl/err.h>
+#include <openssl/bio.h>
+#include <openssl/evp.h>
+#include <openssl/types.h>
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
+#include <sys/time.h>
 #endif
+#include <stdint.h>
 #include <memory>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <chrono>
+#include <errno.h>
+#include <algorithm>
+#include <atomic>
+#include <condition_variable>
+#include <cstring>
+#include <exception>
+#include <functional>
+#include <iostream>
+#include <map>
+#include <mutex>
+#include <queue>
+#include <string>
+#include <utility>
+#include <vector>
+#include <config/logic.h>
 
-// Static check on required definitions, taken from the ssl_server.c example.
-#ifndef MBEDTLS_BIGNUM_C
-static_assert (false, "MBEDTLS_BIGNUM_C should be defined");
-#endif
-#ifndef MBEDTLS_PEM_PARSE_C
-static_assert (false, "MBEDTLS_PEM_PARSE_C should be defined");
-#endif
-#ifndef MBEDTLS_ENTROPY_C
-static_assert (false, "MBEDTLS_ENTROPY_C should be defined");
-#endif
-#ifndef MBEDTLS_SSL_TLS_C
-static_assert (false, "MBEDTLS_SSL_TLS_C should be defined");
-#endif
-#ifndef MBEDTLS_SSL_CLI_C
-static_assert (false, "MBEDTLS_SSL_CLI_C should be defined");
-#endif
-#ifndef MBEDTLS_SSL_SRV_C
-static_assert (false, "MBEDTLS_SSL_SRV_C should be defined");
-#endif
-#ifndef MBEDTLS_NET_C
-static_assert (false, "MBEDTLS_NET_C should be defined");
-#endif
-#ifndef MBEDTLS_RSA_C
-static_assert (false, "MBEDTLS_RSA_C should be defined");
-#endif
-#ifndef MBEDTLS_PEM_PARSE_C
-static_assert (false, "MBEDTLS_PEM_PARSE_C should be defined");
-#endif
-#ifndef MBEDTLS_CTR_DRBG_C
-static_assert (false, "MBEDTLS_CTR_DRBG_C should be defined");
-#endif
-#ifndef MBEDTLS_X509_CRT_PARSE_C
-static_assert (false, "MBEDTLS_X509_CRT_PARSE_C should be defined");
-#endif
-#ifndef MBEDTLS_FS_IO
-static_assert (false, "MBEDTLS_FS_IO should be defined");
-#endif
-//#ifndef MBEDTLS_USE_PSA_CRYPTO
-//static_assert (false, "MBEDTLS_USE_PSA_CRYPTO should be defined");
-//#endif
-#ifdef MBEDTLS_X509_REMOVE_INFO
-static_assert (false, "MBEDTLS_X509_REMOVE_INFO should not be defined");
-#endif
-
-
-#if MBEDTLS_VERSION_MAJOR == 2
-#elif MBEDTLS_VERSION_MAJOR == 3
-#else
-static_assert (false, "MbedTLS version other than 2 or 3");
-#endif
 
 #ifdef HAVE_CLOUD
 static MHD_Daemon* micro_httpd{nullptr};
@@ -732,7 +689,7 @@ static MHD_Result request_handler([[maybe_unused]] void* closure, MHD_Connection
             // The url passed would contain just /index
             // Get the query keys/values separately.
             // MHD has already percent-decoded the value(s).
-            const auto query_iterator = [](void* opaque_query, enum MHD_ValueKind, const char* key, const char* value) -> MHD_Result
+            const auto query_iterator = [](void* opaque_query, MHD_ValueKind, const char* key, const char* value) -> MHD_Result
             {
                 auto* query = static_cast<decltype(request.query)*>(opaque_query);
                 query->insert_or_assign(key ? key : "", value ? value : "");
@@ -878,7 +835,7 @@ void start_secure_web_server()
     | MHD_USE_TLS
         ;
 
-    const uint16_t port = static_cast<decltype(port)>(filter::string::convert_to_int(config::logic::https_network_port()));
+    const auto port = static_cast<uint16_t>(filter::string::convert_to_int(config::logic::https_network_port()));
     if (port < 1024)
     {
         database::logs::log("Secure web server port number", port, "is too low");

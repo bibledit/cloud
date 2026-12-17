@@ -17,14 +17,25 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
+
+#include <chrono>
+#include <signal.h>
+#include <stdlib.h>
+#include <algorithm>
+#include <iostream>
+#include <string>
+#include <vector>
+#include <config.h>
+#include <config/logic.h>
+#include <filter/passage.h>
+#include <sqlite/sqlite3.h>
 #include <webserver/webserver.h>
 #include <webserver/request.h>
 #include <library/bibledit.h>
 #include <config/globals.h>
 #include <filter/url.h>
 #include <filter/string.h>
-#include <filter/date.h>
 #include <thread>
 #include <timer/index.h>
 #include <database/config/general.h>
@@ -32,7 +43,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <database/logs.h>
 #include <database/mappings.h>
 #include <database/books.h>
-#include <setup/index.h>
 #include <setup/logic.h>
 #include <library/locks.h>
 #ifdef HAVE_CLOUD

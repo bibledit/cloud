@@ -180,39 +180,26 @@ std::string manual_user_facing_url ()
 
 
 // Returns the path to the secure server's private key.
-std::string server_key_path (const bool force)
+std::string server_key_path(const bool force)
 {
-  // Try the correct config file first.
-  const std::string path = filter_url_create_root_path ({config::logic::config_folder (), "privkey.pem"});
-  if (force || file_or_dir_exists (path)) return path;
-  // Nothing found.
-  return std::string();
+    // Try the correct config file first.
+    if (std::string path = filter_url_create_root_path({config_folder(), "privkey.pem"});
+        force or file_or_dir_exists(path))
+        return path;
+    // Nothing found.
+    return {};
 }
 
 
 // Returns the path to the secure server's public certificate.
-std::string server_certificate_path (const bool force)
+std::string server_certificate_path(const bool force)
 {
-  // Try the correct config file first.
-  const std::string path = filter_url_create_root_path ({config::logic::config_folder (), "cert.pem"});
-  if (force || file_or_dir_exists (path)) return path;
-  // Nothing found.
-  return std::string();
-}
-
-
-// Returns the path to the secure server's certificates of the signing authorities.
-// This file contains the chain of trusted certificate authorities that have issued the server certificate.
-// At the top of the file will be the intermediate authority that issued the server certificate.
-// Next can be more intermediate authorities.
-// At the bottom of the file should be the trusted root certificate.
-std::string authorities_certificates_path (const bool force)
-{
-  // Try the correct config file first.
-  const std::string path = filter_url_create_root_path ({config::logic::config_folder (), "chain.pem"});
-  if (force || file_or_dir_exists (path)) return path;
-  // Nothing found.
-  return std::string();
+    // Try the correct config file first.
+    if (std::string path = filter_url_create_root_path({config_folder(), "cert.pem"});
+        force or file_or_dir_exists(path))
+        return path;
+    // Nothing found.
+    return {};
 }
 
 

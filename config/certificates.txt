@@ -1,0 +1,5 @@
+Generate a certificate, not trusted, for testing the secure web server
+
+mkcert localhost 127.0.0.1 ::1
+mv localhost+2-key.pem privkey.pem
+mv localhost+2.pem cert.pem

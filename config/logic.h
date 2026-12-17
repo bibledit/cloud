@@ -39,6 +39,7 @@ std::string site_url (const Webserver_Request& webserver_request);
 std::string manual_user_facing_url ();
 std::string server_key_path (bool force);
 std::string server_certificate_path (bool force);
+std::string authorities_certificates_path (bool force);
 bool enforce_https_browser ();
 bool enforce_https_client ();
 void swipe_enabled (Webserver_Request& webserver_request, std::string& script);

@@ -203,6 +203,23 @@ std::string server_certificate_path(const bool force)
 }
 
 
+// Returns the path to the secure server's certificates of the signing authorities.
+// This file contains the chain of trusted certificate authorities that have issued the server certificate.
+// At the top of the file will be the intermediate authority that issued the server certificate.
+// Next can be more intermediate authorities.
+// At the bottom of the file should be the trusted root certificate.
+// See also https://github.com/bibledit/cloud/issues/235
+std::string authorities_certificates_path(const bool force)
+{
+    // Try the correct config file first.
+    if (std::string path = filter_url_create_root_path ({config_folder (), "chain.pem"});
+        force or file_or_dir_exists (path))
+        return path;
+    // Nothing found.
+    return {};
+}
+
+
 // Whether to enforce https traffic for browser communications.
 bool enforce_https_browser ()
 {

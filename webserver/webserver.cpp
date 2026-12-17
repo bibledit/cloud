@@ -877,6 +877,27 @@ void start_secure_web_server()
         return;
     }
 
+
+    // With libmicrohttpd don't add the chain separately. Todo test it well, then clean up
+    // MHD_OPTION_HTTPS_MEM_CERT accepts a PEM string,
+    // and that string can contain several certificates concatenated:
+    // the leaf first, then the rest of the chain.
+    // So you just load the fullchain file into server_certificate instead of the leaf-only file.
+
+
+    const std::string authorities_certificate_path{config::logic::authorities_certificates_path(false)};
+    if (authorities_certificate_path.empty())
+    {
+        database::logs::log("Cannot find authorities certificate in", config::logic::authorities_certificates_path(true), "so not running secure server");
+        return;
+    }
+    const static std::string authorities_certificate = filter_url_file_get_contents(authorities_certificate_path);
+    if (authorities_certificate.empty()) // Todo use this.
+    {
+        database::logs::log("Cannot read", authorities_certificate_path, "so not running secure server");
+        return;
+    }
+
     // Validate PEM encoding and private key/certificate match.
     // Expiration and trust problems are warnings.
     if (not validate_tls_certificates(server_key, server_certificate))
@@ -893,7 +914,7 @@ void start_secure_web_server()
                                    MHD_OPTION_CONNECTION_LIMIT, 200u, // Maximum simultaneous connections.
                                    MHD_OPTION_NOTIFY_COMPLETED, &request_completed, nullptr, // Callback + its cls.
                                    MHD_OPTION_HTTPS_MEM_KEY, server_key.c_str(), // TLS private key.
-                                   MHD_OPTION_HTTPS_MEM_CERT, server_certificate.c_str(), // TLS certificate.
+                                   MHD_OPTION_HTTPS_MEM_CERT, authorities_certificate.c_str(), // TLS certificate.
                                    MHD_OPTION_END);
     if (not micro_httpd)
     {

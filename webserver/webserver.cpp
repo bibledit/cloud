@@ -864,18 +864,20 @@ void start_secure_web_server()
         return;
     }
 
-    // With libmicrohttpd don't add the chain separately. Todo test it well, then clean up
+    // With libmicrohttpd don't add the chain separately.
     // MHD_OPTION_HTTPS_MEM_CERT accepts a PEM string,
     // and that string can contain several certificates concatenated:
     // the leaf first, then the rest of the chain.
     // So you just load the fullchain file into server_certificate instead of the leaf-only file.
+    // The full chain is needed because many Bibledit clients don't have access to the trust store.
+    // Without the full chain they cannot connect securely to the Cloud.
     if (config::logic::fullchain_pem_path(false).empty())
     {
         database::logs::log("Cannot find authorities certificate in", config::logic::fullchain_pem_path(true), "so not running secure server");
         return;
     }
     const static std::string fullchain_pem = filter_url_file_get_contents(config::logic::fullchain_pem_path(false));
-    if (fullchain_pem.empty()) // Todo use this.
+    if (fullchain_pem.empty())
     {
         database::logs::log("Cannot read", config::logic::fullchain_pem_path(true), "so not running secure server");
         return;

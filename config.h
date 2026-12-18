@@ -20,8 +20,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #define VERSION_MAJOR 5
 #define VERSION_MINOR 1
-#define VERSION_PATCH 062
-#define VERSION "5.1.062"
+#define VERSION_PATCH 063
+#define VERSION "5.1.063"
 #define HAVE_LIBPROC
 #define HAVE_EXECINFO
 #define HAVE_MACH_MACH
@@ -29,7 +29,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #define HAVE_UTF8PROC
 #define HAVE_PUGIXML
 #define HAVE_SWORD
-/* #undef HAVE_GTEST */
+#define HAVE_GTEST
 #define PACKAGE_DATA_DIR "/usr/share/bibledit"
 #define PACKAGE_PREFIX_DIR "/usr"
 /* #undef COMPILER_GCC */

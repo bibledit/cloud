@@ -18,9 +18,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 
 #include <algorithm>
+#include <cstddef>
 #include <exception>
 #include <map>
-#include <sstream>
+#include <optional>
 #include <stddef.h>
 #include <stdexcept>
 #include <string>

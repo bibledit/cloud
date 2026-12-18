@@ -26,7 +26,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 namespace filter::shell {
 
 enum class Executable {
-  __start__,
+  _start_,
   chmod,
   df,
   find,
@@ -41,7 +41,7 @@ enum class Executable {
   unzip,
   which,
   zip,
-  __end__,
+  _end_,
 };
 
 #ifdef HAVE_CLOUD

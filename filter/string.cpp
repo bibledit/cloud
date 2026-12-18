@@ -17,6 +17,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <config.h>
+#include <cmath>
 // Suppress errors in Visual Studio 2019.
 // No longer needed since upgrading the UTF8 library?
 #pragma GCC diagnostic push

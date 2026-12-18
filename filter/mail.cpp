@@ -17,6 +17,7 @@
  */
 
 
+#include <config.h>
 #include <filter/mail.h>
 #include <filter/string.h>
 #include <stddef.h>

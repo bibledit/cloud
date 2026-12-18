@@ -17,6 +17,7 @@
  */
 
 
+#include <config.h>
 #include <iomanip>
 #include <sstream>
 #include <stddef.h>

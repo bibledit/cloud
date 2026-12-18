@@ -29,6 +29,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <filter/string.h>
 #include <locale/translate.h>
 #include <pugixml/include.h>
+#include <cmath>
 
 
 Passage::Passage(std::string bible, const int book, const int chapter, std::string verse)

@@ -17,12 +17,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <cstdlib>
-#include <iostream>
-#include <assets/page.h>
 #include <assets/header.h>
-#include <filter/url.h>
-#include <config/globals.h>
+#include <assets/page.h>
+#include <assets/view.h>
 
 
 namespace assets_page {

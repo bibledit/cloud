@@ -17,16 +17,20 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <access/bible.h>
+#include <iomanip>
+#include <map>
+#include <sstream>
 #include <assets/header.h>
+#include <assets/view.h>
+#include <config/logic.h>
 #include <database/config/bible.h>
 #include <database/config/general.h>
+#include <database/config/user.h>
 #include <filter/css.h>
 #include <filter/string.h>
 #include <menu/logic.h>
 #include <navigation/passage.h>
 #include <webserver/request.h>
-#include <database/config/user.h>
 
 
 Assets_Header::Assets_Header (const std::string& title, Webserver_Request& webserver_request) :

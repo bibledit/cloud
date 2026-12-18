@@ -25,7 +25,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <database/logs.h>
 #include <filter/archive.h>
 #include <filter/shell.h>
+#ifdef HAVE_WINDOWS
 #include <filter/string.h>
+#endif
 #include <filter/url.h>
 #include <microtar/microtar.h>
 #include <miniz/miniz.h>

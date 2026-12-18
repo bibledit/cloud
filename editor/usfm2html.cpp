@@ -23,14 +23,13 @@
 #include <filter/usfm.h>
 #include <locale/translate.h>
 #include <styles/logic.h>
-#include <database/logs.h>
 #include <filter/quill.h>
 
 
 void Editor_Usfm2Html::load (std::string usfm)
 {
   // Clean the USFM up.
-  usfm = filter::string::trim (std::move(usfm));
+  usfm = filter::string::trim (usfm);
   usfm.append ("\n");
   // Separate the USFM into markers and text fragments.
   // Load it into the object.
@@ -206,12 +205,6 @@ void Editor_Usfm2Html::process ()
           case stylesv2::Type::long_toc_text:
           case stylesv2::Type::short_toc_text:
           case stylesv2::Type::book_abbrev:
-          {
-            // Output as plain text.
-            close_text_style (false);
-            output_as_is (marker, is_opening_marker);
-            break;
-          }
           case stylesv2::Type::introduction_end:
           {
             // Output as plain text.
@@ -240,14 +233,9 @@ void Editor_Usfm2Html::process ()
           case stylesv2::Type::chapter_label:
           case stylesv2::Type::published_chapter_marker:
           case stylesv2::Type::alternate_chapter_number:
-          {
-            // Output as plain text.
-            close_text_style (false);
-            output_as_is (marker, is_opening_marker);
-            break;
-          }
           case stylesv2::Type::table_row:
           {
+            // Output as plain text.
             close_text_style (false);
             output_as_is (marker, is_opening_marker);
             break;
@@ -315,14 +303,6 @@ void Editor_Usfm2Html::process ()
           case stylesv2::Type::note_standard_content:
           case stylesv2::Type::note_content:
           case stylesv2::Type::note_content_with_endmarker:
-          {
-            if (is_opening_marker) {
-              open_text_style (style->marker, is_embedded_marker);
-            } else {
-              close_text_style (is_embedded_marker);
-            }
-            break;
-          }
           case stylesv2::Type::note_paragraph:
           {
             // This should start a new paragraph, but it is implemented like a character style.
@@ -382,11 +362,6 @@ void Editor_Usfm2Html::process ()
             break;
           }
           case stylesv2::Type::page_break:
-          {
-            close_text_style (false);
-            output_as_is (marker, is_opening_marker);
-            break;
-          }
           case stylesv2::Type::figure:
           {
             close_text_style (false);
@@ -405,14 +380,9 @@ void Editor_Usfm2Html::process ()
           }
           case stylesv2::Type::sidebar_begin:
           case stylesv2::Type::sidebar_end:
-          {
-            // Output as plain text.
-            close_text_style (false);
-            output_as_is (marker, is_opening_marker);
-            break;
-          }
           case stylesv2::Type::peripheral:
           {
+            // Output as plain text.
             close_text_style (false);
             output_as_is (marker, is_opening_marker);
             break;
@@ -725,7 +695,7 @@ int Editor_Usfm2Html::get_word_level_attributes_id(const bool next)
     m_word_level_attributes_id++;
     // The class name for the Quill editor has defined the "0" as class separator.
     // So make sure that the word-level attribute ID never contains any "0".
-    while (std::to_string(m_word_level_attributes_id).find("0") != std::string::npos) {
+    while (std::to_string(m_word_level_attributes_id).find('0') != std::string::npos) {
       m_word_level_attributes_id++;
     }
   }
@@ -751,7 +721,7 @@ void Editor_Usfm2Html::extract_word_level_attributes()
     return;
   
   // Look for the vertical bar. If it's not there, bail out.
-  const size_t bar_position = possible_markup.find("|");
+  const size_t bar_position = possible_markup.find('|');
   if (bar_position == std::string::npos)
     return;
   
@@ -789,7 +759,7 @@ int Editor_Usfm2Html::get_milestone_attributes_id(const bool next)
     m_milestone_attributes_id++;
     // The class name for the Quill editor has defined the "0" as class separator.
     // So make sure that the milestone attribute ID never contains any "0".
-    while (std::to_string(m_milestone_attributes_id).find("0") != std::string::npos) {
+    while (std::to_string(m_milestone_attributes_id).find('0') != std::string::npos) {
       m_milestone_attributes_id++;
     }
   }
@@ -961,7 +931,7 @@ bool road_is_clear(const std::vector<std::string>& markers_and_text,
   // Section 2: Implementation code.
 
   // If the input is not a marker, the road ahead is clear.
-  const std::string input_item = markers_and_text[markers_and_text_pointer];
+  const std::string& input_item = markers_and_text[markers_and_text_pointer];
   if (!filter::usfm::is_usfm_marker (input_item))
     return true;
 

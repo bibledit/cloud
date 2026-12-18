@@ -46,7 +46,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <memory>
 #include <fcntl.h>
 #include <sys/stat.h>
+#ifndef HAVE_WINDOWS
 #include <unistd.h>
+#endif
 #include <chrono>
 #include <errno.h>
 #include <algorithm>

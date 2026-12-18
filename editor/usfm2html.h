@@ -85,7 +85,7 @@ private:
   void add_note (const std::string& citation, const std::string& style);
   void add_note_text (const std::string& text);
   void close_current_note ();
-  void add_note_link (pugi::xml_node& dom_node, const int identifier, const std::string& style, const std::string& text);
+  static void add_note_link (pugi::xml_node& dom_node, const int identifier, const std::string& style, const std::string& text);
   bool road_is_clear ();
   
   // Word-level attributes.

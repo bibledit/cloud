@@ -852,55 +852,38 @@ void start_secure_web_server()
 
     // Check whether all the certificates are there and can be read.
     // If not, log some feedback and don't run the secure web server.
-    const std::string server_key_path{config::logic::server_key_path(false)};
-    if (server_key_path.empty())
+    if (config::logic::privkey_pem_path(false).empty())
     {
-        database::logs::log("Cannot find server private key in", config::logic::server_key_path(true), "so not running secure server");
+        database::logs::log("Cannot find server private key in", config::logic::privkey_pem_path(true), "so not running secure server");
         return;
     }
-    const static std::string server_key = filter_url_file_get_contents(server_key_path);
-    if (server_key.empty())
+    const static std::string privkey_pem = filter_url_file_get_contents(config::logic::privkey_pem_path(false));
+    if (privkey_pem.empty())
     {
-        database::logs::log("Cannot read", server_key_path, "so not running secure server");
+        database::logs::log("Cannot read", config::logic::privkey_pem_path(true), "so not running secure server");
         return;
     }
-    const std::string server_certificate_path{config::logic::server_certificate_path(false)};
-    if (server_certificate_path.empty())
-    {
-        database::logs::log("Cannot find server certificate in", config::logic::server_certificate_path(true), "so not running secure server");
-        return;
-    }
-    const static std::string server_certificate = filter_url_file_get_contents(server_certificate_path);
-    if (server_certificate.empty())
-    {
-        database::logs::log("Cannot read", server_certificate_path, "so not running secure server");
-        return;
-    }
-
 
     // With libmicrohttpd don't add the chain separately. Todo test it well, then clean up
     // MHD_OPTION_HTTPS_MEM_CERT accepts a PEM string,
     // and that string can contain several certificates concatenated:
     // the leaf first, then the rest of the chain.
     // So you just load the fullchain file into server_certificate instead of the leaf-only file.
-
-
-    const std::string authorities_certificate_path{config::logic::authorities_certificates_path(false)};
-    if (authorities_certificate_path.empty())
+    if (config::logic::fullchain_pem_path(false).empty())
     {
-        database::logs::log("Cannot find authorities certificate in", config::logic::authorities_certificates_path(true), "so not running secure server");
+        database::logs::log("Cannot find authorities certificate in", config::logic::fullchain_pem_path(true), "so not running secure server");
         return;
     }
-    const static std::string authorities_certificate = filter_url_file_get_contents(authorities_certificate_path);
-    if (authorities_certificate.empty()) // Todo use this.
+    const static std::string fullchain_pem = filter_url_file_get_contents(config::logic::fullchain_pem_path(false));
+    if (fullchain_pem.empty()) // Todo use this.
     {
-        database::logs::log("Cannot read", authorities_certificate_path, "so not running secure server");
+        database::logs::log("Cannot read", config::logic::fullchain_pem_path(true), "so not running secure server");
         return;
     }
 
     // Validate PEM encoding and private key/certificate match.
     // Expiration and trust problems are warnings.
-    if (not validate_tls_certificates(server_key, server_certificate))
+    if (not validate_tls_certificates(privkey_pem, fullchain_pem))
     {
         database::logs::log("Invalid TLS certificates, so not running secure server");
         return;
@@ -913,8 +896,8 @@ void start_secure_web_server()
                                    MHD_OPTION_THREAD_POOL_SIZE, thread_count, // Worker threads.
                                    MHD_OPTION_CONNECTION_LIMIT, 200u, // Maximum simultaneous connections.
                                    MHD_OPTION_NOTIFY_COMPLETED, &request_completed, nullptr, // Callback + its cls.
-                                   MHD_OPTION_HTTPS_MEM_KEY, server_key.c_str(), // TLS private key.
-                                   MHD_OPTION_HTTPS_MEM_CERT, authorities_certificate.c_str(), // TLS certificate.
+                                   MHD_OPTION_HTTPS_MEM_KEY, privkey_pem.c_str(), // TLS private key.
+                                   MHD_OPTION_HTTPS_MEM_CERT, fullchain_pem.c_str(), // TLS full chain certificate.
                                    MHD_OPTION_END);
     if (not micro_httpd)
     {

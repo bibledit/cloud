@@ -40,10 +40,9 @@
 #include <checksum/logic.h>
 #include <bb/logic.h>
 #include <demo/logic.h>
-
+#include <classes/merge.h>
 #include "database/users.h"
 #include <session/logic.h>
-
 #include "filter/string.hpp"
 
 

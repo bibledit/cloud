@@ -17,6 +17,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <algorithm>
+#include <config.h>
+#include <functional>
+#include <stddef.h>
 #include <bb/logic.h>
 #include <bb/manage.h>
 #include <changes/changes.h>
@@ -27,17 +31,21 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <client/logic.h>
 #include <collaboration/index.h>
 #include <config/globals.h>
+#include <config/logic.h>
 #include <consistency/index.h>
 #include <database/userresources.h>
 #include <database/config/general.h>
+#include <database/config/user.h>
 #include <developer/index.h>
 #include <edit/index.h>
 #include <editone/index.h>
 #include <editusfm/index.h>
 #include <email/index.h>
+#include <filter/css.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/url.h>
+#include <images/index.h>
 #include <index/index.h>
 #include <index/listing.h>
 #include <journal/index.h>
@@ -48,17 +56,21 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <mapping/index.h>
 #include <menu/index.h>
 #include <menu/logic.h>
+#include <nlohmann/json.hpp>
 #include <notes/index.h>
 #include <paratext/index.h>
 #include <personalize/index.h>
 #include <public/index.h>
 #include <public/logic.h>
+#include <read/index.h>
 #include <resource/bbgateway.h>
 #include <resource/cache.h>
+#include <resource/comparative9edit.h>
 #include <resource/index.h>
 #include <resource/manage.h>
 #include <resource/studylight.h>
 #include <resource/sword.h>
+#include <resource/translated9edit.h>
 #include <resource/user9edit.h>
 #include <resource/user9view.h>
 #include <search/all.h>
@@ -71,6 +83,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <search/strong.h>
 #include <search/strongs.h>
 #include <sendreceive/index.h>
+#include <session/logic.h>
 #include <session/login.h>
 #include <session/logout.h>
 #include <styles/indexm.h>
@@ -78,18 +91,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <user/account.h>
 #include <user/notifications.h>
 #include <versification/index.h>
+#include <webserver/request.h>
 #include <workspace/index.h>
 #include <workspace/logic.h>
 #include <workspace/organize.h>
-#include <nlohmann/json.hpp>
-#include <filter/css.h>
-#include <images/index.h>
-#include <read/index.h>
-#include <resource/comparative9edit.h>
-#include <resource/translated9edit.h>
-#include <webserver/request.h>
-#include <database/config/user.h>
-#include <session/logic.h>
+
 
 std::string menu_logic_href(std::string href)
 {

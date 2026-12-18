@@ -18,7 +18,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
+#include <map>
+#include <random>
+#include <string>
 
 extern std::string config_globals_document_root;
 extern bool config_globals_open_installation;

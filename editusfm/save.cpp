@@ -36,7 +36,7 @@
 #include <bb/logic.h>
 #include <sendreceive/logic.h>
 #include <database/bibles.h>
-
+#include <classes/merge.h>
 #include <session/logic.h>
 
 

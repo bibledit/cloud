@@ -17,12 +17,16 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <index/listing.h>
-#include <assets/view.h>
+#include <algorithm>
+#include <array>
+#include <sstream>
+#include <string_view>
+#include <vector>
 #include <assets/page.h>
+#include <assets/view.h>
 #include <filter/roles.h>
 #include <filter/url.h>
-#include <filter/string.h>
+#include <index/listing.h>
 #include <locale/translate.h>
 #include <menu/logic.h>
 #include <pugixml/include.h>

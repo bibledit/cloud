@@ -39,7 +39,7 @@
 #include <access/bible.h>
 #include <bb/logic.h>
 #include <sendreceive/logic.h>
-
+#include <classes/merge.h>
 #include <session/logic.h>
 
 

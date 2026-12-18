@@ -459,7 +459,7 @@ void http_server_acceptor_processor(SOCKET listen_socket)
 
 #ifdef HAVE_WINDOWS
 // This http server uses Windows sockets.
-void http_server()
+void plain_web_server()
 {
     int result;
     bool listener_healthy = true;

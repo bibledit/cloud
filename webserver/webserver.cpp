@@ -386,6 +386,8 @@ void plain_web_server()
             tv.tv_sec = 60;
             tv.tv_usec = 0;
             setsockopt(conn_fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+            tv.tv_sec = 120;
+            setsockopt(conn_fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
 
             // The client's remote IPv6 address in hexadecimal digits separated by colons.
             // IPv4 addresses are mapped to IPv6 addresses.
@@ -438,8 +440,9 @@ void http_server_acceptor_processor(SOCKET listen_socket)
     if (client_socket != INVALID_SOCKET)
     {
         // Set timeout on receive, in milliseconds.
-        const char* tv = "600000";
-        setsockopt(client_socket, SOL_SOCKET, SO_RCVTIMEO, tv, sizeof (tv));
+        const DWORD timeout_ms = 60000; // 1 minute
+        setsockopt(client_socket, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char*>(&timeout_ms), sizeof(timeout_ms));
+        setsockopt(client_socket, SOL_SOCKET, SO_SNDTIMEO, reinterpret_cast<const char*>(&timeout_ms), sizeof(timeout_ms));
 
         // The client's remote IPv4 address in dotted notation.
         std::string clientaddress;
@@ -933,13 +936,13 @@ static std::vector<std::thread> thread_pool;
 //   The underlying std::deque is unlikely to give severe heap fragmentation
 //   because it allocates a block on the heap for many elements at once,
 //   dozens or hundreds per chunk.
-static std::queue<std::function<void()>> tasks;
+static std::queue<std::function<void()>> tasks_queue;
 
 // Mutex to synchronize access to shared data.
-static std::mutex mutex;
+static std::mutex tasks_mutex;
 
 // Condition variable to signal changes in the state of the tasks queue.
-static std::condition_variable cv;
+static std::condition_variable tasks_cv;
 
 // Flag to indicate whether the thread pool should run.
 static std::atomic run_pool {false};
@@ -960,12 +963,12 @@ void start_thread_pool(const std::size_t num_threads)
                 // before executing the task so that other threads can perform enqueue tasks.
                 {
                     // Locking the queue so that data can be shared safely.
-                    std::unique_lock lock(mutex);
+                    std::unique_lock lock(tasks_mutex);
 
                     // Waiting until there is a task to execute or the pool is stopped.
                     // While in .wait it unlocks the mutex on the queue.
-                    cv.wait(lock, [] {
-                        return not tasks.empty() or not run_pool;
+                    tasks_cv.wait(lock, [] {
+                        return not tasks_queue.empty() or not run_pool;
                     });
 
                     // Exit the thread in case the pool is stopped, disregarding pending http requests.
@@ -973,8 +976,8 @@ void start_thread_pool(const std::size_t num_threads)
                         return;
 
                     // Get the next task from the queue.
-                    task = std::move(tasks.front());
-                    tasks.pop();
+                    task = std::move(tasks_queue.front());
+                    tasks_queue.pop();
                 }
 
                 // Run the task in this thread.
@@ -992,10 +995,13 @@ void stop_thread_pool()
         return;
 
     // Indicate stop.
-    run_pool = false;
+    {
+        std::lock_guard lock(tasks_mutex);
+        run_pool = false;
+    }
 
     // Notify all threads
-    cv.notify_all();
+    tasks_cv.notify_all();
 
     // Join all worker threads, if possible, to ensure they have completed their tasks.
     std::ranges::for_each(thread_pool, [](std::thread &t)
@@ -1010,13 +1016,13 @@ void stop_thread_pool()
 
 void enqueue_task(std::function<void()> task)
 {
-    bool large_queue {false};
+    bool large_queue;
     {
-        std::unique_lock lock(mutex);
-        tasks.emplace(std::move(task));
-        large_queue = tasks.size() > 50;
+        std::unique_lock lock(tasks_mutex);
+        tasks_queue.emplace(std::move(task));
+        large_queue = tasks_queue.size() > 50;
     }
-    cv.notify_one();
+    tasks_cv.notify_one();
     // If the queue gets too large, it waits shortly.
     // That should reduce the request rate.
     if (large_queue)

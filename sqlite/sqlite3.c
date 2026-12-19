@@ -30,6 +30,8 @@
 #pragma clang diagnostic ignored "-Wunreachable-code"
 #pragma clang diagnostic ignored "-Wcast-qual"
 #pragma clang diagnostic ignored "-Wunused-but-set-variable"
+#pragma GCC diagnostic ignored "-Wundef"
+
 
 #define SQLITE_CORE 1
 #define SQLITE_AMALGAMATION 1

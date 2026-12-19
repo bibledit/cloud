@@ -3,6 +3,8 @@
 #pragma clang diagnostic ignored "-Wassign-enum"
 #pragma clang diagnostic ignored "-Wcomma"
 #pragma clang diagnostic ignored "-Wconversion"
+#pragma GCC diagnostic ignored "-Wundef"
+
 /* istack.c -- inline stack for compatibility with Mosaic
 
   (c) 1998-2006 (W3C) MIT, ERCIM, Keio University

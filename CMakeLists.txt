@@ -100,6 +100,10 @@ message(STATUS "Build unit tests is ${BUILD_UNITTESTS} (disable: $cmake -DBUILD_
 add_compile_options(-g)
 
 
+# Compiler error if a definition is not defined.
+add_compile_options(-Werror=undef)
+
+
 # Enable compiler warnings.
 add_compile_options(-Wall -Wextra -Wpedantic -Wno-unknown-pragmas -Wno-pragmas)
 add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wshadow>)

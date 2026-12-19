@@ -34,6 +34,8 @@ typedef unsigned char mz_validate_uint16[sizeof(mz_uint16) == 2 ? 1 : -1];
 typedef unsigned char mz_validate_uint32[sizeof(mz_uint32) == 4 ? 1 : -1];
 typedef unsigned char mz_validate_uint64[sizeof(mz_uint64) == 8 ? 1 : -1];
 
+#pragma GCC diagnostic ignored "-Wundef"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

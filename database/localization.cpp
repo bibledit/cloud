@@ -17,10 +17,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <map>
+#include <unordered_map>
+#include <utility>
+#include <vector>
 #include <database/localization.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <config/globals.h>
 #include <database/sqlite.h>
 #include <locale/logic.h>
 

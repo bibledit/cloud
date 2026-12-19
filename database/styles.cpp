@@ -17,14 +17,22 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <database/styles.h>
-#include <database/sqlite.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/number.h>
-#include <locale/translate.h>
-#include <styles/logic.h>
+#include <algorithm>
+#include <iterator>
+#include <mutex>
+#include <ranges>
+#include <sstream>
+#include <string.h>
+#include <string_view>
+#include <utility>
+#include <variant>
 #include <database/logic.h>
+#include <database/sqlite.h>
+#include <database/styles.h>
+#include <filter/number.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <styles/logic.h>
 
 
 // This is the database for the styles.

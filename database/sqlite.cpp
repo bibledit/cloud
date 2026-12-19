@@ -17,6 +17,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <algorithm>
+#include <mutex>
+#include <ostream>
+#include <utility>
 #include <database/logic.h>
 #include <database/logs.h>
 #include <database/sqlite.h>

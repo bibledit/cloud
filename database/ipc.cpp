@@ -17,14 +17,18 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <algorithm>
+#include <functional>
+#include <ranges>
+#include <utility>
+#include <vector>
 #include <database/ipc.h>
 #include <database/logic.h>
 #include <filter/date.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#include <webserver/request.h>
-
 #include <session/logic.h>
+#include <webserver/request.h>
 
 
 // Database resilience: Stored in plain file system.

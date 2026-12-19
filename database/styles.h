@@ -19,7 +19,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
+#include <list>
+#include <map>
+#include <optional>
+#include <string>
+#include <vector>
 #include <styles/logic.h>
 
 namespace database::styles {

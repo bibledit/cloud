@@ -17,13 +17,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <map>
+#include <config/globals.h>
 #include <database/check.h>
-#include <filter/url.h>
+#include <database/sqlite.h>
 #include <filter/passage.h>
 #include <filter/string.h>
-#include <config/globals.h>
-#include <database/sqlite.h>
-#include <database/check.h>
+#include <filter/url.h>
 #include <locale/translate.h>
 
 

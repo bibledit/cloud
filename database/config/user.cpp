@@ -17,6 +17,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <algorithm>
+#include <config.h>
+#include <functional>
+#include <map>
+#include <ranges>
+#include <database/bibles.h>
 #include <database/logic.h>
 #include <database/styles.h>
 #include <database/users.h>
@@ -28,9 +34,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <filter/url.h>
 #include <session/logic.h>
 #include <webserver/request.h>
-
-#include <database/bibles.h>
-
 #include "filter/string.hpp"
 
 

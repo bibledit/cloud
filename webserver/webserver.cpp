@@ -949,6 +949,8 @@ static std::atomic run_pool {false};
 
 void start_thread_pool(const std::size_t num_threads)
 {
+    database::logs::log("Start thread pool: Web request tasks queue size is ", tasks_queue.size()); // Todo
+
     // Guard against double starting.
     if (run_pool)
         return;
@@ -990,6 +992,8 @@ void start_thread_pool(const std::size_t num_threads)
 
 void stop_thread_pool()
 {
+    database::logs::log("Stop thread pool: Web request tasks queue size is ", tasks_queue.size()); // Todo
+
     // Guard against double stopping.
     if (not run_pool)
         return;
@@ -1011,6 +1015,9 @@ void stop_thread_pool()
     });
     // Clear them so they are no longer available on a possible subsequent shutdown.
     thread_pool.clear();
+    // Clear remaining tasks. // Todo
+    // while (not tasks_queue.empty())
+    //     tasks_queue.pop();
 }
 
 

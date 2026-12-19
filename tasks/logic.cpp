@@ -171,12 +171,15 @@ bool tasks_logic_queued_or_running(const enums::task task, const std::vector<std
 }
 
 
-/**
- *
- * @param task Copied to process it safely.
- */
+// The parameter "task" is copied (not passed by reference) by design.
+// This is needed because the caller removes the task from the queue
+// while the task is in progress.
 static void tasks_logic_run_one(database::tasks::Task task)
 {
+#ifdef HAVE_WINDOWS
+// Fix for Visual Studio 2026: fatal error C1001: Internal compiler error.
+#pragma optimize("", off)
+#endif
     const auto [parameter1, parameter2, parameter3, parameter4] = extract(task.parameters);
 
     switch (task.task)
@@ -488,6 +491,9 @@ static void tasks_logic_run_one(database::tasks::Task task)
         }
     }
 }
+#ifdef HAVE_WINDOWS
+#pragma optimize("", on)
+#endif
 
 
 void tasks_logic_start_thread_pool(const std::size_t num_threads)

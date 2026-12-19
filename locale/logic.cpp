@@ -17,12 +17,15 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <locale/logic.h>
-#include <locale/translate.h>
+#include <algorithm>
+#include <utility>
+#include <vector>
+#include <config/globals.h>
+#include <filter/date.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#include <filter/date.h>
-#include <config/globals.h>
+#include <locale/logic.h>
+#include <locale/translate.h>
 
 
 // Takes a month from 1 to 12, and returns its localized name.

@@ -19,7 +19,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
+#include <map>
+#include <string>
+#include <unordered_map>
 
 std::string locale_logic_month (int month);
 std::string locale_logic_date (int seconds);

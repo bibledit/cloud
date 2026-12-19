@@ -17,9 +17,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
-#include <database/config/general.h>
+#include <string>
+#include <vector>
 #include <database/localization.h>
+#include <database/config/general.h>
 #include <filter/string.h>
 
 

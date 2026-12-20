@@ -17,27 +17,26 @@
  */
 
 
-#include <notes/notes.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/usfm.h>
-#include <filter/string.h>
-#include <filter/css.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/notes.h>
+#include <iomanip>
+#include <math.h>
+#include <numeric>
+#include <sstream>
+#include <vector>
 #include <access/bible.h>
-#include <ipc/focus.h>
 #include <access/logic.h>
-
 #include <database/bibles.h>
-
+#include <database/notes.h>
 #include <database/config/user.h>
+#include <filter/css.h>
+#include <filter/passage.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/usfm.h>
+#include <ipc/focus.h>
+#include <locale/translate.h>
+#include <notes/notes.h>
 #include <session/logic.h>
-
-#include "filter/passage.h"
+#include <webserver/request.h>
 #include "filter/string.hpp"
 
 

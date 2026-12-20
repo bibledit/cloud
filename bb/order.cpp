@@ -17,20 +17,21 @@
  */
 
 
-#include <bb/order.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <cstddef>
+#include <map>
+#include <utility>
+#include <vector>
+#include <access/bible.h>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <bb/order.h>
+#include <database/books.h>
+#include <database/config/bible.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <webserver/request.h>
-#include <database/config/bible.h>
-#include <database/books.h>
 #include <locale/translate.h>
-#include <access/bible.h>
-#include <menu/logic.h>
-#include <bb/manage.h>
-
+#include <webserver/request.h>
 #include "filter/passage.h"
 
 

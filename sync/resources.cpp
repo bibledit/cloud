@@ -27,6 +27,7 @@
 #include <tasks/logic.h>
 
 #include "filter/string.hpp"
+#include "tasks/enums.h"
 
 
 std::string sync_resources_url()

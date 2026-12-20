@@ -17,10 +17,19 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config.h>
 #include "styles/logic.h"
+#include <algorithm>
+#include <chrono>
+#include <config.h>
+#include <cstddef>
+#include <functional>
+#include <limits>
+#include <pugixml.hpp>
+#include <sstream>
+#include <thread>
 #include <bb/logic.h>
 #include <book/create.h>
+#include <classes/merge.h>
 #include <client/logic.h>
 #include <database/bibleactions.h>
 #include <database/bibles.h>
@@ -38,6 +47,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <filter/date.h>
 #include <filter/diff.h>
 #include <filter/git.h>
+#include <filter/passage.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/text.h>
@@ -51,7 +61,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include "html/text.h"
 #include "text/text.h"
 #include "webserver/request.h"
-#include <classes/merge.h>
 
 
 void bible_logic::store_chapter(const std::string& bible, const int book, const int chapter, const std::string& usfm)

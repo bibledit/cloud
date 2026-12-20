@@ -17,20 +17,28 @@
  */
 
 
-#include <styles/sheetm.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <filter/roles.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
+#include <algorithm>
+#include <functional>
+#include <list>
+#include <map>
+#include <ranges>
+#include <sstream>
+#include <utility>
+#include <vector>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
 #include <database/logic.h>
-#include "database/styles.h"
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <locale/translate.h>
 #include <pugixml/include.h>
-
 #include <session/logic.h>
+#include <styles/logic.h>
+#include <styles/sheetm.h>
+#include <webserver/request.h>
+#include "database/styles.h"
 
 
 std::string styles_sheetm_url()

@@ -19,9 +19,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
-#include <database/styles.h>
-
+#include <string>
+#include <utility>
+#include <vector>
 class HtmlText;
 
 class Html_Header

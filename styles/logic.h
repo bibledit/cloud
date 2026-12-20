@@ -19,8 +19,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
-
+#include <iosfwd>
+#include <list>
+#include <map>
+#include <optional>
+#include <string>
+#include <utility>
+#include <variant>
 
 namespace stylesv2 {
 enum class Type : int

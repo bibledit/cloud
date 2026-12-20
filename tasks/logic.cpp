@@ -17,6 +17,24 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <algorithm>
+#include <atomic>
+#include <chrono>
+#include <condition_variable>
+#include <config.h>
+#include <cstdlib>
+#include <deque>
+#include <exception>
+#include <functional>
+#include <iomanip>
+#include <list>
+#include <mutex>
+#include <ratio>
+#include <signal.h>
+#include <sstream>
+#include <stdexcept>
+#include <thread>
+#include <utility>
 #include <bb/import_run.h>
 #include <bb/logic.h>
 #include <changes/logic.h>

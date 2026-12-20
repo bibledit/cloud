@@ -40,6 +40,8 @@
 #include <tasks/logic.h>
 #include <jobs/index.h>
 
+#include "tasks/enums.h"
+
 
 std::string changes_manage_url ()
 {

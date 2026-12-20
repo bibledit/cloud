@@ -35,6 +35,8 @@
 #include <menu/logic.h>
 #include <bb/manage.h>
 
+#include "tasks/enums.h"
+
 
 std::string resource_bible2resource_url ()
 {

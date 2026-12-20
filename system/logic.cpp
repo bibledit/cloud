@@ -43,6 +43,8 @@
 #include <search/logic.h>
 #include <user/logic.h>
 
+#include "tasks/enums.h"
+
 
 std::string system_logic_bibles_file_name ()
 {

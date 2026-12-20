@@ -37,6 +37,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <webserver/request.h>
 #include <dialog/select.h>
 
+#include "tasks/enums.h"
+
 
 const char* developer_index_url()
 {

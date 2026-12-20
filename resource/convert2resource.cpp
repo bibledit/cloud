@@ -30,6 +30,8 @@
 #include <locale/translate.h>
 #include <tasks/logic.h>
 
+#include "tasks/enums.h"
+
 
 void convert_bible_to_resource (std::string bible)
 {

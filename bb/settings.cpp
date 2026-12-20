@@ -18,42 +18,43 @@
 
 
 #include <config.h>
-#include <bb/settings.h>
-#include <assets/view.h>
+#include <map>
+#include <optional>
+#include <pugixml.hpp>
+#include <sstream>
+#include <vector>
+#include <access/bible.h>
+#include <access/logic.h>
+#include <assets/header.h>
 #include <assets/page.h>
+#include <assets/view.h>
+#include <bb/logic.h>
+#include <bb/manage.h>
+#include <bb/settings.h>
+#include <book/create.h>
+#include <client/logic.h>
+#include <database/bibles.h>
+#include <database/books.h>
+#include <database/check.h>
+#include <database/versifications.h>
+#include <database/config/bible.h>
+#include <database/config/user.h>
+#include <dialog/books.h>
+#include <dialog/select.h>
+#include <dialog/yes.h>
+#include <filter/passage.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#include <webserver/request.h>
-#include <database/versifications.h>
-#include <database/books.h>
-#include <database/config/bible.h>
-#include <database/mappings.h>
-#include <database/check.h>
 #include <locale/translate.h>
-#include <dialog/entry.h>
-#include <dialog/yes.h>
-#include <dialog/select.h>
-#include <dialog/books.h>
-#include <access/bible.h>
-#include <book/create.h>
-#include <bb/logic.h>
-#include <client/logic.h>
-#include <bb/manage.h>
-#include <assets/header.h>
-#include <menu/logic.h>
 #include <resource/external.h>
-#include <sword/logic.h>
-#include <tasks/logic.h>
-#include <system/index.h>
-#include <access/logic.h>
-#include <database/bibles.h>
-#include "database/styles.h"
-#include <pugixml/include.h>
-
-#include <database/config/user.h>
 #include <session/logic.h>
-#include <filter/passage.h>
+#include <sword/logic.h>
+#include <system/index.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
+#include <webserver/request.h>
+#include "database/styles.h"
 
 
 std::string bible_settings_url ()

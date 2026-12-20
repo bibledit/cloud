@@ -59,6 +59,7 @@
 
 #include "filter/string.hpp"
 #include "html/text.h"
+#include "tasks/enums.h"
 
 
 /*

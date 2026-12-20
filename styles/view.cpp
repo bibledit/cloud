@@ -17,22 +17,30 @@
  */
 
 
-#include <styles/view.h>
-#include <styles/logic.h>
-#include <assets/view.h>
+#include <algorithm>
+#include <list>
+#include <map>
+#include <optional>
+#include <ranges>
+#include <utility>
+#include <variant>
+#include <vector>
+#include <assets/external.h>
+#include <assets/header.h>
 #include <assets/page.h>
+#include <assets/view.h>
 #include <dialog/entry.h>
 #include <dialog/select.h>
 #include <filter/roles.h>
-#include <filter/url.h>
 #include <filter/string.h>
-#include <webserver/request.h>
+#include <filter/url.h>
 #include <locale/translate.h>
-#include <styles/sheets.h>
-#include <assets/header.h>
-#include <assets/external.h>
-#include "database/styles.h"
 #include <session/logic.h>
+#include <styles/logic.h>
+#include <styles/sheets.h>
+#include <styles/view.h>
+#include <webserver/request.h>
+#include "database/styles.h"
 
 
 std::string styles_view_url ()

@@ -44,6 +44,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <webserver/request.h>
 
 #include "database/sword.h"
+#include "tasks/enums.h"
 
 
 std::string system_index_url()

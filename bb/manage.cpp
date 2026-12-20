@@ -17,32 +17,31 @@
  */
 
 
-#include <bb/manage.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <algorithm>
+#include <map>
+#include <pugixml.hpp>
+#include <sstream>
+#include <vector>
+#include <access/bible.h>
 #include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/git.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <webserver/request.h>
-#include <database/versifications.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <bb/logic.h>
+#include <bb/manage.h>
+#include <client/logic.h>
+#include <config/logic.h>
+#include <database/bibles.h>
 #include <database/privileges.h>
-#include <database/config/bible.h>
-#include <locale/translate.h>
+#include <demo/logic.h>
 #include <dialog/entry.h>
 #include <dialog/yes.h>
-#include <access/bible.h>
-#include <bb/logic.h>
-#include <client/logic.h>
-#include <menu/logic.h>
-#include <demo/logic.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <locale/translate.h>
 #include <search/logic.h>
-
-#include <database/bibles.h>
-#include <pugixml/include.h>
-
 #include <session/logic.h>
+#include <webserver/request.h>
 
 
 std::string bible_manage_url ()

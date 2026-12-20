@@ -17,16 +17,21 @@
  */
 
 
-#include <styles/css.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/css.h>
-#include <styles/logic.h>
-#include <database/config/bible.h>
-#include <fonts/logic.h>
-#include <filter/quill.h>
+#include <algorithm>
+#include <functional>
+#include <optional>
+#include <stddef.h>
+#include <utility>
 #include <database/styles.h>
+#include <database/config/bible.h>
+#include <filter/css.h>
 #include <filter/number.h>
+#include <filter/quill.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <fonts/logic.h>
+#include <styles/css.h>
+#include <styles/logic.h>
 
 
 Styles_Css::Styles_Css(std::string  stylesheet) : m_stylesheet(std::move(stylesheet)) { }

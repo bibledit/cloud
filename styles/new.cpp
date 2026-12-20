@@ -17,20 +17,26 @@
  */
 
 
-#include <styles/new.h>
-#include <styles/view.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <filter/roles.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <styles/sheets.h>
+#include <algorithm>
+#include <functional>
+#include <map>
+#include <string_view>
+#include <utility>
+#include <vector>
 #include <assets/header.h>
-#include "database/styles.h"
+#include <assets/page.h>
+#include <assets/view.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <locale/translate.h>
 #include <session/logic.h>
-
+#include <styles/logic.h>
+#include <styles/new.h>
+#include <styles/sheets.h>
+#include <styles/view.h>
+#include <webserver/request.h>
+#include "database/styles.h"
 #include "filter/string.hpp"
 
 
@@ -113,7 +119,7 @@ std::string styles_new(Webserver_Request& webserver_request)
     // Generate the option HTML for all possible base styles and set it on the page.
     {
         std::vector markers{database::styles::get_markers(stylesv2::standard_sheet())};
-        markers.emplace_back(std::string());
+        markers.emplace_back();
         std::ranges::sort(markers);
         for (const auto& marker : markers)
             view.add_iteration("option", {std::pair("style", marker)});

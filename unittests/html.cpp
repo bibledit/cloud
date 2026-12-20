@@ -23,8 +23,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <unittests/utilities.h>
 #include <html/text.h>
 
+#include "styles/logic.h"
 
-TEST (filter_html, paragraph)
+
+TEST(filter_html, paragraph)
 {
   HtmlText html_text ("TestOne");
   html_text.new_paragraph ();

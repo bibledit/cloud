@@ -17,24 +17,19 @@
  */
 
 
-#include <notes/click.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
+#include <map>
+#include <access/bible.h>
+#include <database/modifications.h>
+#include <database/notes.h>
+#include <filter/passage.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/notes.h>
-#include <database/modifications.h>
-#include <database/logs.h>
-#include <notes/logic.h>
-#include <access/bible.h>
 #include <ipc/notes.h>
-#include <notes/index.h>
-#include <dialog/yes.h>
-#include <trash/handler.h>
+#include <locale/translate.h>
+#include <notes/click.h>
+#include <notes/logic.h>
+#include <webserver/request.h>
 
 
 std::string notes_click_url ()

@@ -17,29 +17,27 @@
  */
 
 
-#include <bb/book.h>
-#include <assets/view.h>
+#include <algorithm>
+#include <functional>
+#include <map>
+#include <vector>
+#include <access/bible.h>
+#include <assets/header.h>
 #include <assets/page.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <webserver/request.h>
-#include <database/versifications.h>
+#include <assets/view.h>
+#include <bb/book.h>
+#include <bb/logic.h>
+#include <book/create.h>
+#include <client/logic.h>
+#include <database/bibles.h>
 #include <database/books.h>
-#include <database/config/bible.h>
-#include <database/mappings.h>
-#include <locale/translate.h>
+#include <dialog/books.h>
 #include <dialog/entry.h>
 #include <dialog/yes.h>
-#include <dialog/books.h>
-#include <access/bible.h>
-#include <book/create.h>
-#include <bb/logic.h>
-#include <client/logic.h>
-#include <assets/header.h>
-#include <menu/logic.h>
-#include <bb/manage.h>
-
-#include <database/bibles.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <locale/translate.h>
+#include <webserver/request.h>
 
 
 std::string bible_book_url ()

@@ -17,9 +17,14 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <chrono>
+#include <config.h>
+#include <exception>
+#include <thread>
 #include <changes/logic.h>
 #include <checks/logic.h>
 #include <config/globals.h>
+#include <config/logic.h>
 #include <database/logs.h>
 #include <database/state.h>
 #include <database/config/general.h>
@@ -28,6 +33,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <filter/date.h>
 #include <sendreceive/logic.h>
 #include <setup/logic.h>
+#include <tasks/enums.h>
 #include <tasks/logic.h>
 #include <timer/index.h>
 

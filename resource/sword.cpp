@@ -33,6 +33,8 @@
 #include <sword/logic.h>
 #include <menu/logic.h>
 
+#include "tasks/enums.h"
+
 
 std::string resource_sword_url ()
 {

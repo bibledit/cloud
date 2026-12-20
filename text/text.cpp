@@ -17,9 +17,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <text/text.h>
+#include <algorithm>
 #include <filter/string.h>
 #include <filter/url.h>
+#include <text/text.h>
 
 
 // Class for creating plain text documents.
@@ -27,15 +28,15 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 void Text_Text::paragraph (std::string text)
 {
-  if (thisline != "") {
+  if (not thisline.empty()) {
     // The filter that converts from USFM to clear texts inserts some stuff
     // that's being removed here again, as not desirable in clear text.
     thisline = filter::string::replace (filter::string::en_space_u2002(), " ", thisline);
     thisline = filter::string::collapse_whitespace (thisline);
     output.push_back (thisline);
-    thisline = "";
+    thisline.clear();
   }
-  addtext (text);
+  addtext (std::move(text));
 }
 
 

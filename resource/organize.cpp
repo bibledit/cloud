@@ -42,6 +42,7 @@
 #include <session/logic.h>
 
 #include "filter/string.hpp"
+#include "tasks/enums.h"
 
 
 std::string resource_organize_url()

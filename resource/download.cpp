@@ -38,6 +38,7 @@
 #include <client/logic.h>
 
 #include "filter/string.hpp"
+#include "tasks/enums.h"
 
 
 std::string resource_download_url ()

@@ -22,6 +22,8 @@
 #include <database/config/bible.h>
 #include <tasks/logic.h>
 
+#include "tasks/enums.h"
+
 
 namespace checks::logic {
 void start_all()

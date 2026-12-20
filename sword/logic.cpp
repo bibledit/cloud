@@ -31,6 +31,8 @@
 #include <sword/logic.h>
 #include <sync/resources.h>
 #include <tasks/logic.h>
+
+#include "tasks/enums.h"
 #ifdef HAVE_CLOUD
 #include <filemgr.h>
 #include <installmgr.h>

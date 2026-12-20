@@ -27,6 +27,8 @@
 #include <filter/passage.h>
 #include <locale/translate.h>
 
+#include "tasks/enums.h"
+
 
 // Schedule all Bibles for exports.
 void export_logic::schedule_all ()

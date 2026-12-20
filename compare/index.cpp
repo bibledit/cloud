@@ -34,6 +34,7 @@
 #include <pugixml/include.h>
 
 #include "filter/string.hpp"
+#include "tasks/enums.h"
 
 
 std::string compare_index_url()

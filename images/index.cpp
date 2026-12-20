@@ -34,6 +34,8 @@
 #include <menu/logic.h>
 #include <database/bibleimages.h>
 
+#include "tasks/enums.h"
+
 
 std::string images_index_url ()
 {

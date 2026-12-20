@@ -17,7 +17,13 @@
  */
 
 
-#include <access/user.h>
+#include <algorithm>
+#include <functional>
+#include <iomanip>
+#include <map>
+#include <ranges>
+#include <sstream>
+#include <vector>
 #include <assets/header.h>
 #include <assets/page.h>
 #include <assets/view.h>
@@ -26,12 +32,12 @@
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <locale/translate.h>
+#include <session/logic.h>
 #include <styles/indexm.h>
 #include <styles/logic.h>
 #include <styles/sheets.h>
 #include <webserver/request.h>
 #include "database/styles.h"
-#include <session/logic.h>
 
 
 std::string styles_indexm_url()

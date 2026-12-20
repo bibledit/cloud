@@ -19,8 +19,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
-#include "enums.h"
+#include <string>
+#include <string_view>
+#include <vector>
+namespace tasks::enums { enum class task : uint8_t; }
+
 
 namespace tasks {
 std::string_view to_string(enums::task task);

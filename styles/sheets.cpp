@@ -17,12 +17,14 @@
  */
 
 
-#include <styles/sheets.h>
-#include <filter/url.h>
-#include <tasks/logic.h>
-#include <database/styles.h>
+#include <vector>
 #include <database/logs.h>
+#include <database/styles.h>
+#include <filter/url.h>
 #include <styles/css.h>
+#include <styles/sheets.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
 
 
 namespace styles::sheets {

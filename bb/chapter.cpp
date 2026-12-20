@@ -17,23 +17,18 @@
  */
 
 
-#include <bb/chapter.h>
-#include <assets/view.h>
+#include <map>
+#include <access/bible.h>
 #include <assets/page.h>
+#include <assets/view.h>
+#include <bb/chapter.h>
+#include <client/logic.h>
+#include <database/books.h>
+#include <dialog/books.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <webserver/request.h>
-#include <database/versifications.h>
-#include <database/books.h>
-#include <database/config/bible.h>
-#include <database/mappings.h>
 #include <locale/translate.h>
-#include <dialog/entry.h>
-#include <dialog/yes.h>
-#include <dialog/books.h>
-#include <access/bible.h>
-#include <book/create.h>
-#include <client/logic.h>
+#include <webserver/request.h>
 
 
 std::string bible_chapter_url ()

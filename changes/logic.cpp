@@ -34,6 +34,8 @@
 
 #include <database/config/user.h>
 
+#include "tasks/enums.h"
+
 
 void changes_logic_start ()
 {

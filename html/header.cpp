@@ -18,7 +18,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 
 #include <html/header.h>
-#include <filter/string.h>
 #include <html/text.h>
 #include <locale/translate.h>
 #include <pugixml/include.h>

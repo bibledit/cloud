@@ -19,8 +19,8 @@
 
 #pragma once
 
-#include <config/libraries.h>
-
+#include <string>
+#include <vector>
 namespace stylesv2 { struct Style; }
 
 class Styles_Css

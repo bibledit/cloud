@@ -17,6 +17,9 @@
  */
 
 
+#include <algorithm>
+#include <config.h>
+#include <map>
 #include <access/bible.h>
 #include <assets/header.h>
 #include <assets/page.h>

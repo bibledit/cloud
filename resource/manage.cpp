@@ -34,6 +34,8 @@
 #include <dialog/yes.h>
 #include <menu/logic.h>
 
+#include "tasks/enums.h"
+
 
 std::string resource_manage_url ()
 {

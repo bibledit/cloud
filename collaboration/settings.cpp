@@ -31,6 +31,8 @@
 #include <tasks/logic.h>
 #include <webserver/request.h>
 
+#include "tasks/enums.h"
+
 
 std::string collaboration_settings_url()
 {

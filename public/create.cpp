@@ -41,6 +41,7 @@
 
 #include <database/config/user.h>
 
+#include "filter/passage.h"
 #include "html/text.h"
 
 

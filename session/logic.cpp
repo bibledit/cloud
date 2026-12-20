@@ -17,13 +17,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <vector>
 #include <session/logic.h>
-#include <database/sqlite.h>
 #include <database/users.h>
 #include <database/login.h>
 #include <webserver/request.h>
-#include <filter/url.h>
-#include <filter/string.h>
 #include <filter/roles.h>
 #include <config/globals.h>
 #include <user/logic.h>

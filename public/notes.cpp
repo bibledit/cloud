@@ -26,6 +26,7 @@
 #include <webserver/request.h>
 #include <database/notes.h>
 #include <config/logic.h>
+#include <filter/passage.h>
 
 
 std::string public_notes_url ()

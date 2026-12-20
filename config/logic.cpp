@@ -17,17 +17,14 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <session/logic.h>
-
-#include <filter/string.h>
-#include <filter/url.h>
-#include <filter/date.h>
-#include <database/books.h>
+#include <config/globals.h>
+#include <config/logic.h>
 #include <database/config/general.h>
 #include <database/config/user.h>
-#include <cstdlib>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <session/logic.h>
 #include <webserver/request.h>
-#include <config/globals.h>
 
 
 namespace config::logic {

@@ -17,12 +17,14 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <map>
+#include <vector>
 #include <database/login.h>
 #include <database/sqlite.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/md5.h>
 #include <filter/date.h>
+#include <filter/md5.h>
+#include <filter/string.h>
+#include <filter/url.h>
 
 
 // This database is resilient.

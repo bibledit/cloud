@@ -17,11 +17,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <map>
 #include <database/oshb.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <config/globals.h>
 #include <database/sqlite.h>
+#include <filter/passage.h>
+#include <filter/string.h>
 
 
 // This is the database for the Hebrew Bible text plus lemmas and morphology.

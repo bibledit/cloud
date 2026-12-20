@@ -53,6 +53,7 @@
 
 #include <database/config/user.h>
 #include <session/logic.h>
+#include <filter/passage.h>
 
 
 std::string bible_settings_url ()

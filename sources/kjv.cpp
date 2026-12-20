@@ -25,6 +25,8 @@
 #include <filter/url.h>
 #include <pugixml/include.h>
 
+#include "filter/passage.h"
+
 
 // Declarations local functions.
 void sources_kjv_store (int book, int chapter, int verse, std::string lemma, std::string english);

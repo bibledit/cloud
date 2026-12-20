@@ -17,13 +17,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <map>
 #include <database/mail.h>
-#include <filter/string.h>
 #include <database/sqlite.h>
-#include <webserver/request.h>
-#include <database/logs.h>
 #include <filter/date.h>
+#include <filter/string.h>
 #include <session/logic.h>
+#include <webserver/request.h>
 
 
 // Handles mail sent from Bibledit to the users.
@@ -37,11 +37,6 @@ constexpr const auto mail {"mail"};
 
 Database_Mail::Database_Mail (Webserver_Request& webserver_request):
 m_webserver_request (webserver_request)
-{
-}
-
-
-Database_Mail::~Database_Mail ()
 {
 }
 

@@ -27,6 +27,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <database/state.h>
 #include <filter/date.h>
 #include <unittests/utilities.h>
+#include <filter/passage.h>
 
 
 constexpr auto unittest0 = "unittest0";

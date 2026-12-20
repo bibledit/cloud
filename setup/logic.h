@@ -19,7 +19,7 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
 
 void setup_conditionally (const char * package);
 void setup_copy_library (const char * package);

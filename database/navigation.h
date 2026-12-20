@@ -19,8 +19,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
-#include <filter/passage.h>
+#include <string>
+#include <vector>
+class Passage;
 
 class Database_Navigation
 {
@@ -29,15 +30,15 @@ public:
   void upgrade ();
   void downgrade ();
   void trim ();
-  void record (const int time, const std::string& user,
-               const int book, const int chapter, const int verse,
-               const int focus_group);
-  bool previous_exists (const std::string& user, const int focus_group);
-  bool next_exists (const std::string& user, const int focus_group);
-  Passage get_previous (const std::string& user, const int focus_group);
-  Passage get_next (const std::string& user, const int focus_group);
-  std::vector <Passage> get_history (const std::string& user, const int direction, const int focus_group);
+  void record (int time, const std::string& user,
+               int book, int chapter, int verse,
+               int focus_group);
+  bool previous_exists (const std::string& user, int focus_group);
+  bool next_exists (const std::string& user, int focus_group);
+  Passage get_previous (const std::string& user, int focus_group);
+  Passage get_next (const std::string& user, int focus_group);
+  std::vector <Passage> get_history (const std::string& user, int direction, int focus_group);
 private:
-  int get_previous_id (const std::string& user, const int focus_group);
-  int get_next_id (const std::string& user, const int focus_group);
+  int get_previous_id (const std::string& user, int focus_group);
+  int get_next_id (const std::string& user, int focus_group);
 };

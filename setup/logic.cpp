@@ -17,40 +17,46 @@
  */
 
 
-#include <setup/logic.h>
-#include <webserver/request.h>
-#include <database/config/general.h>
-#include <database/logs.h>
-#include <database/localization.h>
-#include <database/confirm.h>
-#include <database/jobs.h>
-#include <database/sprint.h>
-#include <database/mail.h>
-#include <database/navigation.h>
-#include <database/mappings.h>
-#include <database/noteactions.h>
-#include <database/bibleactions.h>
-#include <database/versifications.h>
-#include <database/modifications.h>
-#include <database/notes.h>
-#include <database/state.h>
-#include <database/login.h>
-#include <database/privileges.h>
-#include <database/git.h>
-#include <database/statistics.h>
-#include <database/check.h>
-#include <styles/sheets.h>
-#include <filter/string.h>
-#include <filter/url.h>
-#include <filter/roles.h>
-#include <filter/date.h>
+#include <chrono>
+#include <config.h>
+#include <iostream>
+#include <map>
+#include <string.h>
+#include <thread>
+#include <utility>
+#include <vector>
 #include <config/globals.h>
-#include <demo/logic.h>
-#include <locale/logic.h>
-#include <tasks/logic.h>
-#include <database/logic.h>
-
+#include <config/logic.h>
+#include <database/bibleactions.h>
 #include <database/bibles.h>
+#include <database/check.h>
+#include <database/confirm.h>
+#include <database/git.h>
+#include <database/jobs.h>
+#include <database/localization.h>
+#include <database/logic.h>
+#include <database/login.h>
+#include <database/logs.h>
+#include <database/mail.h>
+#include <database/mappings.h>
+#include <database/modifications.h>
+#include <database/navigation.h>
+#include <database/noteactions.h>
+#include <database/notes.h>
+#include <database/privileges.h>
+#include <database/state.h>
+#include <database/statistics.h>
+#include <database/versifications.h>
+#include <database/config/general.h>
+#include <demo/logic.h>
+#include <filter/roles.h>
+#include <filter/url.h>
+#include <locale/logic.h>
+#include <setup/logic.h>
+#include <styles/sheets.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
+#include <webserver/request.h>
 #include "database/styles.h"
 #include "database/users.h"
 
@@ -224,11 +230,6 @@ void setup_initialize_data ()
 #endif
   config_globals_setup_message = "jobs";
   database_jobs::create ();
-#ifdef HAVE_CLOUD
-  config_globals_setup_message = "sprint";
-  Database_Sprint database_sprint;
-  database_sprint.create ();
-#endif
   config_globals_setup_message = "mail";
   Database_Mail database_mail (webserver_request);
   database_mail.create ();

@@ -19,14 +19,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
-#include <filter/passage.h>
+#include <string>
+#include <vector>
+class Passage;
 
 class Database_Mappings
 {
 public:
-  Database_Mappings ();
-  ~Database_Mappings ();
   void create1 ();
   void create2 ();
   void defaults ();

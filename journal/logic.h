@@ -19,7 +19,7 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
 
 bool journal_logic_filter_entry (const std::string& entry);
 std::string journal_logic_filtered_message ();

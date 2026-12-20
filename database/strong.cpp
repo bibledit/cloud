@@ -17,10 +17,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <database/strong.h>
-#include <filter/url.h>
-#include <filter/string.h>
+#include <map>
 #include <database/sqlite.h>
+#include <database/strong.h>
 
 
 // This is the database for the Strong's definitions.

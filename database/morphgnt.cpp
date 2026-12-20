@@ -17,10 +17,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <map>
 #include <database/morphgnt.h>
-#include <filter/url.h>
-#include <filter/string.h>
 #include <database/sqlite.h>
+#include <filter/string.h>
+#include <filter/url.h>
 
 
 // This is the database for the Greek Bible text morphology.

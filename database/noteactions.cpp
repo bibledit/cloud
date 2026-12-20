@@ -17,15 +17,16 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <map>
 #include <database/noteactions.h>
-#include <filter/string.h>
-#include <filter/date.h>
 #include <database/sqlite.h>
+#include <filter/date.h>
+#include <filter/string.h>
 
 
 // Database resilience. 
 // It is written to by a single user.
-// No simultaneous writes are are rare.
+// No simultaneous writes are rare.
 // In case of corruption, the work done on the consultation notes is lost.
 // Remove the database file, and re-run setup to correct the problem.
 

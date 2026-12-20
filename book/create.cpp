@@ -17,6 +17,9 @@
  */
 
 
+#include <numeric>
+#include <ranges>
+#include <filter/passage.h>
 #include <book/create.h>
 #include <database/bibles.h>
 #include <database/versifications.h>

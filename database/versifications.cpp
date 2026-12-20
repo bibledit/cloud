@@ -17,13 +17,15 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <database/versifications.h>
-#include <filter/string.h>
-#include <database/sqlite.h>
+#include <map>
 #include <database/books.h>
 #include <database/logs.h>
-#include <versification/logic.h>
+#include <database/sqlite.h>
+#include <database/versifications.h>
+#include <filter/passage.h>
+#include <filter/string.h>
 #include <locale/logic.h>
+#include <versification/logic.h>
 
 
 // This is a database for the versification systems.

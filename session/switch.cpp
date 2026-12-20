@@ -17,16 +17,15 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <session/switch.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <sstream>
 #include <assets/header.h>
-#include <locale/translate.h>
-#include <webserver/request.h>
+#include <assets/page.h>
+#include <assets/view.h>
 #include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/url.h>
+#include <locale/translate.h>
 #include <session/logic.h>
+#include <session/switch.h>
+#include <webserver/request.h>
 
 
 const char * session_switch_url ()

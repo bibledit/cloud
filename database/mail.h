@@ -19,8 +19,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
-
+#include <string>
+#include <vector>
 class Webserver_Request;
 
 struct Database_Mail_User
@@ -41,7 +41,6 @@ class Database_Mail
 {
 public:
   Database_Mail (Webserver_Request& webserver_request);
-  ~Database_Mail ();
   Database_Mail(const Database_Mail&) = delete;
   Database_Mail operator=(const Database_Mail&) = delete;
   void create ();

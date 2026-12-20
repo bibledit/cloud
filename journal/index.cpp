@@ -17,21 +17,23 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <journal/index.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <config.h>
+#include <iomanip>
+#include <map>
+#include <sstream>
+#include <vector>
 #include <assets/header.h>
-#include <webserver/request.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/date.h>
-#include <filter/roles.h>
-#include <database/logs.h>
-#include <locale/translate.h>
-#include <menu/logic.h>
+#include <assets/page.h>
+#include <assets/view.h>
 #include <client/logic.h>
+#include <database/logs.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <journal/index.h>
 #include <locale/logic.h>
-
+#include <locale/translate.h>
+#include <webserver/request.h>
 #include <session/logic.h>
 
 

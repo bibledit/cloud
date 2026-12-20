@@ -24,6 +24,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <database/navigation.h>
 #include <filter/date.h>
 
+#include "filter/passage.h"
+
 
 constexpr const char* user  {"user"};
 constexpr const char* user_1 {"user1"};

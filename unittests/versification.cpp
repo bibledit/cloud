@@ -17,6 +17,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <filter/passage.h>
 #include <config/libraries.h>
 #ifdef HAVE_GTEST
 #include <gtest/gtest.h>

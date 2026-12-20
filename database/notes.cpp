@@ -17,6 +17,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <algorithm>
+#include <cstdio>
+#include <exception>
+#include <map>
+#include <ostream>
+#include <set>
+#include <utility>
 #include <database/logic.h>
 #include <database/logs.h>
 #include <database/notes.h>
@@ -24,15 +31,15 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <database/state.h>
 #include <filter/date.h>
 #include <filter/md5.h>
+#include <filter/passage.h>
 #include <filter/string.h>
 #include <filter/url.h>
 #include <locale/translate.h>
 #include <nlohmann/json.hpp>
 #include <notes/logic.h>
+#include <session/logic.h>
 #include <trash/handler.h>
 #include <webserver/request.h>
-
-#include <session/logic.h>
 
 
 // Database resilience.

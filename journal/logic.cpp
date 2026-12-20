@@ -28,8 +28,6 @@
 #include <sendreceive/sendreceive.h>
 #include <journal/index.h>
 #include <pugixml/include.h>
-#include <webserver/request.h>
-#include <filter/string.h>
 #include <database/logs.h>
 
 

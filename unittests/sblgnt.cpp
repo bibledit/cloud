@@ -22,6 +22,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <gtest/gtest.h>
 #include <unittests/utilities.h>
 #include <database/sblgnt.h>
+#include <filter/passage.h>
 
 
 TEST (database, sblgnt)

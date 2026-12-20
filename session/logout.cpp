@@ -17,11 +17,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <webserver/request.h>
+#include <string>
 #include <filter/roles.h>
 #include <filter/url.h>
 #include <index/index.h>
 #include <session/logic.h>
+#include <webserver/request.h>
 
 
 const char * session_logout_url ()

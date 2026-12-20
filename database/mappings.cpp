@@ -17,11 +17,14 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <database/mappings.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <database/sqlite.h>
+#include <string>
+#include <vector>
 #include <database/books.h>
+#include <database/mappings.h>
+#include <database/sqlite.h>
+#include <filter/passage.h>
+#include <filter/string.h>
+#include <filter/url.h>
 
 
 // This is a database for the verse mapping systems.
@@ -29,16 +32,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 
 constexpr const auto mappings {"mappings"};
-
-
-Database_Mappings::Database_Mappings ()
-{
-}
-
-
-Database_Mappings::~Database_Mappings ()
-{
-}
 
 
 void Database_Mappings::create1 ()

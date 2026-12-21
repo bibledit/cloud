@@ -17,32 +17,31 @@
  */
 
 
-#include <resource/organize.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <config.h>
+#include <map>
+#include <stddef.h>
+#include <vector>
+#include <access/logic.h>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/config/general.h>
+#include <database/config/user.h>
+#include <dialog/entry.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/passage.h>
 #include <filter/url.h>
-#include <webserver/request.h>
 #include <locale/translate.h>
-#include <resource/logic.h>
-#include <resource/external.h>
 #include <resource/divider.h>
-#include <sword/logic.h>
-#include <sync/logic.h>
-#include <dialog/entry.h>
-#include <client/logic.h>
-#include <access/logic.h>
-#include <tasks/logic.h>
-#include <database/config/general.h>
-
-#include <database/config/user.h>
+#include <resource/external.h>
+#include <resource/logic.h>
+#include <resource/organize.h>
 #include <session/logic.h>
-
+#include <sync/logic.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
+#include <webserver/request.h>
 #include "filter/string.hpp"
-#include "tasks/enums.h"
 
 
 std::string resource_organize_url()

@@ -19,10 +19,14 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <map>
+#include <optional>
+#include <stddef.h>
+#include <string>
+#include <vector>
 #include <database/styles.h>
+#include <filter/note.h>
 #include <pugixml/include.h>
-#include <filter/text.h>
 
 class Editor_Usfm2Html
 {

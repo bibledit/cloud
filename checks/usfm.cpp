@@ -17,18 +17,18 @@
  */
 
 
+#include <algorithm>
+#include <list>
+#include <stddef.h>
+#include <checks/issues.h>
 #include <checks/usfm.h>
+#include <database/bibleimages.h>
+#include <database/books.h>
+#include <database/styles.h>
+#include <database/config/bible.h>
 #include <filter/string.h>
 #include <filter/usfm.h>
-#include <database/check.h>
-#include <database/styles.h>
-#include <database/books.h>
-#include <database/config/bible.h>
-#include <database/bibleimages.h>
 #include <styles/logic.h>
-#include <locale/translate.h>
-#include <checks/issues.h>
-
 #include "filter/string.hpp"
 
 

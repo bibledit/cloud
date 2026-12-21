@@ -17,9 +17,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <dialog/entry.h>
-#include <assets/view.h>
+#include <vector>
 #include <assets/page.h>
+#include <assets/view.h>
+#include <dialog/entry.h>
 #include <filter/url.h>
 
 

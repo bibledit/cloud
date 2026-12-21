@@ -17,17 +17,14 @@
  */
 
 
+#include <utility>
+#include <checks/issues.h>
 #include <checks/verses.h>
-#include <filter/string.h>
-#include <filter/usfm.h>
+#include <database/books.h>
 #include <database/check.h>
 #include <database/styles.h>
-#include <database/books.h>
-#include <database/config/bible.h>
+#include <filter/string.h>
 #include <styles/logic.h>
-#include <locale/translate.h>
-#include <checks/issues.h>
-
 #include "filter/string.hpp"
 
 

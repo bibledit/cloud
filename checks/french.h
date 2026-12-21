@@ -19,12 +19,13 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <map>
+#include <string>
 
 namespace checks_french {
 
 void space_before_after_punctuation(const std::string & bible, int book, int chapter,
-                                    const std::map <int, std::string> & texts);
+                                    const std::map<int, std::string> & texts);
 void citation_style(const std::string & bible, int book, int chapter,
                     const std::vector <std::map <int, std::string>> & verses_paragraphs);
 constexpr std::string_view left_guillemet{"«"};

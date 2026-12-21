@@ -19,7 +19,8 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
+#include <vector>
 
 std::vector <std::string> resource_external_names ();
 std::vector <std::string> resource_external_get_original_language_resources ();

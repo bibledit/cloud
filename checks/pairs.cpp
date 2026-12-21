@@ -17,12 +17,16 @@
  */
 
 
-#include <checks/pairs.h>
-#include <filter/string.h>
-#include <database/check.h>
+#include <algorithm>
+#include <cstddef>
+#include <iomanip>
+#include <sstream>
+#include <string_view>
 #include <checks/french.h>
 #include <checks/issues.h>
-
+#include <checks/pairs.h>
+#include <database/check.h>
+#include <filter/string.h>
 #include "filter/string.hpp"
 
 

@@ -17,26 +17,27 @@
  */
 
 
-#include <statistics/statistics.h>
-#include <filter/string.h>
-#include <filter/url.h>
-#include <filter/roles.h>
-#include <database/notes.h>
+#include <iomanip>
+#include <sstream>
+#include <stddef.h>
+#include <string>
+#include <vector>
+#include <changes/changes.h>
+#include <config/logic.h>
+#include <database/bibles.h>
 #include <database/logs.h>
 #include <database/modifications.h>
-#include <database/config/general.h>
-#include <webserver/request.h>
+#include <database/notes.h>
+#include <database/config/user.h>
+#include <email/send.h>
+#include <filter/roles.h>
+#include <filter/url.h>
 #include <locale/translate.h>
 #include <notes/index.h>
-#include <client/logic.h>
-#include <changes/changes.h>
-#include <email/send.h>
-
-#include <database/bibles.h>
-
-#include "database/users.h"
-#include <database/config/user.h>
 #include <session/logic.h>
+#include <statistics/statistics.h>
+#include <webserver/request.h>
+#include "database/users.h"
 
 
 void statistics_statistics ()

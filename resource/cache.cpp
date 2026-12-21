@@ -17,32 +17,27 @@
  */
 
 
-#include <resource/cache.h>
-#include <resource/external.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <config.h>
+#include <map>
+#include <vector>
 #include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/url.h>
-#include <filter/shell.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <resource/logic.h>
-#include <tasks/logic.h>
-#include <journal/index.h>
-#include <sword/logic.h>
-#include <menu/logic.h>
-#include <database/config/general.h>
-#include <database/usfmresources.h>
-#include <sendreceive/resources.h>
+#include <assets/page.h>
+#include <assets/view.h>
 #include <client/logic.h>
 #include <config/globals.h>
-
 #include <database/bibles.h>
-
+#include <database/usfmresources.h>
+#include <database/config/general.h>
 #include <database/config/user.h>
-
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <menu/logic.h>
+#include <resource/cache.h>
+#include <resource/external.h>
+#include <resource/logic.h>
+#include <sendreceive/resources.h>
+#include <sword/logic.h>
+#include <webserver/request.h>
 #include "filter/string.hpp"
 
 

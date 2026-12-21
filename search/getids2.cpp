@@ -17,15 +17,14 @@
  */
 
 
-#include <search/getids2.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/passage.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/config/general.h>
-#include <search/logic.h>
+#include <map>
+#include <vector>
 #include <access/bible.h>
+#include <filter/passage.h>
+#include <filter/roles.h>
+#include <search/getids2.h>
+#include <search/logic.h>
+#include <webserver/request.h>
 
 
 std::string search_getids2_url ()

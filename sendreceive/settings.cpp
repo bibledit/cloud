@@ -17,27 +17,26 @@
  */
 
 
-#include <sendreceive/settings.h>
-#include <filter/url.h>
+#include <map>
+#include <ostream>
+#include <vector>
+#include <client/logic.h>
+#include <config/globals.h>
+#include <database/bibles.h>
+#include <database/logs.h>
+#include <database/config/bible.h>
+#include <database/config/general.h>
+#include <database/config/user.h>
+#include <filter/date.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/date.h>
-#include <tasks/logic.h>
-#include <config/globals.h>
-#include <database/config/general.h>
-#include <database/config/bible.h>
-#include <database/logs.h>
-#include <database/bibles.h>
-#include <client/logic.h>
 #include <locale/translate.h>
-#include <webserver/request.h>
+#include <sendreceive/settings.h>
+#include <session/logic.h>
 #include <sync/logic.h>
 #include <sync/settings.h>
-#include <user/logic.h>
-
+#include <webserver/request.h>
 #include "database/users.h"
-#include <database/config/user.h>
-#include <session/logic.h>
 
 
 int sendreceive_settings_watchdog = 0;

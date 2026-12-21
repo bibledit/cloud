@@ -17,18 +17,14 @@
  */
 
 
+#include <map>
+#include <access/bible.h>
 #include <editor/id.h>
+#include <filter/date.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/usfm.h>
-#include <filter/date.h>
 #include <webserver/request.h>
-#include <ipc/focus.h>
-#include <database/ipc.h>
-#include <access/bible.h>
-
 #include <database/bibles.h>
-
 #include <database/config/user.h>
 
 

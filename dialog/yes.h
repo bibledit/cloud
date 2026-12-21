@@ -19,8 +19,8 @@
 
 #pragma once
 
-#include <config/libraries.h>
 #include <assets/view.h>
+#include <string>
 
 class Dialog_Yes
 {

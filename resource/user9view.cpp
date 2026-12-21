@@ -17,19 +17,16 @@
  */
 
 
-#include <resource/user9view.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <vector>
+#include <access/logic.h>
 #include <assets/header.h>
-#include <filter/roles.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/userresources.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#include <webserver/request.h>
 #include <locale/translate.h>
-#include <resource/logic.h>
-#include <menu/logic.h>
-#include <database/userresources.h>
-#include <access/logic.h>
+#include <resource/user9view.h>
 
 
 std::string resource_user9view_url ()

@@ -17,21 +17,15 @@
  */
 
 
-#include <sync/settings.h>
-#include <filter/url.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <tasks/logic.h>
-#include <database/config/general.h>
+#include <chrono>
+#include <thread>
+#include <vector>
 #include <database/config/bible.h>
-#include <database/logs.h>
-#include <database/bibles.h>
-#include <client/logic.h>
-#include <locale/translate.h>
-#include <webserver/request.h>
-#include <sync/logic.h>
-
 #include <database/config/user.h>
+#include <filter/string.h>
+#include <sync/logic.h>
+#include <sync/settings.h>
+#include <webserver/request.h>
 
 
 std::string sync_settings_url ()

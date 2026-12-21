@@ -20,7 +20,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #pragma once
 
 #include <string>
-class Webserver_Request;
 
 void user_logic_optional_ldap_authentication (std::string user, std::string pass);
 

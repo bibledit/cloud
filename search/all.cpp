@@ -17,21 +17,23 @@
  */
 
 
-#include <search/all.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <map>
+#include <stddef.h>
+#include <vector>
+#include <access/bible.h>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <config/logic.h>
+#include <database/notes.h>
+#include <filter/passage.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/passage.h>
-#include <webserver/request.h>
 #include <locale/translate.h>
-#include <database/notes.h>
-#include <database/config/general.h>
-#include <access/bible.h>
 #include <notes/note.h>
+#include <search/all.h>
 #include <search/logic.h>
-#include <menu/logic.h>
+#include <webserver/request.h>
 
 
 std::string search_all_url ()

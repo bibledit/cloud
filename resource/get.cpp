@@ -17,17 +17,19 @@
  */
 
 
-#include <resource/get.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <webserver/request.h>
-#include <resource/logic.h>
-#include <database/config/bible.h>
-#include <database/versifications.h>
+#include <algorithm>
+#include <map>
+#include <stddef.h>
+#include <utility>
+#include <vector>
 #include <access/logic.h>
-
+#include <database/versifications.h>
+#include <database/config/bible.h>
 #include <database/config/user.h>
-
+#include <filter/string.h>
+#include <resource/get.h>
+#include <resource/logic.h>
+#include <webserver/request.h>
 #include "filter/string.hpp"
 
 

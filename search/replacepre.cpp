@@ -17,18 +17,18 @@
  */
 
 
-#include <search/replacepre.h>
+#include <map>
+#include <vector>
+#include <access/bible.h>
+#include <config/logic.h>
+#include <filter/passage.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/passage.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
 #include <locale/logic.h>
-#include <database/config/general.h>
 #include <search/logic.h>
-#include <access/bible.h>
-
+#include <search/replacepre.h>
 #include <session/logic.h>
+#include <webserver/request.h>
 
 
 std::string search_replacepre_url ()

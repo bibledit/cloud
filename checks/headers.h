@@ -19,13 +19,13 @@
 
 #pragma once
 
-#include <config/libraries.h>
-
+#include <map>
+#include <string>
 
 namespace checks_headers {
 
 void no_punctuation_at_end (const std::string & bible, int book, int chapter,
-                            const std::map <int, std::string> & headings,
+                            const std::map<int, std::string> & headings,
                             const std::string & center_marks, const std::string & end_marks);
 
 }

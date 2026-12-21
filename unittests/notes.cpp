@@ -41,6 +41,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <session/logic.h>
 
 #include "database/styles.h"
+#include "filter/passage.h"
 #include "html/text.h"
 
 

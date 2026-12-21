@@ -19,8 +19,9 @@
 
 #pragma once
 
-#include <config/libraries.h>
-#include <database/styles.h>
+#include <string>
+#include <utility>
+#include <vector>
 
 class Checks_Usfm
 {

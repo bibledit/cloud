@@ -17,30 +17,29 @@
  */
 
 
-#include <sync/bibles.h>
-#include <filter/url.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/merge.h>
-#include <tasks/logic.h>
-#include <database/config/general.h>
-#include <database/config/bible.h>
-#include <database/logs.h>
-#include <database/bibles.h>
-#include <database/books.h>
-#include <database/mail.h>
-#include <database/modifications.h>
-#include <database/git.h>
-#include <client/logic.h>
-#include <locale/translate.h>
-#include <webserver/request.h>
-#include <sync/logic.h>
-#include <checksum/logic.h>
+#include <chrono>
+#include <config.h>
+#include <thread>
+#include <vector>
 #include <access/bible.h>
 #include <bb/logic.h>
-#include <sendreceive/logic.h>
+#include <checksum/logic.h>
 #include <classes/merge.h>
+#include <database/bibles.h>
+#include <database/books.h>
+#include <database/git.h>
+#include <database/logs.h>
+#include <database/modifications.h>
+#include <filter/merge.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <locale/translate.h>
+#include <sendreceive/logic.h>
 #include <session/logic.h>
+#include <sync/bibles.h>
+#include <sync/logic.h>
+#include <webserver/request.h>
 
 
 std::string sync_bibles_url ()

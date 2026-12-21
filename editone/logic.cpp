@@ -17,11 +17,14 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <algorithm>
+#include <sstream>
+#include <utility>
+#include <vector>
 #include <editone/logic.h>
-#include <editor/usfm2html.h>
 #include <editor/html2usfm.h>
+#include <editor/usfm2html.h>
 #include <filter/string.h>
-#include <filter/url.h>
 
 
 void editone_logic_prefix_html (const std::string& usfm, const std::string& stylesheet,

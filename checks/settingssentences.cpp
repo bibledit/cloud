@@ -17,26 +17,19 @@
  */
 
 
-#include <checks/settingssentences.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/md5.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/config/general.h>
-#include <database/config/bible.h>
-#include <client/logic.h>
-#include <demo/logic.h>
-#include <sendreceive/logic.h>
+#include <config.h>
 #include <access/bible.h>
-#include <menu/logic.h>
-#include <checks/settings.h>
-
+#include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <checks/settingssentences.h>
+#include <database/config/bible.h>
 #include <database/config/user.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <locale/translate.h>
+#include <webserver/request.h>
 
 
 std::string checks_settingssentences_url ()

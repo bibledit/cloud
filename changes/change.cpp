@@ -17,28 +17,27 @@
  */
 
 
-#include <changes/change.h>
-#include <filter/roles.h>
-#include <filter/url.h>
-#include <filter/string.h>
+#include <algorithm>
+#include <map>
+#include <ranges>
+#include <sstream>
+#include <vector>
+#include <access/bible.h>
 #include <assets/view.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <client/logic.h>
-#include <demo/logic.h>
+#include <changes/change.h>
 #include <database/modifications.h>
 #include <database/notes.h>
-#include <trash/handler.h>
-#include <ipc/focus.h>
-#include <navigation/passage.h>
-#include <notes/logic.h>
-#include <access/bible.h>
+#include <filter/passage.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
 #include <ipc/notes.h>
 #include <locale/logic.h>
+#include <locale/translate.h>
+#include <notes/logic.h>
 #include <pugixml/include.h>
-
 #include <session/logic.h>
-
+#include <webserver/request.h>
 #include "filter/string.hpp"
 
 

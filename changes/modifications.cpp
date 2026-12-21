@@ -17,38 +17,41 @@
  */
 
 
+#include <algorithm>
+#include <chrono>
 #include <config.h>
+#include <functional>
+#include <map>
+#include <mutex>
+#include <stddef.h>
+#include <string>
+#include <utility>
+#include <vector>
+#include <access/bible.h>
+#include <changes/logic.h>
 #include <changes/modifications.h>
-#include <filter/string.h>
-#include <filter/url.h>
-#include <filter/roles.h>
-#include <filter/usfm.h>
-#include <filter/text.h>
-#include <filter/diff.h>
-#include <filter/shell.h>
-#include <filter/passage.h>
-#include <filter/date.h>
-#include <html/text.h>
-#include <text/text.h>
+#include <client/logic.h>
+#include <config/globals.h>
+#include <database/bibles.h>
 #include <database/logs.h>
 #include <database/modifications.h>
-#include <database/config/general.h>
-#include <database/config/bible.h>
 #include <database/statistics.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <client/logic.h>
-#include <access/bible.h>
-#include <config/globals.h>
-#include <changes/logic.h>
-#include <styles/css.h>
-#include <email/send.h>
-
-#include <database/bibles.h>
-
-#include "database/users.h"
+#include <database/config/bible.h>
 #include <database/config/user.h>
-
+#include <email/send.h>
+#include <filter/date.h>
+#include <filter/diff.h>
+#include <filter/passage.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/text.h>
+#include <filter/url.h>
+#include <filter/usfm.h>
+#include <html/text.h>
+#include <locale/translate.h>
+#include <text/text.h>
+#include <webserver/request.h>
+#include "database/users.h"
 #include "filter/string.hpp"
 
 

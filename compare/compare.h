@@ -19,6 +19,6 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
 
 void compare_compare (const std::string& bible, const std::string& compare, const int job_id);

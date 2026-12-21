@@ -19,6 +19,6 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
 
 void convert_resource_to_bible (std::string resource);

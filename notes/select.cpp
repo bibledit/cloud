@@ -17,27 +17,27 @@
  */
 
 
-#include <notes/select.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <algorithm>
+#include <list>
+#include <optional>
+#include <stddef.h>
+#include <utility>
+#include <vector>
+#include <access/bible.h>
+#include <access/logic.h>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/notes.h>
+#include <database/config/user.h>
+#include <dialog/select.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/url.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/notes.h>
-#include <notes/logic.h>
-#include <access/bible.h>
 #include <ipc/focus.h>
-#include <notes/index.h>
-#include <menu/logic.h>
-#include <access/logic.h>
-#include <dialog/select.h>
-
-#include <database/config/user.h>
+#include <locale/translate.h>
+#include <notes/select.h>
 #include <session/logic.h>
-
+#include <webserver/request.h>
 #include "filter/string.hpp"
 
 

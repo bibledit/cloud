@@ -17,33 +17,31 @@
  */
 
 
-#include <system/logic.h>
-#include <filter/string.h>
-#include <filter/url.h>
-#include <filter/archive.h>
-#include <filter/usfm.h>
-#include <filter/roles.h>
-#include <filter/date.h>
-#include <locale/translate.h>
-#include <locale/logic.h>
-#include <database/jobs.h>
-#include <database/cache.h>
+#include <map>
+#include <ostream>
+#include <stddef.h>
+#include <utility>
+#include <vector>
 #include <database/bibles.h>
 #include <database/books.h>
+#include <database/cache.h>
+#include <database/jobs.h>
+#include <database/logic.h>
 #include <database/logs.h>
 #include <database/config/general.h>
-#include <database/config/bible.h>
-#include <database/privileges.h>
-#include <database/confirm.h>
+#include <filter/archive.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <filter/usfm.h>
 #include <html/text.h>
-#include <styles/logic.h>
-#include <tasks/logic.h>
-#include <database/logic.h>
-#include <email/send.h>
+#include <locale/logic.h>
+#include <locale/translate.h>
 #include <search/logic.h>
+#include <styles/logic.h>
+#include <system/logic.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
 #include <user/logic.h>
-
-#include "tasks/enums.h"
 
 
 std::string system_logic_bibles_file_name ()

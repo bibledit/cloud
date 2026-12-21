@@ -19,7 +19,7 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
 
 std::string sendreceive_bibles_sendreceive_text ();
 std::string sendreceive_bibles_up_to_date_text ();

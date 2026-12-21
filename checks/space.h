@@ -19,7 +19,8 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <map>
+#include <string>
 
 namespace checks::space {
 

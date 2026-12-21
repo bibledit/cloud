@@ -19,8 +19,9 @@
 
 #pragma once
 
-#include <config/libraries.h>
 #include <assets/view.h>
+#include <map>
+#include <string>
 
 class Dialog_Upload
 {

@@ -19,9 +19,7 @@
 
 #pragma once
 
-#include <config/libraries.h>
-#include <filter/passage.h>
-
+#include <string>
 class Webserver_Request;
 
 namespace navigation_passage {

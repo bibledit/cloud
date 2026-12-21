@@ -17,31 +17,29 @@
  */
 
 
-#include <resource/select.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/passage.h>
-#include <filter/google.h>
-#include <filter/url.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <resource/logic.h>
-#include <resource/external.h>
-#include <resource/sword.h>
-#include <sync/logic.h>
+#include <config.h>
+#include <map>
+#include <sstream>
+#include <vector>
 #include <access/bible.h>
+#include <access/logic.h>
+#include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
 #include <client/logic.h>
-#include <dialog/select.h>
+#include <config/globals.h>
 #include <database/usfmresources.h>
 #include <database/config/general.h>
+#include <dialog/select.h>
+#include <filter/google.h>
 #include <lexicon/logic.h>
-#include <sword/logic.h>
-#include <access/logic.h>
-#include <config/globals.h>
+#include <locale/translate.h>
 #include <pugixml/include.h>
+#include <resource/external.h>
+#include <resource/logic.h>
+#include <resource/select.h>
+#include <sword/logic.h>
+#include <webserver/request.h>
 
 
 std::string resource_select_url ()

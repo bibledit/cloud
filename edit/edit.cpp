@@ -17,21 +17,19 @@
  */
 
 
+#include <map>
+#include <access/bible.h>
+#include <database/config/user.h>
 #include <edit/edit.h>
 #include <edit/index.h>
+#include <filter/date.h>
+#include <filter/passage.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/usfm.h>
-#include <filter/url.h>
-#include <filter/date.h>
-#include <webserver/request.h>
 #include <ipc/focus.h>
-#include <navigation/passage.h>
 #include <locale/translate.h>
-#include <assets/view.h>
-#include <access/bible.h>
-
-#include <database/config/user.h>
+#include <navigation/passage.h>
+#include <webserver/request.h>
 
 
 std::string edit_edit_url ()

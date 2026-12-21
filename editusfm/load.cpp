@@ -17,17 +17,16 @@
  */
 
 
+#include <map>
+#include <access/bible.h>
+#include <checksum/logic.h>
+#include <database/bibles.h>
+#include <edit/logic.h>
 #include <editusfm/load.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <webserver/request.h>
-#include <checksum/logic.h>
-#include <edit/logic.h>
-#include <access/bible.h>
-
-#include <database/bibles.h>
-
 #include <session/logic.h>
+#include <webserver/request.h>
 
 
 std::string editusfm_load_url ()

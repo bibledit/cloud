@@ -18,17 +18,20 @@
 
 
 #include <config.h>
-#include <changes/statistics.h>
+#include <map>
+#include <stddef.h>
+#include <utility>
+#include <vector>
 #include <assets/header.h>
-#include <assets/view.h>
 #include <assets/page.h>
+#include <assets/view.h>
+#include <changes/statistics.h>
+#include <database/statistics.h>
 #include <filter/roles.h>
 #include <filter/url.h>
-#include <filter/string.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
 #include <locale/logic.h>
-#include <database/statistics.h>
+#include <locale/translate.h>
+#include <webserver/request.h>
 
 
 std::string changes_statistics_url ()

@@ -17,12 +17,11 @@
  */
 
 
+#include <config.h>
 #include <database/config/bible.h>
 #include <filter/string.h>
 #include <filter/url.h>
 #include <fonts/logic.h>
-
-#include "database/logs.h"
 
 
 namespace fonts::logic {

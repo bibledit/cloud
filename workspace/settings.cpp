@@ -17,23 +17,23 @@
  */
 
 
-#include <workspace/settings.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <map>
+#include <stddef.h>
+#include <utility>
+#include <vector>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/config/user.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/config/general.h>
-#include <workspace/logic.h>
-#include <workspace/index.h>
-#include <dialog/yes.h>
 #include <filter/url.h>
-#include <menu/logic.h>
+#include <locale/translate.h>
+#include <webserver/request.h>
+#include <workspace/index.h>
+#include <workspace/logic.h>
 #include <workspace/organize.h>
-
-#include <database/config/user.h>
+#include <workspace/settings.h>
 
 
 std::string workspace_settings_url ()

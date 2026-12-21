@@ -18,17 +18,18 @@
 
 
 #include "database/styles.h"
-
+#include <algorithm>
+#include <sstream>
+#include <utility>
+#include <database/config/bible.h>
+#include <database/config/user.h>
 #include <editor/styles.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#include <webserver/request.h>
 #include <locale/translate.h>
-#include <styles/logic.h>
-#include <database/config/bible.h>
 #include <pugixml/include.h>
-
-#include <database/config/user.h>
+#include <styles/logic.h>
+#include <webserver/request.h>
 
 
 std::string Editor_Styles::get_recently_used (Webserver_Request& webserver_request)

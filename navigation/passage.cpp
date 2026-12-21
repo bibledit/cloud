@@ -17,24 +17,27 @@
  */
 
 
-#include <navigation/passage.h>
-#include <filter/string.h>
-#include <filter/usfm.h>
+#include <algorithm>
+#include <sstream>
+#include <stddef.h>
+#include <utility>
+#include <vector>
+#include <config/logic.h>
+#include <database/bibles.h>
+#include <database/books.h>
+#include <database/navigation.h>
+#include <database/versifications.h>
+#include <database/config/user.h>
 #include <filter/date.h>
 #include <filter/passage.h>
-#include <database/versifications.h>
-#include <database/navigation.h>
-#include <database/books.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
+#include <filter/string.h>
+#include <filter/usfm.h>
 #include <ipc/focus.h>
-
-#include <database/bibles.h>
+#include <locale/translate.h>
+#include <navigation/passage.h>
 #include <pugixml/include.h>
-
-#include <database/config/user.h>
 #include <session/logic.h>
-
+#include <webserver/request.h>
 #include "filter/string.hpp"
 
 

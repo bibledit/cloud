@@ -17,10 +17,15 @@
  */
 
 
-#include <session/logic.h>
-
+#include <algorithm>
+#include <config.h>
+#include <functional>
+#include <ranges>
+#include <sstream>
+#include <utility>
 #include <consistency/index.h>
 #include <database/logs.h>
+#include <database/config/user.h>
 #include <edit/index.h>
 #include <editone/index.h>
 #include <editusfm/index.h>
@@ -30,11 +35,10 @@
 #include <notes/index.h>
 #include <resource/index.h>
 #include <search/index.h>
+#include <session/logic.h>
 #include <sync/logic.h>
 #include <webserver/request.h>
 #include <workspace/logic.h>
-
-#include <database/config/user.h>
 
 
 std::vector<std::string> workspace_get_default_names()

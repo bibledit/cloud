@@ -17,27 +17,32 @@
  */
 
 
-#include <sendreceive/resources.h>
-#include <sendreceive/logic.h>
-#include <filter/url.h>
+#include <algorithm>
+#include <chrono>
+#include <string>
+#include <thread>
+#include <vector>
+#include <client/logic.h>
+#include <config/globals.h>
+#include <database/books.h>
+#include <database/logs.h>
+#include <database/usfmresources.h>
+#include <database/versifications.h>
+#include <database/config/general.h>
+#include <demo/logic.h>
+#include <filter/date.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/date.h>
-#include <tasks/logic.h>
-#include <config/globals.h>
-#include <database/config/general.h>
-#include <database/logs.h>
-#include <database/versifications.h>
-#include <database/usfmresources.h>
-#include <database/books.h>
-#include <database/cache.h>
-#include <client/logic.h>
+#include <filter/string.hpp>
+#include <filter/url.h>
 #include <locale/translate.h>
-#include <webserver/request.h>
+#include <sendreceive/logic.h>
+#include <sendreceive/resources.h>
 #include <sync/logic.h>
 #include <sync/resources.h>
-#include <sword/logic.h>
-#include <demo/logic.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
+#include <webserver/request.h>
 
 
 int sendreceive_resources_watchdog = 0;

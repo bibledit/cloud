@@ -19,8 +19,10 @@
 
 #pragma once
 
-#include <config/libraries.h>
-#include <database/styles.h>
+#include <map>
+#include <set>
+#include <string>
+#include <vector>
 #include <pugixml/include.h>
 
 

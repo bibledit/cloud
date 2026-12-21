@@ -17,9 +17,10 @@
  */
 
 
-#include <dialog/yes.h>
-#include <assets/view.h>
+#include <vector>
 #include <assets/page.h>
+#include <assets/view.h>
+#include <dialog/yes.h>
 #include <filter/url.h>
 
 

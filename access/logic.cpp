@@ -17,16 +17,16 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <session/logic.h>
-
+#include <algorithm>
+#include <functional>
+#include <vector>
 #include <access/logic.h>
-#include <filter/string.h>
-#include <filter/roles.h>
 #include <database/privileges.h>
-#include <webserver/request.h>
-
-#include "database/users.h"
 #include <database/config/user.h>
+#include <filter/roles.h>
+#include <session/logic.h>
+#include <webserver/request.h>
+#include "database/users.h"
 
 
 namespace access_logic {

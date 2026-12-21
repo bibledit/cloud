@@ -17,21 +17,18 @@
  */
 
 
-#include <resource/studylight.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <map>
+#include <vector>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#include <filter/shell.h>
-#include <webserver/request.h>
 #include <locale/translate.h>
 #include <resource/logic.h>
-#include <tasks/logic.h>
-#include <journal/index.h>
-#include <menu/logic.h>
-#include <pugixml/include.h>
+#include <resource/studylight.h>
+#include <webserver/request.h>
 
 
 std::string resource_studylight_url ()

@@ -17,23 +17,25 @@
  */
 
 
-#include <search/replace.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <iomanip>
+#include <map>
+#include <optional>
+#include <sstream>
+#include <vector>
+#include <access/bible.h>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <config/logic.h>
+#include <database/config/user.h>
+#include <dialog/select.h>
+#include <filter/passage.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/passage.h>
-#include <webserver/request.h>
 #include <locale/translate.h>
-#include <database/notes.h>
-#include <database/config/general.h>
-#include <access/bible.h>
 #include <search/logic.h>
-#include <menu/logic.h>
-#include <dialog/select.h>
-
-#include <database/config/user.h>
+#include <search/replace.h>
+#include <webserver/request.h>
 
 
 std::string search_replace_url ()

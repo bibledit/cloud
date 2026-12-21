@@ -17,17 +17,17 @@
  */
 
 
+#include <map>
+#include <utility>
+#include <access/bible.h>
+#include <database/bibles.h>
+#include <database/config/bible.h>
 #include <edit/position.h>
+#include <editor/usfm2html.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/usfm.h>
-#include <webserver/request.h>
 #include <ipc/focus.h>
-#include <editor/usfm2html.h>
-#include <access/bible.h>
-#include <database/config/bible.h>
-
-#include <database/bibles.h>
+#include <webserver/request.h>
 
 
 std::string edit_position_url ()

@@ -17,14 +17,13 @@
  */
 
 
-#include <resource/unload.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <webserver/request.h>
+#include <map>
 #include <access/logic.h>
 #include <config/globals.h>
-
+#include <filter/string.h>
+#include <resource/unload.h>
 #include <session/logic.h>
+#include <webserver/request.h>
 
 
 std::string resource_unload_url ()

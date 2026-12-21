@@ -17,6 +17,12 @@
  */
 
 
+#include <algorithm>
+#include <map>
+#include <sstream>
+#include <string.h>
+#include <string_view>
+#include <utility>
 #include <filter/string.h>
 #include <filter/url.h>
 #include <nlohmann/json.hpp>

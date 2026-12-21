@@ -17,22 +17,23 @@
  */
 
 
-#include <editor/select.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/url.h>
-#include <locale/translate.h>
+#include <map>
+#include <utility>
+#include <vector>
 #include <access/bible.h>
-#include <menu/logic.h>
+#include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/config/user.h>
 #include <edit/index.h>
 #include <editone/index.h>
+#include <editor/select.h>
 #include <editusfm/index.h>
+#include <filter/roles.h>
+#include <filter/url.h>
+#include <locale/translate.h>
+#include <menu/logic.h>
 #include <webserver/request.h>
-
-#include <database/config/user.h>
 
 
 std::string editor_select_url ()

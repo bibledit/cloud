@@ -17,7 +17,10 @@
  */
 
 
-#include <session/logic.h>
+#include <config.h>
+#include <iomanip>
+#include <sstream>
+#include <stddef.h>
 #include <assets/external.h>
 #include <client/index.h>
 #include <client/logic.h>
@@ -30,8 +33,8 @@
 #include <filter/string.h>
 #include <filter/url.h>
 #include <locale/translate.h>
+#include <session/logic.h>
 #include <sync/setup.h>
-
 #include "filter/string.hpp"
 
 

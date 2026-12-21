@@ -19,8 +19,7 @@
 
 #pragma once
 
-#include <config/libraries.h>
-#include <filter/string.hpp>
+#include <string>
 
 void sendreceive_sendreceive (std::string bible);
 std::string sendreceive_sendreceive_sendreceive_text ();

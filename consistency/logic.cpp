@@ -17,20 +17,17 @@
  */
 
 
+#include <stddef.h>
+#include <vector>
+#include <access/bible.h>
 #include <consistency/logic.h>
-#include <filter/string.h>
-#include <filter/usfm.h>
-#include <database/styles.h>
+#include <database/bibles.h>
 #include <database/temporal.h>
-#include <database/config/bible.h>
+#include <database/config/user.h>
+#include <filter/string.h>
+#include <locale/translate.h>
 #include <resource/logic.h>
 #include <webserver/request.h>
-#include <access/bible.h>
-#include <locale/translate.h>
-
-#include <database/bibles.h>
-
-#include <database/config/user.h>
 #include "filter/passage.h"
 
 

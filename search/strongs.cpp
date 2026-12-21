@@ -17,24 +17,28 @@
  */
 
 
-#include <search/strongs.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <algorithm>
+#include <iomanip>
+#include <map>
+#include <math.h>
+#include <sstream>
+#include <stddef.h>
+#include <utility>
+#include <vector>
+#include <access/bible.h>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/kjv.h>
+#include <database/config/user.h>
+#include <filter/passage.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/passage.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/config/bible.h>
-#include <database/kjv.h>
 #include <ipc/focus.h>
+#include <locale/translate.h>
 #include <search/logic.h>
-#include <menu/logic.h>
-#include <access/bible.h>
-
-#include <database/config/user.h>
-
+#include <search/strongs.h>
+#include <webserver/request.h>
 #include "filter/string.hpp"
 
 

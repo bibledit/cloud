@@ -17,25 +17,28 @@
  */
 
 
-#include <sendreceive/files.h>
-#include <sendreceive/logic.h>
-#include <filter/url.h>
+#include <chrono>
+#include <map>
+#include <thread>
+#include <vector>
+#include <client/logic.h>
+#include <config/globals.h>
+#include <database/logs.h>
+#include <database/privileges.h>
+#include <database/config/general.h>
+#include <filter/date.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/merge.h>
-#include <filter/date.h>
-#include <tasks/logic.h>
-#include <config/globals.h>
-#include <client/logic.h>
+#include <filter/string.hpp>
+#include <filter/url.h>
 #include <locale/translate.h>
-#include <webserver/request.h>
-#include <sync/logic.h>
+#include <sendreceive/files.h>
+#include <sendreceive/logic.h>
 #include <sync/files.h>
-#include <checksum/logic.h>
-#include <database/logs.h>
-#include <database/config/general.h>
-#include <database/privileges.h>
-
+#include <sync/logic.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
+#include <webserver/request.h>
 #include "database/users.h"
 
 

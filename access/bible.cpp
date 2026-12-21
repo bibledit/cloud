@@ -18,20 +18,17 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 
 #include <config.h>
+#include <ranges>
 #include <access/bible.h>
-#include <webserver/request.h>
-#include <database/config/bible.h>
-#include <database/privileges.h>
 #include <client/logic.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-
 #include <database/bibles.h>
-
-#include "database/users.h"
+#include <database/privileges.h>
+#include <database/config/bible.h>
 #include <database/config/user.h>
+#include <filter/roles.h>
 #include <session/logic.h>
-
+#include <webserver/request.h>
+#include "database/users.h"
 #include "filter/string.hpp"
 
 

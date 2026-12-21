@@ -17,13 +17,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <algorithm>
+#include <functional>
+#include <ranges>
 #include <access/user.h>
-#include <webserver/request.h>
-#include <filter/string.h>
-
-#include "database/users.h"
 #include <session/logic.h>
-
+#include <webserver/request.h>
+#include "database/users.h"
 #include "filter/string.hpp"
 
 

@@ -17,26 +17,24 @@
  */
 
 
-#include <resource/index.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/passage.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <sword/logic.h>
-#include <demo/logic.h>
-#include <resource/external.h>
-#include <menu/logic.h>
+#include <map>
+#include <stddef.h>
+#include <vector>
 #include <access/logic.h>
+#include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
 #include <config/globals.h>
+#include <config/logic.h>
 #include <database/config/general.h>
-#include <ipc/focus.h>
-
 #include <database/config/user.h>
+#include <demo/logic.h>
+#include <ipc/focus.h>
+#include <locale/translate.h>
+#include <resource/index.h>
 #include <session/logic.h>
+#include <sword/logic.h>
+#include <webserver/request.h>
 
 
 std::string resource_index_url ()

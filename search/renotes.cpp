@@ -17,16 +17,14 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <search/renotes.h>
-#include <filter/string.h>
-#include <filter/url.h>
-#include <filter/roles.h>
-#include <filter/usfm.h>
+#include <chrono>
+#include <thread>
 #include <database/logs.h>
-#include <webserver/request.h>
 #include <database/notes.h>
-#include <database/state.h>
 #include <database/config/general.h>
+#include <filter/roles.h>
+#include <search/renotes.h>
+#include <webserver/request.h>
 
 
 static bool search_reindex_notes_running = false;

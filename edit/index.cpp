@@ -17,31 +17,33 @@
  */
 
 
-#include <edit/index.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/css.h>
-#include <filter/url.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <locale/logic.h>
+#include <algorithm>
+#include <iomanip>
+#include <map>
+#include <optional>
+#include <sstream>
+#include <vector>
 #include <access/bible.h>
+#include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <config/logic.h>
 #include <database/config/bible.h>
 #include <database/config/general.h>
-#include <fonts/logic.h>
-#include <navigation/passage.h>
 #include <dialog/select.h>
+#include <edit/index.h>
+#include <filter/css.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <fonts/logic.h>
 #include <ipc/focus.h>
-#include <menu/logic.h>
-#include <bb/logic.h>
-#include <config/globals.h>
+#include <locale/logic.h>
+#include <locale/translate.h>
+#include <navigation/passage.h>
+#include <webserver/request.h>
 #include <workspace/logic.h>
-
 #include <database/bibles.h>
-
 #include <database/config/user.h>
 
 

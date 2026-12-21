@@ -19,7 +19,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
 
 void editone_logic_prefix_html (const std::string& usfm, const std::string& stylesheet,
                                 std::string& html, std::string& last_p_style);

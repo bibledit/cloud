@@ -17,20 +17,19 @@
  */
 
 
-#include <versification/system.h>
-#include <versification/index.h>
-#include <assets/view.h>
+#include <map>
+#include <vector>
+#include <assets/header.h>
 #include <assets/page.h>
+#include <assets/view.h>
+#include <database/books.h>
+#include <database/versifications.h>
+#include <filter/passage.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/passage.h>
-#include <webserver/request.h>
-#include <database/versifications.h>
-#include <database/books.h>
 #include <locale/translate.h>
-#include <dialog/entry.h>
-#include <assets/header.h>
-#include <menu/logic.h>
+#include <versification/system.h>
+#include <webserver/request.h>
 
 
 std::string versification_system_url ()

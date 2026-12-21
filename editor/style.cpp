@@ -17,10 +17,9 @@
  */
 
 
+#include <map>
 #include <editor/style.h>
 #include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/usfm.h>
 #include <webserver/request.h>
 #include <editor/styles.h>
 #include <access/bible.h>

@@ -17,9 +17,11 @@
  */
 
 
-#include <dialog/upload.h>
-#include <assets/view.h>
+#include <utility>
+#include <vector>
 #include <assets/page.h>
+#include <assets/view.h>
+#include <dialog/upload.h>
 #include <filter/url.h>
 
 

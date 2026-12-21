@@ -17,13 +17,14 @@
  */
 
 
-#include <dialog/books.h>
-#include <assets/view.h>
+#include <algorithm>
+#include <iomanip>
+#include <sstream>
 #include <assets/page.h>
-#include <locale/translate.h>
-#include <filter/url.h>
-#include <filter/string.h>
+#include <assets/view.h>
 #include <database/books.h>
+#include <dialog/books.h>
+#include <filter/url.h>
 
 
 // Constructs a Bible books selection dialog

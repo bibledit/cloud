@@ -17,23 +17,19 @@
  */
 
 
-#include <sync/changes.h>
-#include <filter/url.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <tasks/logic.h>
-#include <database/config/general.h>
-#include <database/config/bible.h>
+#include <chrono>
+#include <thread>
+#include <vector>
+#include <config/globals.h>
 #include <database/logs.h>
 #include <database/modifications.h>
-#include <client/logic.h>
-#include <locale/translate.h>
-#include <webserver/request.h>
-#include <sync/logic.h>
-#include <checksum/logic.h>
-#include <config/globals.h>
-
 #include <database/config/user.h>
+#include <filter/passage.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <sync/changes.h>
+#include <sync/logic.h>
+#include <webserver/request.h>
 
 
 std::string sync_changes_url ()

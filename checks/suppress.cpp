@@ -17,23 +17,20 @@
  */
 
 
-#include <checks/suppress.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <filter/roles.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/md5.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/config/general.h>
-#include <database/check.h>
-#include <client/logic.h>
-#include <demo/logic.h>
-#include <sendreceive/logic.h>
+#include <map>
+#include <vector>
 #include <access/bible.h>
-
+#include <assets/page.h>
+#include <assets/view.h>
+#include <checks/suppress.h>
 #include <database/bibles.h>
+#include <database/check.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/string.hpp>
+#include <filter/url.h>
+#include <locale/translate.h>
+#include <webserver/request.h>
 #include "filter/passage.h"
 
 

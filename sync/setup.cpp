@@ -17,13 +17,14 @@
  */
 
 
+#include <map>
+#include <sstream>
 #include <database/logs.h>
 #include <filter/string.h>
 #include <sync/logic.h>
 #include <sync/setup.h>
 #include <user/logic.h>
 #include <webserver/request.h>
-
 #include "database/users.h"
 
 

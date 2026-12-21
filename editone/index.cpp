@@ -17,12 +17,19 @@
  */
 
 
+#include <iomanip>
+#include <map>
+#include <optional>
+#include <sstream>
+#include <utility>
 #include <access/bible.h>
 #include <assets/header.h>
 #include <assets/page.h>
 #include <assets/view.h>
+#include <config/logic.h>
 #include <database/config/bible.h>
 #include <database/config/general.h>
+#include <database/config/user.h>
 #include <dialog/select.h>
 #include <editone/index.h>
 #include <filter/css.h>
@@ -34,8 +41,6 @@
 #include <locale/translate.h>
 #include <navigation/passage.h>
 #include <webserver/request.h>
-
-#include <database/config/user.h>
 
 
 std::string editone_index_url()

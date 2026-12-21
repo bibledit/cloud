@@ -17,20 +17,18 @@
  */
 
 
-#include <resource/convert2resource.h>
-#include <filter/string.h>
-#include <filter/roles.h>
-#include <resource/logic.h>
+#include <vector>
 #include <database/bibles.h>
-#include <database/usfmresources.h>
 #include <database/books.h>
 #include <database/logs.h>
 #include <database/privileges.h>
+#include <database/usfmresources.h>
 #include <database/config/bible.h>
+#include <filter/roles.h>
 #include <locale/translate.h>
+#include <resource/convert2resource.h>
+#include <tasks/enums.h>
 #include <tasks/logic.h>
-
-#include "tasks/enums.h"
 
 
 void convert_bible_to_resource (std::string bible)

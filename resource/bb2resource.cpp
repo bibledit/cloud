@@ -17,25 +17,23 @@
  */
 
 
-#include <resource/bb2resource.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/passage.h>
-#include <filter/url.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/usfmresources.h>
+#include <algorithm>
+#include <map>
+#include <vector>
 #include <access/bible.h>
-#include <tasks/logic.h>
+#include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/usfmresources.h>
+#include <filter/roles.h>
+#include <filter/url.h>
 #include <journal/index.h>
+#include <locale/translate.h>
+#include <resource/bb2resource.h>
 #include <resource/external.h>
-#include <menu/logic.h>
-#include <bb/manage.h>
-
-#include "tasks/enums.h"
+#include <tasks/enums.h>
+#include <tasks/logic.h>
+#include <webserver/request.h>
 
 
 std::string resource_bible2resource_url ()

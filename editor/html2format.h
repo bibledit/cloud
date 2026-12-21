@@ -19,7 +19,8 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
+#include <vector>
 #include <pugixml/include.h>
 
 class Editor_Html2Format

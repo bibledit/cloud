@@ -17,13 +17,12 @@
  */
 
 
-#include <edit/styles.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/usfm.h>
-#include <webserver/request.h>
-#include <editor/styles.h>
+#include <map>
 #include <access/bible.h>
+#include <edit/styles.h>
+#include <editor/styles.h>
+#include <filter/roles.h>
+#include <webserver/request.h>
 
 
 std::string edit_styles_url ()

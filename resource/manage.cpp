@@ -17,24 +17,23 @@
  */
 
 
-#include <resource/manage.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <map>
+#include <vector>
+#include <access/bible.h>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/usfmresources.h>
+#include <dialog/yes.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <resource/logic.h>
-#include <database/usfmresources.h>
-#include <access/bible.h>
-#include <tasks/logic.h>
 #include <journal/index.h>
-#include <dialog/yes.h>
-#include <menu/logic.h>
-
-#include "tasks/enums.h"
+#include <locale/translate.h>
+#include <resource/manage.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
+#include <webserver/request.h>
 
 
 std::string resource_manage_url ()

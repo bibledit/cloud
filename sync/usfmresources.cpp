@@ -17,26 +17,14 @@
  */
 
 
-#include <sync/usfmresources.h>
-#include <filter/url.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/merge.h>
-#include <tasks/logic.h>
-#include <database/config/general.h>
-#include <database/config/bible.h>
-#include <database/logs.h>
+#include <chrono>
+#include <thread>
+#include <vector>
 #include <database/usfmresources.h>
-#include <database/books.h>
-#include <database/mail.h>
-#include <database/modifications.h>
-#include <client/logic.h>
-#include <locale/translate.h>
-#include <webserver/request.h>
+#include <filter/string.h>
 #include <sync/logic.h>
-#include <checksum/logic.h>
-#include <access/bible.h>
-#include <bb/logic.h>
+#include <sync/usfmresources.h>
+#include <webserver/request.h>
 
 
 std::string sync_usfmresources_url ()

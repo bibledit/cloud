@@ -17,16 +17,17 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <search/rebibles.h>
-#include <filter/string.h>
-#include <filter/url.h>
-#include <filter/roles.h>
-#include <filter/usfm.h>
-#include <database/logs.h>
+#include <string>
+#include <vector>
 #include <database/bibles.h>
+#include <database/logs.h>
 #include <database/config/general.h>
-#include <search/logic.h>
+#include <filter/passage.h>
+#include <filter/roles.h>
+#include <filter/url.h>
 #include <locale/translate.h>
+#include <search/logic.h>
+#include <search/rebibles.h>
 
 
 bool search_reindex_bibles_running = false;

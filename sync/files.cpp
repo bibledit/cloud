@@ -17,16 +17,17 @@
  */
 
 
-#include <sync/files.h>
-#include <filter/url.h>
-#include <filter/roles.h>
+#include <chrono>
+#include <map>
+#include <stddef.h>
+#include <thread>
+#include <utility>
+#include <vector>
 #include <filter/string.h>
-#include <database/logs.h>
-#include <client/logic.h>
-#include <locale/translate.h>
-#include <webserver/request.h>
+#include <filter/url.h>
+#include <sync/files.h>
 #include <sync/logic.h>
-#include <checksum/logic.h>
+#include <webserver/request.h>
 
 
 std::string sync_files_url ()

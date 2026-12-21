@@ -19,7 +19,7 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
 
 std::string system_logic_bibles_file_name ();
 void system_logic_produce_bibles_file (int jobid);

@@ -17,18 +17,15 @@
  */
 
 
-#include <mapping/map.h>
-#include <mapping/index.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <filter/roles.h>
-#include <webserver/request.h>
-#include <database/mappings.h>
-#include <locale/translate.h>
-#include <dialog/entry.h>
-#include <dialog/yes.h>
+#include <map>
 #include <assets/header.h>
-#include <menu/logic.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/mappings.h>
+#include <filter/roles.h>
+#include <locale/translate.h>
+#include <mapping/map.h>
+#include <webserver/request.h>
 
 
 std::string mapping_map_url ()

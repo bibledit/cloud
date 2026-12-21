@@ -17,10 +17,10 @@
  */
 
 
-#include <dialog/color.h>
-#include <assets/view.h>
+#include <vector>
 #include <assets/page.h>
-#include <locale/translate.h>
+#include <assets/view.h>
+#include <dialog/color.h>
 #include <filter/url.h>
 
 

@@ -19,7 +19,8 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
+#include <vector>
 
 std::vector <std::string> versification_logic_names ();
 std::string versification_logic_data (std::string name);

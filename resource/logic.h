@@ -19,8 +19,8 @@
 
 #pragma once
 
-#include <config/libraries.h>
-
+#include <string>
+#include <vector>
 class Webserver_Request;
 
 std::string resource_logic_get_html (Webserver_Request& webserver_request,

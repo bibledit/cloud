@@ -19,7 +19,7 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
 
 std::string sendreceive_notes_sendreceive_text ();
 std::string sendreceive_notes_up_to_date_text ();

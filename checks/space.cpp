@@ -17,12 +17,15 @@
  */
 
 
+#include <algorithm>
+#include <stddef.h>
+#include <utility>
+#include <vector>
+#include <checks/issues.h>
 #include <checks/space.h>
+#include <database/check.h>
 #include <filter/string.h>
 #include <filter/usfm.h>
-#include <database/check.h>
-#include <locale/translate.h>
-#include <checks/issues.h>
 
 
 namespace checks::space {

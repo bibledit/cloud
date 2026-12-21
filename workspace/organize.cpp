@@ -17,24 +17,26 @@
  */
 
 
-#include <workspace/organize.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <config.h>
+#include <map>
+#include <sstream>
+#include <stddef.h>
+#include <vector>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/config/user.h>
+#include <dialog/entry.h>
+#include <dialog/yes.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <webserver/request.h>
 #include <locale/translate.h>
-#include <database/config/general.h>
-#include <workspace/logic.h>
-#include <dialog/yes.h>
-#include <dialog/entry.h>
-#include <menu/logic.h>
 #include <pugixml/include.h>
-
-#include "database/users.h"
-#include <database/config/user.h>
 #include <session/logic.h>
+#include <webserver/request.h>
+#include <workspace/logic.h>
+#include <workspace/organize.h>
+#include "database/users.h"
 
 
 std::string workspace_organize_url()

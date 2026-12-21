@@ -17,16 +17,20 @@
  */
 
 
-#include <editor/html2usfm.h>
-#include <filter/string.h>
-#include <filter/url.h>
-#include <filter/usfm.h>
-#include <locale/translate.h>
-#include <styles/logic.h>
+#include <algorithm>
+#include <cstddef>
+#include <list>
+#include <ostream>
+#include <string_view>
+#include <utility>
 #include <database/logs.h>
-#include <pugixml/utils.h>
+#include <database/styles.h>
+#include <editor/html2usfm.h>
 #include <filter/quill.h>
-
+#include <filter/string.h>
+#include <filter/usfm.h>
+#include <pugixml/utils.h>
+#include <styles/logic.h>
 #include "filter/string.hpp"
 
 

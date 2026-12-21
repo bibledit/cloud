@@ -17,33 +17,29 @@
  */
 
 
-#include <sendreceive/notes.h>
-#include <filter/url.h>
+#include <map>
+#include <ostream>
+#include <stddef.h>
+#include <vector>
+#include <bb/logic.h>
+#include <client/logic.h>
+#include <config/globals.h>
+#include <database/logs.h>
+#include <database/noteactions.h>
+#include <database/notes.h>
+#include <database/state.h>
+#include <database/config/general.h>
+#include <filter/date.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/merge.h>
-#include <filter/date.h>
-#include <filter/archive.h>
-#include <tasks/logic.h>
-#include <config/globals.h>
-#include <database/config/general.h>
-#include <database/config/bible.h>
-#include <database/notes.h>
-#include <database/noteactions.h>
-#include <database/logs.h>
-#include <database/state.h>
-#include <client/logic.h>
 #include <locale/translate.h>
-#include <webserver/request.h>
+#include <notes/logic.h>
+#include <sendreceive/notes.h>
+#include <session/logic.h>
 #include <sync/logic.h>
 #include <sync/notes.h>
-#include <checksum/logic.h>
-#include <bb/logic.h>
-#include <notes/logic.h>
-
+#include <webserver/request.h>
 #include "database/users.h"
-#include <session/logic.h>
-
 #include "filter/string.hpp"
 
 

@@ -17,23 +17,19 @@
  */
 
 
+#include <map>
+#include <access/bible.h>
+#include <checksum/logic.h>
+#include <database/bibles.h>
+#include <database/config/bible.h>
 #include <edit/load.h>
+#include <edit/logic.h>
+#include <editor/usfm2html.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/usfm.h>
-#include <webserver/request.h>
-#include <checksum/logic.h>
-#include <editor/usfm2html.h>
-#include <edit/logic.h>
-#include <access/bible.h>
-#include <locale/translate.h>
-#include <database/logs.h>
-#include <filter/quill.h>
-#include <database/config/bible.h>
-
-#include <database/bibles.h>
-
 #include <session/logic.h>
+#include <webserver/request.h>
 
 
 std::string edit_load_url ()

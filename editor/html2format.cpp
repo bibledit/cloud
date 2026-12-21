@@ -17,6 +17,9 @@
  */
 
 
+#include <algorithm>
+#include <ostream>
+#include <utility>
 #include <database/logs.h>
 #include <editor/html2format.h>
 #include <filter/quill.h>

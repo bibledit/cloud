@@ -19,7 +19,9 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <map>
+#include <string>
+#include <vector>
 
 namespace checks_verses {
 

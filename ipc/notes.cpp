@@ -17,12 +17,12 @@
  */
 
 
-#include <ipc/notes.h>
-#include <filter/string.h>
-#include <webserver/request.h>
+#include <string>
 #include <database/ipc.h>
-
+#include <filter/string.h>
+#include <ipc/notes.h>
 #include <session/logic.h>
+#include <webserver/request.h>
 
 
 // Deals with the consultation notes stuff.

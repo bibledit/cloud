@@ -17,22 +17,21 @@
  */
 
 
-#include <resource/user9edit.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <map>
+#include <vector>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/userresources.h>
+#include <dialog/entry.h>
+#include <dialog/yes.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#include <webserver/request.h>
 #include <locale/translate.h>
 #include <resource/logic.h>
-#include <journal/index.h>
-#include <menu/logic.h>
-#include <dialog/entry.h>
-#include <dialog/yes.h>
-#include <database/userresources.h>
-
+#include <resource/user9edit.h>
+#include <webserver/request.h>
 #include "filter/string.hpp"
 
 

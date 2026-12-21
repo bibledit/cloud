@@ -17,6 +17,10 @@
  */
 
 
+#include <config.h>
+#include <map>
+#include <optional>
+#include <vector>
 #include <assets/header.h>
 #include <assets/page.h>
 #include <assets/view.h>

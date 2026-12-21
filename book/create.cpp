@@ -17,17 +17,19 @@
  */
 
 
+#include <algorithm>
+#include <functional>
 #include <numeric>
 #include <ranges>
-#include <filter/passage.h>
+#include <bb/logic.h>
 #include <book/create.h>
 #include <database/bibles.h>
-#include <database/versifications.h>
 #include <database/books.h>
+#include <database/versifications.h>
 #include <database/config/bible.h>
-#include <locale/translate.h>
-#include <bb/logic.h>
+#include <filter/passage.h>
 #include <filter/string.h>
+#include <locale/translate.h>
 
 
 // Creates book template with ID $book in Bible $bible.

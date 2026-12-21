@@ -17,25 +17,23 @@
  */
 
 
-#include <search/replacego2.h>
+#include <map>
+#include <stddef.h>
+#include <vector>
+#include <access/bible.h>
+#include <bb/logic.h>
+#include <config/logic.h>
+#include <database/bibles.h>
+#include <filter/passage.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/passage.h>
 #include <filter/usfm.h>
-#include <filter/text.h>
-#include <text/text.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
 #include <locale/logic.h>
-#include <database/config/general.h>
-#include <database/config/bible.h>
-#include <bb/logic.h>
+#include <locale/translate.h>
 #include <search/logic.h>
-#include <access/bible.h>
-
-#include <database/bibles.h>
-
+#include <search/replacego2.h>
 #include <session/logic.h>
+#include <webserver/request.h>
 
 
 std::string search_replacego2_url ()

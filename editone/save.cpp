@@ -17,30 +17,32 @@
  */
 
 
-#include <editone/save.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/usfm.h>
-#include <filter/url.h>
-#include <filter/merge.h>
-#include <webserver/request.h>
-#include <checksum/logic.h>
-#include <database/modifications.h>
-#include <database/config/bible.h>
-#include <database/logs.h>
-#include <database/git.h>
-#include <locale/translate.h>
-#include <locale/logic.h>
-#include <editor/html2usfm.h>
+#include <config.h>
+#include <ostream>
+#include <utility>
+#include <vector>
 #include <access/bible.h>
 #include <bb/logic.h>
-#include <editone/logic.h>
-#include <edit/logic.h>
-#include <developer/logic.h>
-#include <sendreceive/logic.h>
-#include <database/bibles.h>
+#include <checksum/logic.h>
 #include <classes/merge.h>
+#include <database/bibles.h>
+#include <database/git.h>
+#include <database/logs.h>
+#include <database/modifications.h>
+#include <database/config/bible.h>
+#include <edit/logic.h>
+#include <editone/logic.h>
+#include <editone/save.h>
+#include <filter/merge.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <filter/usfm.h>
+#include <locale/logic.h>
+#include <locale/translate.h>
+#include <sendreceive/logic.h>
 #include <session/logic.h>
+#include <webserver/request.h>
 
 
 std::string editone_save_url ()

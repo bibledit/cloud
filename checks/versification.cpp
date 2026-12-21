@@ -17,15 +17,13 @@
  */
 
 
+#include <checks/issues.h>
 #include <checks/versification.h>
-#include <webserver/request.h>
-#include <filter/string.h>
+#include <database/check.h>
 #include <database/versifications.h>
 #include <database/config/bible.h>
-#include <database/check.h>
-#include <locale/translate.h>
-#include <checks/issues.h>
-
+#include <filter/string.h>
+#include <webserver/request.h>
 #include "filter/string.hpp"
 
 

@@ -17,11 +17,13 @@
  */
 
 
-#include <checksum/logic.h>
-#include <filter/string.h>
-#include <filter/md5.h>
-#include <database/bibles.h>
 #include <algorithm>
+#include <cstddef>
+#include <functional>
+#include <checksum/logic.h>
+#include <database/bibles.h>
+#include <filter/md5.h>
+#include <filter/string.h>
 
 
 // This function reads $data,

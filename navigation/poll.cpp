@@ -16,12 +16,11 @@
  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-#include <navigation/poll.h>
+#include <vector>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <webserver/request.h>
-#include <navigation/passage.h>
 #include <ipc/focus.h>
+#include <navigation/poll.h>
 
 
 std::string navigation_poll_url ()

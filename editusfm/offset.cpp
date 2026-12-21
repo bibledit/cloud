@@ -17,16 +17,16 @@
  */
 
 
+#include <map>
+#include <vector>
+#include <access/bible.h>
+#include <database/bibles.h>
 #include <editusfm/offset.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/usfm.h>
-#include <webserver/request.h>
 #include <ipc/focus.h>
-#include <access/bible.h>
-
-#include <database/bibles.h>
-
+#include <webserver/request.h>
 #include "filter/string.hpp"
 
 

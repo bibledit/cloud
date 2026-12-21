@@ -17,11 +17,11 @@
  */
 
 
+#include <utility>
 #include <checks/headers.h>
-#include <filter/string.h>
-#include <database/check.h>
-#include <database/books.h>
 #include <checks/issues.h>
+#include <database/books.h>
+#include <database/check.h>
 
 
 void checks_headers::no_punctuation_at_end(const std::string& bible, const int book, const int chapter,

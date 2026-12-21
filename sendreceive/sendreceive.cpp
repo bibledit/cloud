@@ -17,15 +17,18 @@
  */
 
 
-#include <sendreceive/sendreceive.h>
-#include <filter/url.h>
-#include <filter/roles.h>
-#include <filter/git.h>
-#include <database/config/general.h>
-#include <database/config/bible.h>
+#include <config.h>
+#include <ostream>
+#include <vector>
 #include <database/logs.h>
-#include <webserver/request.h>
+#include <database/config/bible.h>
+#include <filter/git.h>
+#include <filter/passage.h>
+#include <filter/roles.h>
+#include <filter/url.h>
 #include <locale/translate.h>
+#include <sendreceive/sendreceive.h>
+#include <webserver/request.h>
 
 
 std::string sendreceive_tag ()

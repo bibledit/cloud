@@ -17,13 +17,20 @@
  */
 
 
+#include <algorithm>
+#include <initializer_list>
+#include <iterator>
+#include <list>
+#include <sstream>
+#include <string_view>
+#include <utility>
+#include <database/styles.h>
 #include <editor/usfm2html.h>
+#include <filter/quill.h>
 #include <filter/string.h>
 #include <filter/url.h>
 #include <filter/usfm.h>
-#include <locale/translate.h>
 #include <styles/logic.h>
-#include <filter/quill.h>
 
 
 void Editor_Usfm2Html::load (std::string usfm)

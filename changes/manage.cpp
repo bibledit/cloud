@@ -17,30 +17,23 @@
  */
 
 
-#include <changes/manage.h>
+#include <map>
+#include <vector>
+#include <access/user.h>
 #include <assets/header.h>
-#include <assets/view.h>
 #include <assets/page.h>
+#include <assets/view.h>
+#include <changes/logic.h>
+#include <changes/manage.h>
+#include <database/jobs.h>
+#include <database/modifications.h>
 #include <filter/roles.h>
 #include <filter/url.h>
-#include <filter/string.h>
-#include <filter/md5.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <client/logic.h>
-#include <demo/logic.h>
-#include <database/modifications.h>
-#include <database/notes.h>
-#include <database/jobs.h>
-#include <trash/handler.h>
-#include <ipc/focus.h>
-#include <access/user.h>
-#include <changes/logic.h>
-#include <menu/logic.h>
-#include <tasks/logic.h>
 #include <jobs/index.h>
-
-#include "tasks/enums.h"
+#include <locale/translate.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
+#include <webserver/request.h>
 
 
 std::string changes_manage_url ()

@@ -19,8 +19,9 @@
 
 #pragma once
 
-#include <config/libraries.h>
-
+#include <string>
+#include <string_view>
+#include <vector>
 class Webserver_Request;
 
 bool demo_acl (std::string user, std::string pass);

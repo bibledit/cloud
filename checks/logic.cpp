@@ -17,12 +17,12 @@
  */
 
 
+#include <vector>
 #include <checks/logic.h>
 #include <database/bibles.h>
 #include <database/config/bible.h>
+#include <tasks/enums.h>
 #include <tasks/logic.h>
-
-#include "tasks/enums.h"
 
 
 namespace checks::logic {

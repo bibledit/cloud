@@ -17,30 +17,31 @@
  */
 
 
-#include <sendreceive/index.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <config.h>
+#include <map>
+#include <optional>
+#include <vector>
+#include <access/bible.h>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <client/logic.h>
+#include <config/globals.h>
+#include <config/logic.h>
+#include <database/config/bible.h>
+#include <database/config/general.h>
+#include <database/config/user.h>
+#include <demo/logic.h>
+#include <dialog/select.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/passage.h>
 #include <filter/url.h>
-#include <webserver/request.h>
 #include <locale/translate.h>
-#include <database/notes.h>
-#include <database/config/general.h>
-#include <database/config/bible.h>
-#include <access/bible.h>
-#include <dialog/select.h>
-#include <sendreceive/logic.h>
-#include <demo/logic.h>
-#include <client/logic.h>
 #include <paratext/logic.h>
-#include <menu/logic.h>
-#include <config/globals.h>
+#include <sendreceive/index.h>
+#include <sendreceive/logic.h>
 #include <tasks/enums.h>
-
-#include <database/config/user.h>
+#include <webserver/request.h>
 
 
 std::string sendreceive_index_url ()

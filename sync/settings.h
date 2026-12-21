@@ -19,9 +19,7 @@
 
 #pragma once
 
-#include <config/libraries.h>
-#include <filter/string.hpp>
-
+#include <string>
 class Webserver_Request;
 
 std::string sync_settings_url ();

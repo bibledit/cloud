@@ -17,9 +17,9 @@
  */
 
 
-#include <versification/logic.h>
 #include <filter/string.h>
 #include <filter/url.h>
+#include <versification/logic.h>
 
 
 // Get the names of the available versification systems that come with Bibledit.

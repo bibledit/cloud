@@ -17,30 +17,21 @@
  */
 
 
-#include <sync/notes.h>
-#include <filter/url.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/merge.h>
-#include <filter/archive.h>
-#include <tasks/logic.h>
-#include <database/config/general.h>
-#include <database/config/bible.h>
+#include <chrono>
+#include <thread>
+#include <vector>
+#include <access/bible.h>
 #include <database/logs.h>
 #include <database/notes.h>
-#include <database/modifications.h>
 #include <database/state.h>
-#include <client/logic.h>
-#include <locale/translate.h>
-#include <webserver/request.h>
-#include <sync/logic.h>
-#include <checksum/logic.h>
-#include <access/bible.h>
-#include <bb/logic.h>
+#include <filter/roles.h>
+#include <filter/string.h>
 #include <notes/logic.h>
-
-#include "database/users.h"
 #include <session/logic.h>
+#include <sync/logic.h>
+#include <sync/notes.h>
+#include <webserver/request.h>
+#include "database/users.h"
 
 
 std::string sync_notes_url ()

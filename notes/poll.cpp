@@ -17,18 +17,11 @@
  */
 
 
-#include <notes/poll.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/notes.h>
-#include <ipc/notes.h>
+#include <map>
 #include <access/logic.h>
-#include <developer/logic.h>
+#include <ipc/notes.h>
+#include <notes/poll.h>
+#include <webserver/request.h>
 
 
 std::string notes_poll_url ()

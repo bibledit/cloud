@@ -17,18 +17,21 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <navigation/paratext.h>
-#include <database/logs.h>
+#include <map>
+#include <ostream>
+#include <vector>
+#include <client/logic.h>
 #include <database/books.h>
-#include <database/config/bible.h>
+#include <database/logs.h>
 #include <database/mappings.h>
-#include <webserver/request.h>
+#include <database/config/bible.h>
+#include <database/config/user.h>
+#include <filter/passage.h>
 #include <filter/string.h>
 #include <ipc/focus.h>
-#include <client/logic.h>
-#include <filter/passage.h>
-#include <database/config/user.h>
+#include <navigation/paratext.h>
 #include <session/logic.h>
+#include <webserver/request.h>
 
 
 std::string navigation_paratext_url ()

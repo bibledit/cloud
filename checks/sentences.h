@@ -19,7 +19,10 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <map>
+#include <string>
+#include <utility>
+#include <vector>
 
 class Checks_Sentences
 {

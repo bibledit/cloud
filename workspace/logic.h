@@ -19,8 +19,10 @@
 
 #pragma once
 
-#include <config/libraries.h>
-
+#include <map>
+#include <optional>
+#include <string>
+#include <vector>
 class Webserver_Request;
 
 std::vector <std::string> workspace_get_default_names ();

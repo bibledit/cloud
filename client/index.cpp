@@ -17,28 +17,32 @@
  */
 
 
-#include <client/index.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <filter/roles.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/md5.h>
-#include <filter/date.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/config/general.h>
-#include <database/noteactions.h>
-#include <database/bibleactions.h>
-#include <client/logic.h>
-#include <demo/logic.h>
-#include <sendreceive/logic.h>
+#include <algorithm>
+#include <functional>
+#include <map>
+#include <vector>
 #include <assets/external.h>
+#include <assets/page.h>
+#include <assets/view.h>
 #include <bb/logic.h>
-
-#include "database/users.h"
+#include <client/index.h>
+#include <client/logic.h>
+#include <config/logic.h>
+#include <database/bibleactions.h>
+#include <database/noteactions.h>
+#include <database/config/general.h>
 #include <database/config/user.h>
+#include <demo/logic.h>
+#include <filter/date.h>
+#include <filter/md5.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <locale/translate.h>
+#include <sendreceive/logic.h>
 #include <session/logic.h>
+#include <webserver/request.h>
+#include "database/users.h"
 
 
 std::string client_index_url ()

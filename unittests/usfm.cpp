@@ -29,6 +29,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <database/books.h>
 #include "usfm.h"
 
+#include "database/styles.h"
+
 
 constexpr const char* bible = "bible";
 

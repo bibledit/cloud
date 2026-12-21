@@ -19,12 +19,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
+class Webserver_Request;
 
 #define MINIMUM_TIMEZONE -12
 #define MAXIMUM_TIMEZONE 14
-
-class Webserver_Request;
 
 std::string system_index_url ();
 bool system_index_acl (Webserver_Request& webserver_request);

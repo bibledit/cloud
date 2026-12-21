@@ -17,12 +17,13 @@
  */
 
 
+#include <map>
+#include <access/bible.h>
 #include <editone/verse.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <webserver/request.h>
 #include <ipc/focus.h>
-#include <access/bible.h>
+#include <webserver/request.h>
 
 
 std::string editone_verse_url ()

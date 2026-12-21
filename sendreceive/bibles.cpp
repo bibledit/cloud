@@ -17,32 +17,34 @@
  */
 
 
-#include <sendreceive/bibles.h>
-#include <filter/url.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/merge.h>
-#include <filter/date.h>
-#include <tasks/logic.h>
+#include <map>
+#include <ostream>
+#include <vector>
+#include <bb/logic.h>
+#include <checksum/logic.h>
+#include <classes/merge.h>
+#include <client/logic.h>
 #include <config/globals.h>
-#include <database/config/general.h>
-#include <database/config/bible.h>
+#include <database/bibleactions.h>
+#include <database/bibles.h>
 #include <database/books.h>
 #include <database/logs.h>
-#include <database/bibles.h>
 #include <database/privileges.h>
-#include <database/bibleactions.h>
-#include <client/logic.h>
-#include <locale/translate.h>
-#include <webserver/request.h>
-#include <sync/logic.h>
-#include <sync/bibles.h>
-#include <checksum/logic.h>
-#include <bb/logic.h>
+#include <database/config/bible.h>
+#include <database/config/general.h>
 #include <demo/logic.h>
-#include <classes/merge.h>
-#include "database/users.h"
+#include <filter/date.h>
+#include <filter/merge.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <locale/translate.h>
+#include <sendreceive/bibles.h>
 #include <session/logic.h>
+#include <sync/bibles.h>
+#include <sync/logic.h>
+#include <webserver/request.h>
+#include "database/users.h"
 #include "filter/string.hpp"
 
 

@@ -17,17 +17,19 @@
  */
 
 
-#include <sendreceive/logic.h>
-#include <filter/url.h>
-#include <filter/date.h>
-#include <filter/string.h>
-#include <tasks/logic.h>
-#include <database/config/general.h>
-#include <database/config/bible.h>
-#include <database/logs.h>
-#include <database/bibles.h>
+#include <ostream>
+#include <vector>
 #include <client/logic.h>
 #include <config/globals.h>
+#include <config/logic.h>
+#include <database/bibles.h>
+#include <database/logs.h>
+#include <database/config/bible.h>
+#include <database/config/general.h>
+#include <filter/date.h>
+#include <sendreceive/logic.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
 
 
 void sendreceive_queue_bible (std::string bible)

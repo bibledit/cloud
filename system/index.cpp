@@ -17,6 +17,14 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <algorithm>
+#include <config.h>
+#include <iomanip>
+#include <map>
+#include <optional>
+#include <sstream>
+#include <utility>
+#include <vector>
 #include <assets/external.h>
 #include <assets/header.h>
 #include <assets/page.h>
@@ -40,11 +48,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <locale/translate.h>
 #include <manage/index.h>
 #include <system/index.h>
+#include <tasks/enums.h>
 #include <tasks/logic.h>
 #include <webserver/request.h>
-
 #include "database/sword.h"
-#include "tasks/enums.h"
 
 
 std::string system_index_url()

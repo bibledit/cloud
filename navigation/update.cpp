@@ -16,14 +16,14 @@
  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
+#include <map>
+#include <database/config/user.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <ipc/focus.h>
 #include <navigation/passage.h>
 #include <navigation/update.h>
 #include <webserver/request.h>
-
-#include <database/config/user.h>
 
 
 std::string navigation_update_url ()

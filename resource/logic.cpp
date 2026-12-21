@@ -19,47 +19,50 @@
 
 #include "styles/logic.h"
 
-#include <resource/logic.h>
-#include <webserver/request.h>
+#include <algorithm>
+#include <chrono>
+#include <config.h>
+#include <pugixml.hpp>
+#include <sstream>
+#include <stddef.h>
+#include <thread>
 #include <access/bible.h>
-#include <database/usfmresources.h>
+#include <client/logic.h>
+#include <database/bibles.h>
+#include <database/books.h>
+#include <database/cache.h>
+#include <database/logic.h>
+#include <database/logs.h>
 #include <database/mappings.h>
+#include <database/usfmresources.h>
+#include <database/versifications.h>
 #include <database/config/bible.h>
 #include <database/config/general.h>
-#include <database/logs.h>
-#include <database/cache.h>
-#include <database/books.h>
-#include <database/versifications.h>
-#include <filter/string.h>
-#include <filter/usfm.h>
-#include <filter/text.h>
-#include <filter/url.h>
-#include <filter/archive.h>
-#include <filter/shell.h>
-#include <filter/roles.h>
+#include <database/config/user.h>
+#include <demo/logic.h>
+#include <developer/logic.h>
 #include <filter/diff.h>
 #include <filter/google.h>
-#include <resource/external.h>
-#include <locale/translate.h>
-#include <client/logic.h>
+#include <filter/passage.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/text.h>
+#include <filter/url.h>
+#include <filter/usfm.h>
 #include <lexicon/logic.h>
-#include <sword/logic.h>
-#include <demo/logic.h>
-#include <sync/resources.h>
-#include <tasks/logic.h>
-#include <related/logic.h>
-#include <developer/logic.h>
-#include <database/logic.h>
+#include <locale/translate.h>
 #include <pugixml/utils.h>
-
-#include <database/bibles.h>
-
+#include <related/logic.h>
+#include <resource/external.h>
+#include <resource/logic.h>
+#include <sword/logic.h>
+#include <sync/resources.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
+#include <webserver/request.h>
 #include "database/sword.h"
-#include <database/config/user.h>
-
 #include "filter/string.hpp"
 #include "html/text.h"
-#include "tasks/enums.h"
 
 
 /*

@@ -17,15 +17,15 @@
  */
 
 
+#include <map>
+#include <access/bible.h>
+#include <database/bibles.h>
 #include <editusfm/focus.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/usfm.h>
-#include <webserver/request.h>
 #include <ipc/focus.h>
-#include <access/bible.h>
-
-#include <database/bibles.h>
+#include <webserver/request.h>
 
 
 std::string editusfm_focus_url ()

@@ -19,7 +19,7 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
 
 void collaboration_link (const std::string& object, const int jobid, const std::string& direction);
 std::string collaboration_link_header ();

@@ -17,6 +17,9 @@
  */
 
 
+#include <config.h>
+#include <unistd.h>
+#include <vector>
 #include <assets/page.h>
 #include <assets/view.h>
 #include <collaboration/link.h>

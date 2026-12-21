@@ -17,12 +17,13 @@
  */
 
 
+#include <map>
+#include <consistency/logic.h>
 #include <consistency/poll.h>
+#include <database/temporal.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <webserver/request.h>
-#include <consistency/logic.h>
-#include <database/temporal.h>
 
 
 std::string consistency_poll_url()

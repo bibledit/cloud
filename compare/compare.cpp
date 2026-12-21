@@ -17,6 +17,14 @@
  */
 
 
+#include <algorithm>
+#include <functional>
+#include <iomanip>
+#include <ranges>
+#include <set>
+#include <sstream>
+#include <utility>
+#include <vector>
 #include <compare/compare.h>
 #include <database/bibles.h>
 #include <database/books.h>
@@ -31,7 +39,6 @@
 #include <filter/text.h>
 #include <filter/usfm.h>
 #include <locale/translate.h>
-
 #include "html/text.h"
 #include "text/text.h"
 

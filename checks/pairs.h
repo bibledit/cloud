@@ -19,12 +19,15 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <map>
+#include <string>
+#include <utility>
+#include <vector>
 
 namespace checks_pairs {
 
 void run (const std::string & bible, int book, int chapter,
-          const std::map <int, std::string> & texts,
+          const std::map<int, std::string> & texts,
           const std::vector <std::pair <std::string, std::string> > & pairs,
           bool french_citation_style);
 std::string match (const std::string & character, const std::vector <std::pair <std::string, std::string> > & pairs);

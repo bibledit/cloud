@@ -17,22 +17,30 @@
  */
 
 
-#include <checks/index.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/check.h>
-#include <sendreceive/logic.h>
+#include <functional>
+#include <iomanip>
+#include <map>
+#include <ranges>
+#include <set>
+#include <sstream>
+#include <utility>
+#include <vector>
 #include <access/bible.h>
+#include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <checks/index.h>
+#include <checks/issues.h>
 #include <checks/settings.h>
 #include <database/bibles.h>
+#include <database/check.h>
 #include <filter/passage.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/string.hpp>
+#include <locale/translate.h>
 #include <pugixml/include.h>
-#include <checks/issues.h>
+#include <webserver/request.h>
 
 
 std::string checks_index_url()

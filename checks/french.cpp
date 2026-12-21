@@ -17,9 +17,10 @@
  */
 
 
+#include <utility>
 #include <checks/french.h>
-#include <filter/string.h>
 #include <database/check.h>
+#include <filter/string.h>
 #include "checks/issues.h"
 
 

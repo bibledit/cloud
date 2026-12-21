@@ -17,17 +17,20 @@
  */
 
 
-#include <versification/index.h>
-#include <assets/view.h>
+#include <iomanip>
+#include <map>
+#include <sstream>
+#include <vector>
+#include <assets/header.h>
 #include <assets/page.h>
-#include <filter/roles.h>
-#include <webserver/request.h>
+#include <assets/view.h>
 #include <database/versifications.h>
-#include <locale/translate.h>
 #include <dialog/entry.h>
 #include <dialog/yes.h>
-#include <assets/header.h>
-#include <menu/logic.h>
+#include <filter/roles.h>
+#include <locale/translate.h>
+#include <versification/index.h>
+#include <webserver/request.h>
 
 
 std::string versification_index_url ()

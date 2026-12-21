@@ -17,20 +17,21 @@
  */
 
 
-#include <notes/summary.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <map>
+#include <access/bible.h>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/notes.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/notes.h>
-#include <notes/logic.h>
-#include <access/bible.h>
 #include <ipc/focus.h>
+#include <locale/translate.h>
+#include <notes/logic.h>
 #include <notes/note.h>
+#include <notes/summary.h>
+#include <webserver/request.h>
 
 
 std::string notes_summary_url ()

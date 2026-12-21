@@ -17,20 +17,18 @@
  */
 
 
-#include <jobs/index.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <map>
+#include <access/bible.h>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/jobs.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/url.h>
-#include <webserver/request.h>
+#include <jobs/index.h>
 #include <locale/translate.h>
-#include <access/bible.h>
-#include <tasks/logic.h>
-#include <database/jobs.h>
-
 #include <session/logic.h>
+#include <webserver/request.h>
 
 
 std::string jobs_index_url ()

@@ -17,15 +17,22 @@
  */
 
 
-#include <session/logic.h>
+#include <config.h>
+#include <map>
+#include <ostream>
+#include <stdlib.h>
+#include <utility>
 #include <bb/logic.h>
 #include <client/logic.h>
+#include <config/logic.h>
+#include <database/bibles.h>
 #include <database/books.h>
 #include <database/logs.h>
 #include <database/notes.h>
 #include <database/sample.h>
 #include <database/config/bible.h>
 #include <database/config/general.h>
+#include <database/config/user.h>
 #include <demo/logic.h>
 #include <filter/md5.h>
 #include <filter/roles.h>
@@ -40,17 +47,14 @@
 #include <resource/external.h>
 #include <resource/logic.h>
 #include <search/logic.h>
+#include <session/logic.h>
 #include <setup/logic.h>
 #include <styles/logic.h>
 #include <styles/sheets.h>
-#include <workspace/logic.h>
 #include <webserver/request.h>
-
-#include <database/bibles.h>
+#include <workspace/logic.h>
 #include "database/styles.h"
 #include "database/users.h"
-#include <database/config/user.h>
-
 #include "filter/string.hpp"
 
 

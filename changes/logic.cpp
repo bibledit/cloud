@@ -18,23 +18,23 @@
 
 
 #include <config.h>
-#include <changes/logic.h>
+#include <sstream>
+#include <vector>
 #include <changes/changes.h>
-#include <changes/statistics.h>
+#include <changes/logic.h>
 #include <changes/manage.h>
-#include <tasks/logic.h>
-#include <pugixml/include.h>
-#include <locale/translate.h>
-#include <index/listing.h>
+#include <changes/statistics.h>
+#include <database/jobs.h>
 #include <database/logs.h>
 #include <database/modifications.h>
-#include <database/jobs.h>
-#include <filter/string.h>
-#include <webserver/request.h>
-
 #include <database/config/user.h>
-
-#include "tasks/enums.h"
+#include <filter/string.h>
+#include <index/listing.h>
+#include <locale/translate.h>
+#include <pugixml/include.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
+#include <webserver/request.h>
 
 
 void changes_logic_start ()

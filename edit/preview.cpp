@@ -17,28 +17,23 @@
  */
 
 
-#include <edit/preview.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/css.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <locale/logic.h>
+#include <map>
 #include <access/bible.h>
-#include <database/config/bible.h>
-#include <fonts/logic.h>
-#include <navigation/passage.h>
-#include <ipc/focus.h>
-#include <menu/logic.h>
-#include <bb/logic.h>
-#include <editor/usfm2html.h>
-
+#include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
 #include <database/bibles.h>
-
+#include <database/config/bible.h>
 #include <database/config/user.h>
+#include <edit/preview.h>
+#include <editor/usfm2html.h>
+#include <filter/css.h>
+#include <filter/roles.h>
+#include <fonts/logic.h>
+#include <ipc/focus.h>
+#include <locale/translate.h>
+#include <navigation/passage.h>
+#include <webserver/request.h>
 
 
 std::string edit_preview_url ()

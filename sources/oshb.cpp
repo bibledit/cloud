@@ -44,7 +44,7 @@ void sources_oshb_parse ()
   std::cout << file << std::endl;
 
   std::string command = std::string(filter::shell::get_executable_name(filter::shell::Executable::gunzip)) + " sources/oshb.xml.gz";
-#ifndef HAVE_IOS
+#if !HAVE_IOS
   [[maybe_unused]] auto result = system (command.c_str ());
 #endif
   

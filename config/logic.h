@@ -129,10 +129,10 @@ consteval int count_defined_platforms()
 #if HAVE_LINUX
     count++;
 #endif
-#ifdef HAVE_IOS
+#if HAVE_IOS
     count++;
 #endif
-#ifdef HAVE_TEST_CLIENT
+#if HAVE_TEST_CLIENT
     count++;
 #endif
     return count;

@@ -256,7 +256,7 @@ std::string tar_gzip_file (std::string filename)
   const std::string logfile = filter_url_tempfile () + ".log";
   const std::string command = "cd " + dirname + " && " + std::string(filter::shell::get_executable_name(filter::shell::Executable::tar)) + " -czf " + tarball + " " + basename + " > " + logfile + " 2>&1";
   int return_var;
-#ifdef HAVE_IOS
+#if HAVE_IOS
   // Crashes on iOS.
   return_var = 1;
 #else
@@ -282,7 +282,7 @@ std::string tar_gzip_folder (std::string folder)
   std::string logfile = filter_url_tempfile () + ".log";
   std::string command = "cd " + folder + " && " + std::string(filter::shell::get_executable_name(filter::shell::Executable::tar)) + " -czf " + tarball + " . > " + logfile + " 2>&1";
   int return_var;
-#ifdef HAVE_IOS
+#if HAVE_IOS
   // Crashes on iOS.
   return_var = 1;
 #else
@@ -310,7 +310,7 @@ std::string untar_gzip (std::string file)
   std::string logfile = filter_url_tempfile () + ".log";
   std::string command = "cd " + folder + " && " + std::string(filter::shell::get_executable_name(filter::shell::Executable::tar)) + " zxf " + file + " > " + logfile + " 2>&1";
   int return_var;
-#ifdef HAVE_IOS
+#if HAVE_IOS
   // Crashes on iOS.
   return_var = 1;
 #else

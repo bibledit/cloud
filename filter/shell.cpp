@@ -226,7 +226,7 @@ int run (const std::string& command,
 // The output of the process, both stdout and stderr, go into $out_err.
 int run (std::string command, std::string& out_err)
 {
-#ifdef HAVE_IOS
+#if HAVE_IOS
   return 0;
 #else
   const std::string pipe = filter_url_tempfile ();

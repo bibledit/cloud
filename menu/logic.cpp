@@ -1336,7 +1336,7 @@ bool menu_logic_can_do_tabbed_mode()
 #if HAVE_ANDROID
     return true;
 #endif
-#ifdef HAVE_IOS
+#if HAVE_IOS
     return true;
 #endif
     return false;

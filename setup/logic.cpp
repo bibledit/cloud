@@ -317,7 +317,7 @@ void setup_generate_locale_databases (bool progress)
   // Instead of generating them, the builder and installer put the pre-generated databases into place.
   return;
 #endif
-#ifdef HAVE_IOS
+#if HAVE_IOS
   // Same story for iOS.
   return;
 #endif
@@ -345,7 +345,7 @@ void setup_generate_verse_mapping_databases ()
   // Instead of generating them, the builder and installer put the pre-generated databases into place.
   return;
 #endif
-#ifdef HAVE_IOS
+#if HAVE_IOS
   // Same story for iOS.
   return;
 #endif
@@ -367,7 +367,7 @@ void setup_generate_versification_databases ()
   // Instead of generating them, the builder and installer put the pre-generated databases into place.
   return;
 #endif
-#ifdef HAVE_IOS
+#if HAVE_IOS
   // Same story for iOS.
   return;
 #endif

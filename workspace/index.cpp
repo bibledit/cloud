@@ -17,6 +17,7 @@
  */
 
 
+#include <cmath>
 #include <map>
 #include <optional>
 #include <stddef.h>
@@ -132,7 +133,7 @@ std::string workspace_index(Webserver_Request& webserver_request)
         // Continue with the other parameters for the workspace.
         const std::string width = widths[key];
         const int editor_number = editor_numbers[key];
-        const int row = static_cast<int>(round(key / 5)) + 1;
+        const int row = static_cast<int>(std::round(key / 5)) + 1;
         const int column = key % 5 + 1;
         std::string variable = "url" + std::to_string(row) + std::to_string(column);
         view.set_variable(variable, url);

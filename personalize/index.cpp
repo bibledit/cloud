@@ -498,7 +498,7 @@ std::string personalize_index (Webserver_Request& webserver_request)
 
   
   bool enable_accordance_settings = false;
-#ifdef HAVE_MACOS
+#if HAVE_MACOS
   enable_accordance_settings = true;
 #endif
 #if HAVE_WINDOWS

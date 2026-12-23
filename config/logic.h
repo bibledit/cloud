@@ -19,8 +19,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <string>
 #include <config.h>
+#include <string>
 class Webserver_Request;
 
 namespace config::logic {
@@ -123,10 +123,10 @@ consteval int count_defined_platforms()
 #if HAVE_ANDROID
     count++;
 #endif
-#ifdef HAVE_MACOS
+#if HAVE_MACOS
     count++;
 #endif
-#ifdef HAVE_LINUX
+#if HAVE_LINUX
     count++;
 #endif
 #ifdef HAVE_IOS

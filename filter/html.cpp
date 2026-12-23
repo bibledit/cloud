@@ -17,17 +17,17 @@
  */
 
 
+#include <config.h>
 #include <filter/html.h>
 
 
-// There's weird behaviour on Android that prevents clicking links at a certain location.
+// There's weird behavior on Android that prevents clicking links at a certain location.
 // See https://github.com/bibledit/cloud/issues/321
 // This function delivers a set of <br> to mitigate the problem.
 std::string filter_html_android_brs ()
 {
-  std::string brs;
-#ifdef HAVE_ANDROID
-  brs = "<br><br><br><br><br><br><br><br><br><br><br><br><br><br>";
+#if HAVE_ANDROID
+    return "<br><br><br><br><br><br><br><br><br><br><br><br><br><br>";
 #endif
-  return brs;
+    return {};
 }

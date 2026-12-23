@@ -37,7 +37,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #cmakedefine01 HAVE_CLOUD
 #cmakedefine01 HAVE_WINDOWS
 #cmakedefine WIN32
-#cmakedefine HAVE_ANDROID
+#cmakedefine01 HAVE_ANDROID
 #cmakedefine HAVE_MACOS
 #cmakedefine HAVE_LINUX
 #cmakedefine HAVE_IOS

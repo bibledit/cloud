@@ -120,7 +120,7 @@ consteval int count_defined_platforms()
 #if HAVE_WINDOWS
     count++;
 #endif
-#ifdef HAVE_ANDROID
+#if HAVE_ANDROID
     count++;
 #endif
 #ifdef HAVE_MACOS

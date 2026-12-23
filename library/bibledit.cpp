@@ -338,7 +338,7 @@ void bibledit_stop_library()
     // Clear running flag.
     config_globals_webserver_running = false;
 
-#ifndef HAVE_ANDROID
+#if !HAVE_ANDROID
 #ifndef HAVE_IOS
     // Schedule a timer to exit(0) the program in case the network stack fails to exit the servers.
     // This should not be done on devices like Android and iOS

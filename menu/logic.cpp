@@ -1333,7 +1333,7 @@ std::string menu_logic_editor_menu_text(bool visual, bool chapter)
 // Whether the device can do tabbed mode.
 bool menu_logic_can_do_tabbed_mode()
 {
-#ifdef HAVE_ANDROID
+#if HAVE_ANDROID
     return true;
 #endif
 #ifdef HAVE_IOS

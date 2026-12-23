@@ -17,6 +17,7 @@
  */
 
 
+#include <cmath>
 #include <map>
 #include <stddef.h>
 #include <utility>
@@ -108,7 +109,7 @@ std::string workspace_settings (Webserver_Request& webserver_request)
   std::map <int, std::string> widths = workspace_get_widths (webserver_request);
   for (const auto & element : urls) {
     int key = element.first;
-    int row = static_cast<int>(round (key / 5)) + 1;
+    int row = static_cast<int>(std::round (key / 5)) + 1;
     int column = key % 5 + 1;
     std::string variable = "url" + std::to_string (row) + std::to_string (column);
     view.set_variable (variable, urls[key]);

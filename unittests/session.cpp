@@ -21,7 +21,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <chrono>
 #include <string>
 #include <thread>
-#ifdef HAVE_GTEST
+#if HAVE_GTEST
 #include <config/globals.h>
 #include <database/login.h>
 #include <database/state.h>

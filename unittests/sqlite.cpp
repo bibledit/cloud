@@ -24,7 +24,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <vector>
 #include <gtest/gtest.h>
 #include <sqlite/sqlite3.h>
-#ifdef HAVE_GTEST
+#if HAVE_GTEST
 #include <database/sqlite.h>
 #include <gtest/gtest.h>
 #include <unittests/utilities.h>

@@ -18,7 +18,7 @@
 
 
 #include <config.h>
-#ifdef HAVE_GTEST
+#if HAVE_GTEST
 #include <memory>
 #include <unittests/utilities.h>
 #include <gtest/gtest.h>

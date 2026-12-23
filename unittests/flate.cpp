@@ -18,7 +18,7 @@
 
 
 #include <config.h>
-#ifdef HAVE_GTEST
+#if HAVE_GTEST
 #include <map>
 #include <string>
 #include <utility>

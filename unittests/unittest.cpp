@@ -18,7 +18,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 
 #include <config.h>
-#ifdef HAVE_GTEST
+#if HAVE_GTEST
 #include <gtest/gtest.h>
 #endif
 #include <config/globals.h>
@@ -40,7 +40,7 @@ int main ([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
   refresh_sandbox (false);
   
   int gtest_result {0};
-#ifdef HAVE_GTEST
+#if HAVE_GTEST
   ::testing::InitGoogleTest(&argc, argv);
   gtest_result = RUN_ALL_TESTS();
 #endif

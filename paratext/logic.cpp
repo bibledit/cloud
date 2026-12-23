@@ -23,7 +23,6 @@
 #if !HAVE_WINDOWS
 #include <unistd.h>
 #endif
-#include <unistd.h>
 #include <utility>
 #include <classes/merge.h>
 #include <filter/merge.h>

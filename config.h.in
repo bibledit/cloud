@@ -27,13 +27,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #cmakedefine01 HAVE_MACH_MACH
 #cmakedefine01 HAVE_ICU
 #cmakedefine01 HAVE_UTF8PROC
-#cmakedefine HAVE_PUGIXML
-#cmakedefine HAVE_SWORD
+#cmakedefine01 HAVE_PUGIXML
+#cmakedefine01 HAVE_SWORD
 #cmakedefine01 HAVE_GTEST
 #define PACKAGE_DATA_DIR "@PACKAGE_DATA_DIR@"
 #define PACKAGE_PREFIX_DIR "@PACKAGE_PREFIX_DIR@"
-#cmakedefine COMPILER_GCC
-#cmakedefine COMPILER_CLANG
+#cmakedefine01 COMPILER_GCC
+#cmakedefine01 COMPILER_CLANG
 #cmakedefine HAVE_CLOUD
 #cmakedefine HAVE_WINDOWS
 #cmakedefine WIN32

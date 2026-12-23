@@ -27,13 +27,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #define HAVE_MACH_MACH 1
 #define HAVE_ICU 1
 #define HAVE_UTF8PROC 1
-#define HAVE_PUGIXML
-#define HAVE_SWORD
+#define HAVE_PUGIXML 1
+#define HAVE_SWORD 1
 #define HAVE_GTEST 1
 #define PACKAGE_DATA_DIR "/usr/share/bibledit"
 #define PACKAGE_PREFIX_DIR "/usr"
-/* #undef COMPILER_GCC */
-#define COMPILER_CLANG
+#define COMPILER_GCC 0
+#define COMPILER_CLANG 1
 #define HAVE_CLOUD
 /* #undef HAVE_WINDOWS */
 /* #undef WIN32 */

@@ -11,7 +11,7 @@
 
 // System configuration to check if the system has pugixml.
 #include <config.h>
-#ifndef HAVE_PUGIXML
+#if !HAVE_PUGIXML
 
 
 /**

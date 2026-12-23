@@ -17,6 +17,7 @@
  */
 
 
+#include <cmath>
 #include <iostream>
 #include <map>
 #include <string>
@@ -282,7 +283,7 @@ void sources_styles_parse ()
     if (paratext_line.find (backslash_leftmargin) == 0) {
       paratext_line.erase (0, backslash_leftmargin.length());
       std::string inches = filter::string::trim (paratext_line);
-      int value = static_cast<int>(round (254 * filter::string::convert_to_float (inches)));
+      int value = static_cast<int>(std::round (254 * filter::string::convert_to_float (inches)));
       float millimeters = static_cast<float> (value) / 10;
       style_definitions [paratext_marker] [leftmargin_key] = filter::string::convert_to_string (millimeters);
       continue;
@@ -292,7 +293,7 @@ void sources_styles_parse ()
     if (paratext_line.find (backslash_rightmargin) == 0) {
       paratext_line.erase (0, backslash_rightmargin.length());
       std::string inches = filter::string::trim (paratext_line);
-      int value = static_cast<int>(round (254 * filter::string::convert_to_float (inches)));
+      int value = static_cast<int>(std::round (254 * filter::string::convert_to_float (inches)));
       float millimeters = static_cast<float> (value) / 10;
       style_definitions [paratext_marker] [rightmargin_key] = filter::string::convert_to_string (millimeters);
       continue;
@@ -302,7 +303,7 @@ void sources_styles_parse ()
     if (paratext_line.find (backslash_firstlineindent) == 0) {
       paratext_line.erase (0, backslash_firstlineindent.length());
       std::string inches = filter::string::trim (paratext_line);
-      int value = static_cast<int>(round (254 * filter::string::convert_to_float (inches)));
+      int value = static_cast<int>(std::round (254 * filter::string::convert_to_float (inches)));
       float millimeters = static_cast<float> (value) / 10;
       style_definitions [paratext_marker] [firstlineindent_key] = filter::string::convert_to_string (millimeters);
       continue;

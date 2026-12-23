@@ -25,6 +25,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <string_view>
 #include <utility>
 #include <config/globals.h>
+#include <config/logic.h>
 #include <database/logic.h>
 #include <database/config/general.h>
 #include <filter/string.h>

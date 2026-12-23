@@ -28,7 +28,6 @@
 #include <memory>
 #include <ranges>
 #include <sstream>
-#include <swkey.h>
 #include <thread>
 #include <utility>
 #include <client/logic.h>
@@ -54,6 +53,7 @@
 #include <swmgr.h>
 #include <swmodule.h>
 #include <versekey.h>
+#include <swkey.h>
 #endif
 
 

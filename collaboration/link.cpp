@@ -18,7 +18,9 @@
 
 
 #include <config.h>
+#if !HAVE_WINDOWS
 #include <unistd.h>
+#endif
 #include <vector>
 #include <assets/page.h>
 #include <assets/view.h>

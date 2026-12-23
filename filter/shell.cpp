@@ -17,6 +17,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <algorithm>
 #include <chrono>
 #include <config.h>
 #include <database/logs.h>
@@ -27,6 +28,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <sys/wait.h>
 #endif
 #if HAVE_WINDOWS
+#include <windows.h>
 #include <tlhelp32.h>
 #endif
 #include <errno.h>

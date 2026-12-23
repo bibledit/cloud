@@ -305,12 +305,12 @@ std::string resource_organize(Webserver_Request& webserver_request)
     }
 
 
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
     view.enable_zone("client");
 #endif
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     view.enable_zone("cloud");
 #endif
 

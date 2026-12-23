@@ -61,7 +61,7 @@ consteval bool have_upload()
 // Whether it runs the secure webserver.
 consteval bool run_secure_server()
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     return true;
 #else
     return false;
@@ -83,7 +83,7 @@ consteval int maximum_simultaneous_background_tasks ()
 // Whether it runs a "bare" browser, that is, one without controls etc.
 consteval bool have_bare_browser()
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     return false;
 #else
     return true;
@@ -114,7 +114,7 @@ consteval bool have_tiny_journal()
 consteval int count_defined_platforms()
 {
     int count {0};
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     count++;
 #endif
 #ifdef HAVE_WINDOWS

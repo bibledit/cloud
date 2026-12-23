@@ -28,7 +28,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 TEST (database, confirm)
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   
   refresh_sandbox (false);
   database::confirm::create ();

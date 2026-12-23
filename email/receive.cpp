@@ -20,7 +20,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <config.h>
 #include <database/logs.h>
 #include <email/receive.h>
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 #include <curl/curl.h>
 #endif
 #include <config.h>
@@ -56,7 +56,7 @@ public:
 
 void receive()
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     // Bail out when the mail storage host has not been defined, rather than giving an error message.
     if (database::config::general::get_mail_storage_host().empty()) return;
 
@@ -151,7 +151,7 @@ std::string url()
 // Returns how many emails are waiting in the mail storage host's POP3 email inbox.
 int receive_count(std::string& error, bool verbose)
 {
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
     error = "Not implemented with embedded http library";
     if (verbose)
     {
@@ -159,7 +159,7 @@ int receive_count(std::string& error, bool verbose)
     return 0;
 #endif
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     CURL* curl;
     CURLcode res = CURLE_OK;
 
@@ -221,12 +221,12 @@ int receive_count(std::string& error, bool verbose)
 
 std::string receive_message(std::string& error)
 {
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
     error = "Not implemented with embedded http library";
     return std::string();
 #endif
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     CURLcode res = CURLE_OK;
 
     cstring s{};

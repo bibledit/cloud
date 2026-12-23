@@ -76,7 +76,7 @@ static std::string google_access_token{};
 std::pair<bool, std::string> print_store_access_token()
 {
     // Set the path to the JSON key in the environment for gcloud to use.
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     setenv("GOOGLE_APPLICATION_CREDENTIALS", config::logic::google_translate_json_key_path().c_str(), 1);
 #endif
     // Print the access token.

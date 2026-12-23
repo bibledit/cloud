@@ -41,7 +41,7 @@
 // Returns whether Client mode is enabled.
 bool client_logic_client_enabled()
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     return false;
 #endif
     return database::config::general::get_client_mode();

@@ -48,11 +48,11 @@ bool changes_statistics_acl (Webserver_Request& webserver_request)
 
 std::string changes_statistics ([[maybe_unused]] Webserver_Request& webserver_request)
 {
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
   return std::string();
 #endif
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 
   std::string page {};
   Assets_Header header = Assets_Header (translate("Change statistics"), webserver_request);

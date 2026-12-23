@@ -59,17 +59,17 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <unicode/utrans.h>
 #include <unicode/uversion.h>
 #endif
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 #include <libxml/HTMLparser.h>
 #include <libxml/tree.h>
 #endif
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdocumentation"
 #include "gumbo/gumbo.h"
 #pragma clang diagnostic pop
 #endif
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
 //#include <tidy.h>
@@ -1429,7 +1429,7 @@ std::string html_get_element (std::string html, std::string element)
  if (!replaced) break;
  }
  
- #ifdef HAVE_CLOUD
+ #if HAVE_CLOUD
  
  // This method works via libxml2 and there are many memory leaks each call to this.
  // It cannot be used for production code.
@@ -1485,7 +1485,7 @@ std::string html_get_element (std::string html, std::string element)
 }
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 static std::string substitute_xml_entities_into_attributes(const char quote, const std::string& text)
 {
   std::string result {substitute_xml_entities_into_text (text)};
@@ -1500,7 +1500,7 @@ static std::string substitute_xml_entities_into_attributes(const char quote, con
 #endif
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 static std::string handle_unknown_tag(GumboStringPiece *text)
 {
   std::string tagname {};
@@ -1517,7 +1517,7 @@ static std::string handle_unknown_tag(GumboStringPiece *text)
 #endif
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 static std::string get_tag_name(GumboNode *node)
 {
   std::string tagname {};
@@ -1535,7 +1535,7 @@ static std::string get_tag_name(GumboNode *node)
 #endif
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 static std::string build_doctype(GumboNode *node)
 {
   std::string results {};
@@ -1557,7 +1557,7 @@ static std::string build_doctype(GumboNode *node)
 #endif
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 static std::string build_attributes(GumboAttribute * at, bool no_entities)
 {
   std::string atts {};
@@ -1595,13 +1595,13 @@ static std::string build_attributes(GumboAttribute * at, bool no_entities)
 
 
 // Forward declaration
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 static std::string pretty_print (GumboNode*, int lvl, const std::string& indent_chars);
 #endif
 
 
 // Pretty-print children of a node. May be invoked recursively.
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 static std::string pretty_print_contents (GumboNode* node, int lvl, const std::string& indent_chars)
 {
   std::string contents {};
@@ -1675,7 +1675,7 @@ static std::string pretty_print_contents (GumboNode* node, int lvl, const std::s
 
 
 // Pretty-print a GumboNode back to html/xhtml. May be invoked recursively
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 static std::string pretty_print(GumboNode* node, int lvl, const std::string& indent_chars)
 {
   // Special case: The document node.
@@ -1770,7 +1770,7 @@ std::string fix_invalid_html_gumbo (std::string html)
     if (!replaced) break;
   }
   
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   
   // https://github.com/google/gumbo-parser
   GumboOptions options {kGumboDefaultOptions};
@@ -1787,7 +1787,7 @@ std::string fix_invalid_html_gumbo (std::string html)
 
 std::string fix_invalid_html_tidy (std::string html)
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   
   // The buffers.
   TidyBuffer output {};

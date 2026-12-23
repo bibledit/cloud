@@ -502,7 +502,7 @@ void changes_modifications ()
   config_globals_change_notifications_available = true;
 
   
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   // Store the statistics in the database.
   if (modification_time_count) {
     // Take average timestamp of all timestamps.

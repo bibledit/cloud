@@ -23,7 +23,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <filter/shell.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 #include <sys/wait.h>
 #endif
 #ifdef HAVE_WINDOWS
@@ -94,7 +94,7 @@ static const char* get_executable_internal(const Executable executable)
 }
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 void check_existence_executables()
 {
   const int start = static_cast<int>(Executable::_start_);
@@ -139,7 +139,7 @@ int run ([[maybe_unused]] std::string directory,
          [[maybe_unused]] std::string* output,
          [[maybe_unused]] std::string* error)
 {
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
   database::logs::log ("Did not run on client:", command);
   return 0;
 #else
@@ -183,7 +183,7 @@ int run (const std::string& command,
          [[maybe_unused]] const char* parameter,
          [[maybe_unused]] std::string& output)
 {
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
   database::logs::log ("Did not run on client:", command);
   return 0;
 #else
@@ -242,7 +242,7 @@ int run (std::string command, std::string& out_err)
 bool is_present (const char* program)
 {
   // No executables in client mode.
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
   (void) program;
   return false;
 #else
@@ -307,7 +307,7 @@ int vfork ([[maybe_unused]] std::string& output,
            [[maybe_unused]] const char* p13)
 {
   int status = 0;
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
   database::logs::log ("Did not run on client:", command);
 #else
   

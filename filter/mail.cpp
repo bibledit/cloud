@@ -27,7 +27,7 @@
 #include <list>
 #include <sstream>
 #include <vector>
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 #pragma GCC diagnostic push
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wunused-parameter"
@@ -53,7 +53,7 @@
 
 #undef min
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 
 
 std::string filter_mail_remove_headers_internal (std::string contents)

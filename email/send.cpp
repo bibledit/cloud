@@ -30,7 +30,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <filter/string.h>
 #include <filter/url.h>
 #include <webserver/request.h>
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 #include <curl/curl.h>
 #endif
 #include <algorithm>
@@ -80,7 +80,7 @@ void send ()
     std::string subject = details.subject;
     std::string body = details.body;
     
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
     
     // On a client, set the email to the username before sending the email to the Cloud for further distribution.
     email = username;
@@ -123,10 +123,10 @@ void send ()
       std::stringstream ss;
       ss << "Email to " << email << " with subject " << std::quoted(subject) << " was ";
       result = ss.str();
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
       result.append ("sent successfully");
 #endif
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
       result.append ("queued for sending through the Cloud");
 #endif
       database::logs::log<roles::manager> (result);
@@ -161,7 +161,7 @@ struct upload_status {
 };
 
 
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
 #else
 static size_t payload_source (void *ptr, size_t size, size_t nmemb, void *userp)
 {
@@ -205,7 +205,7 @@ std::string send ([[maybe_unused]] std::string to_mail,
   if (subject.empty ())
     subject = translate ("Bibledit");
   
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
   
   if (!client_logic_client_enabled ())
     return std::string();
@@ -406,11 +406,11 @@ void schedule (std::string to, std::string subject, std::string body, int time)
 // If everything's OK, it returns nothing.
 std::string setup_information (bool require_send, bool require_receive)
 {
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
   (void) require_send;
   (void) require_receive;
 #endif
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   bool incomplete = false;
   if (database::config::general::get_site_mail_name ().empty ()) incomplete = true;
   if (database::config::general::get_site_mail_address ().empty ()) incomplete = true;

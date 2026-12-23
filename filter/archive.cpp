@@ -45,10 +45,10 @@ namespace filter::archive {
 // Returns the path to the compressed archive it created.
 std::string zip_folder (std::string folder)
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   return zip_folder_shell_internal (folder);
 #endif
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
   return zip_folder_miniz_internal (folder);
 #endif
 }
@@ -60,7 +60,7 @@ std::string zip_folder_shell_internal (std::string folder)
 {
   if (!file_or_dir_exists (folder)) return std::string();
   std::string zippedfile = filter_url_tempfile () + ".zip";
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   std::string logfile = filter_url_tempfile () + ".log";
   folder = filter_url_escape_shell_argument (folder);
   std::string command = "cd " + folder + " && " + filter::shell::get_executable_name(filter::shell::Executable::zip) + " -r " + zippedfile + " * > " + logfile + " 2>&1";\
@@ -118,10 +118,10 @@ std::string zip_folder_miniz_internal (std::string folder)
 // Returns the path to the folder it created.
 std::string unzip (std::string file)
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   return unzip_shell_internal (file);
 #endif
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
   return unzip_miniz_internal (file);
 #endif
 }
@@ -132,7 +132,7 @@ std::string unzip (std::string file)
 std::string unzip_shell_internal ([[maybe_unused]] std::string file)
 {
   std::string folder = filter_url_tempfile ();
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   filter_url_mkdir (folder);
   folder += directory_separator;
   const std::string logfile = filter_url_tempfile () + ".log";

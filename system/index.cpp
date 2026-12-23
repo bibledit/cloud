@@ -62,7 +62,7 @@ std::string system_index_url()
 
 bool system_index_acl([[maybe_unused]] Webserver_Request& webserver_request)
 {
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
     // Client: Anyone can make system settings.
     return true;
 #else
@@ -143,7 +143,7 @@ std::string system_index(Webserver_Request& webserver_request)
     }
 
 
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
     const bool producebibles = webserver_request.query.count("producebibles");
     const bool producenotes = webserver_request.query.count("producenotes");
     const bool produceresources = webserver_request.query.count("produceresources");
@@ -162,7 +162,7 @@ std::string system_index(Webserver_Request& webserver_request)
 #endif
 
 
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
     const std::string importbibles = "importbibles";
     if (webserver_request.query.count(importbibles))
     {
@@ -193,7 +193,7 @@ std::string system_index(Webserver_Request& webserver_request)
 #endif
 
 
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
     const std::string importnotes = "importnotes";
     if (webserver_request.query.count(importnotes))
     {
@@ -224,7 +224,7 @@ std::string system_index(Webserver_Request& webserver_request)
 #endif
 
 
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
     const std::string importresources = "importresources";
     if (webserver_request.query.count(importresources))
     {
@@ -315,7 +315,7 @@ std::string system_index(Webserver_Request& webserver_request)
     for (const auto& font : fonts)
     {
         fontsblock << "<p>";
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
         fontsblock << "<a href=" << std::quoted("?deletefont=" + font) << " title=" <<
             std::quoted(translate("Delete font")) << ">" << filter::string::emoji_wastebasket() << "</a>";
 #endif
@@ -337,7 +337,7 @@ std::string system_index(Webserver_Request& webserver_request)
 
 
     // Handle the setting whether to keep the resource caches for an extended period of time.
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     if (checkbox == "keepcache")
     {
         database::config::general::set_keep_resources_cache_for_long(checked);
@@ -350,7 +350,7 @@ std::string system_index(Webserver_Request& webserver_request)
 
 
     // Handle display the number of unsent emails and clearing them.
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     Database_Mail database_mail(webserver_request);
     if (webserver_request.query.contains("clearemails"))
         for (auto rowid : database_mail.getAllMails())
@@ -362,7 +362,7 @@ std::string system_index(Webserver_Request& webserver_request)
 
 
     // Handle the setting whether to keep available OSIS content in the SWORD resources.
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     if (checkbox == "keeposis")
     {
         database::config::general::set_keep_osis_content_in_sword_resources(checked);
@@ -374,10 +374,10 @@ std::string system_index(Webserver_Request& webserver_request)
 #endif
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     view.enable_zone("cloud");
 #endif
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
     view.enable_zone("client");
     view.set_variable("cloudlink", client_logic_link_to_cloud(manage_index_url(), std::string()));
 #endif

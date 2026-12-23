@@ -24,7 +24,7 @@
 #include <vector>
 #include <config.h>
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 std::string filter_git_directory (std::string object);
 bool filter_git_init (std::string directory, bool bare = false);
 void filter_git_sync_modifications_to_git (std::string bible, std::string repository);

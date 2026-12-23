@@ -36,7 +36,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 TEST(database, mail)
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 
     // Optimize / trim.
     {
@@ -119,7 +119,7 @@ TEST(database, mail)
 
 TEST(filter, mail)
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 
     const std::string datafolder = filter_url_create_root_path({"unittests", "tests", "emails"});
 

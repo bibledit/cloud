@@ -22,7 +22,7 @@
 #include <string>
 #include <config.h>
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 void filter_mail_dissect (std::string message, std::string & from, std::string & subject, std::string & plaintext);
 std::string filter_mail_address_name (std::string name);
 #endif

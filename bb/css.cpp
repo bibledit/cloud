@@ -61,7 +61,7 @@ std::string bible_css(Webserver_Request& webserver_request)
     if (webserver_request.post_count("submit"))
     {
         const std::string font = filter::string::trim(webserver_request.post_get("font"));
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
         // Bibledit client storage.
         database::config::bible::set_text_font_client(bible, font);
 #else
@@ -89,7 +89,7 @@ std::string bible_css(Webserver_Request& webserver_request)
         page += assets_page::success("The information was saved.");
     }
 
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
     view.enable_zone("client");
 #endif
 

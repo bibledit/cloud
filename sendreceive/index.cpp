@@ -167,7 +167,7 @@ std::string sendreceive_index (Webserver_Request& webserver_request)
    }
   
   
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
   if (client_logic_client_enabled ()) {
     view.enable_zone ("clienton");
   } else {

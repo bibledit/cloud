@@ -167,7 +167,7 @@ std::string edit_save (Webserver_Request& webserver_request)
   if (!message.empty ()) return message;
 
   // In server configuration, store details for the user's changes.
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   int newID = database::bibles::get_chapter_id (bible, book, chapter);
   database::modifications::recordUserSave (username, bible, book, chapter, oldID, oldText, newID, newText);
   if (sendreceive_git_repository_linked (bible)) {

@@ -169,7 +169,7 @@ int main()
         webroot = chars;
     }
 #endif
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     // The following is for the Cloud configuration only:
     {
         // Get home folder and working directory.
@@ -230,7 +230,7 @@ int main()
 
 
     // In Cloud configuration, check the existence of all command line tools that may be needed.
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     filter::shell::check_existence_executables();
 #endif
 

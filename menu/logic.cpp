@@ -242,7 +242,7 @@ std::string menu_logic_main_categories(Webserver_Request& webserver_request, std
         }
     }
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     // When a user is not logged in, or if a guest is logged in,
     // put the public feedback into the main menu, rather than in a sub menu.
     if (menu_logic_public_or_guest(webserver_request))
@@ -343,7 +343,7 @@ std::string menu_logic_basic_categories(Webserver_Request& webserver_request)
         html.push_back(menu_logic_create_item(personalize_index_url(), "⋮", true, "", color));
     }
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     // When a user is not logged in, or a guest,
     // put the public feedback into the main menu, rather than in a sub menu.
     // This is the default configuration.
@@ -373,7 +373,7 @@ std::string menu_logic_basic_categories(Webserver_Request& webserver_request)
     // When a user is logged in, and is a guest,
     // put the Logout into the main menu,
     // rather than in a sub menu.
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     if (webserver_request.session_logic()->get_logged_in())
     {
         if (webserver_request.session_logic()->get_level() == roles::guest)
@@ -485,7 +485,7 @@ std::string menu_logic_translate_category(Webserver_Request& webserver_request, 
 
     // When a user is logged in, but not a guest,
     // put the public feedback into this sub menu, rather than in the main menu.
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     if (!webserver_request.session_logic()->get_username().empty())
     {
         if (!menu_logic_public_or_guest(webserver_request))
@@ -641,7 +641,7 @@ std::string menu_logic_tools_category(Webserver_Request& webserver_request, std:
         if (label == changes)
         {
             // Downloading revisions only on server, not on client.
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
             if (index_listing_acl(webserver_request, "revisions"))
             {
                 html.push_back(menu_logic_create_item(index_listing_url("revisions"), menu_logic_changes_text(), true,
@@ -792,7 +792,7 @@ std::string menu_logic_settings_category(Webserver_Request& webserver_request, s
                                                       false, "", ""));
                 tiplabels.push_back(menu_logic_resources_text());
             }
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
             // Only client can cache resources.
             // The Cloud is always online, with a fast connection, and can easily fetch a resource from the web.
             // Many Cloud instances may run on one server, and if the Cloud were to cache resources,
@@ -807,7 +807,7 @@ std::string menu_logic_settings_category(Webserver_Request& webserver_request, s
 
         if (label == changes)
         {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
             // Managing change notifications only on server, not on client.
             if (changes_manage_acl(webserver_request))
             {
@@ -828,7 +828,7 @@ std::string menu_logic_settings_category(Webserver_Request& webserver_request, s
 
         if (label == users)
         {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
             if (manage_users_acl(webserver_request))
             {
                 html.push_back(menu_logic_create_item(manage_users_url(), menu_logic_manage_users_text(), true, "",
@@ -840,7 +840,7 @@ std::string menu_logic_settings_category(Webserver_Request& webserver_request, s
 
         if (label == mail)
         {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
             if (email_index_acl(webserver_request))
             {
                 html.push_back(menu_logic_create_item(email_index_url(), label, true, "", ""));
@@ -878,7 +878,7 @@ std::string menu_logic_settings_category(Webserver_Request& webserver_request, s
             }
         }
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
         if (label == repository)
         {
             if (collaboration_index_acl(webserver_request))
@@ -894,7 +894,7 @@ std::string menu_logic_settings_category(Webserver_Request& webserver_request, s
             // If the installation is not prepared for Client mode, disable the Cloud menu item.
             // But keep the menu item in an open installation.
             bool cloud_menu = client_index_acl(webserver_request);
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
             cloud_menu = false;
 #endif
             if (config::logic::demo_enabled()) cloud_menu = true;
@@ -920,7 +920,7 @@ std::string menu_logic_settings_category(Webserver_Request& webserver_request, s
             }
         }
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
         // Logout menu entry only in the Cloud, never on the client.
         if (label == menu_logic_logout_text())
         {
@@ -953,7 +953,7 @@ std::string menu_logic_settings_category(Webserver_Request& webserver_request, s
             }
         }
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
         if (label == account)
         {
             if (!demo)
@@ -1014,14 +1014,14 @@ std::string menu_logic_settings_resources_category([[maybe_unused]] Webserver_Re
 {
     std::vector<std::string> html;
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     if (resource_manage_acl(webserver_request))
     {
         html.push_back(menu_logic_create_item(resource_manage_url(), translate("USFM"), true, "", ""));
     }
 #endif
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     if (!config_globals_hide_bible_resources)
     {
         if (resource_sword_acl(webserver_request))
@@ -1031,14 +1031,14 @@ std::string menu_logic_settings_resources_category([[maybe_unused]] Webserver_Re
     }
 #endif
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     if (resource_user9edit_acl(webserver_request))
     {
         html.push_back(menu_logic_create_item(resource_user9edit_url(), translate("User-defined"), true, "", ""));
     }
 #endif
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     if (!config_globals_hide_bible_resources)
     {
         if (resource_biblegateway_acl(webserver_request))
@@ -1048,7 +1048,7 @@ std::string menu_logic_settings_resources_category([[maybe_unused]] Webserver_Re
     }
 #endif
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     if (!config_globals_hide_bible_resources)
     {
         if (resource_studylight_acl(webserver_request))
@@ -1058,14 +1058,14 @@ std::string menu_logic_settings_resources_category([[maybe_unused]] Webserver_Re
     }
 #endif
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     if (resource_comparative9edit_acl(webserver_request))
     {
         html.push_back(menu_logic_create_item(resource_comparative9edit_url(), translate("Comparative"), true, "", ""));
     }
 #endif
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     if (resource_translated9edit_acl(webserver_request))
     {
         html.push_back(menu_logic_create_item(resource_translated9edit_url(), translate("Translated"), true, "", ""));

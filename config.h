@@ -34,7 +34,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #define PACKAGE_PREFIX_DIR "/usr"
 #define COMPILER_GCC 0
 #define COMPILER_CLANG 1
-#define HAVE_CLOUD
+#define HAVE_CLOUD 1
 /* #undef HAVE_WINDOWS */
 /* #undef WIN32 */
 /* #undef HAVE_ANDROID */

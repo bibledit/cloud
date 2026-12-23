@@ -46,7 +46,7 @@
 #include <sync/resources.h>
 #include <tasks/enums.h>
 #include <tasks/logic.h>
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 #include <filemgr.h>
 #include <installmgr.h>
 #include <remotetrans.h>
@@ -57,12 +57,12 @@
 #endif
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 static std::atomic extracting_module{false};
 #endif
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 [[nodiscard]] static std::string get_sword_install_mgr_path()
 {
     std::string home_directory{"."};
@@ -79,7 +79,7 @@ static std::atomic extracting_module{false};
 }
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 static void initialize_sword_structures()
 {
     // Initialize SWORD directory structure.
@@ -112,7 +112,7 @@ static void initialize_sword_structures()
 
 void sword_logic_refresh_module_list()
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     initialize_sword_structures();
 
     database::logs::log("Refreshing list of SWORD modules");
@@ -294,7 +294,7 @@ std::string sword_logic_get_name(std::string line)
 // Schedule SWORD module extraction.
 void sword_logic_schedule_module_extraction([[maybe_unused]] const std::string& source, [[maybe_unused]] const std::string& module)
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     // No source: Done.
     if (source.empty())
         return;
@@ -317,7 +317,7 @@ void sword_logic_schedule_module_extraction([[maybe_unused]] const std::string& 
 }
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 static void sword_logic_install_module(const std::string& source_name, const std::string& module_name)
 {
     database::logs::log("Installing SWORD module", module_name, "from source", source_name);
@@ -352,7 +352,7 @@ static void sword_logic_install_module(const std::string& source_name, const std
 
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 static void sword_logic_uninstall_module(const std::string& module)
 {
     database::logs::log("Uninstalling SWORD module", module);
@@ -387,7 +387,7 @@ std::vector<std::string> sword_logic_get_available()
 std::string sword_logic_get_text(const std::string& source, const std::string& module,
                                  const int book, const int chapter, const int verse)
 {
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
 
     // The resource name consists of source and module, e.g. [CrossWire][NET].
     std::string resource = sword_logic_get_resource_name(source, module);
@@ -472,7 +472,7 @@ std::string sword_logic_installing_module_text()
 // rather than simultaneously installing modules, which clogs the system.
 void sword_logic_run_scheduled_module_extract([[maybe_unused]] const std::string& source, [[maybe_unused]] const std::string& module)
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     // If another module installation and extraction is already in progress,
     // postpone this task by re-scheduling it.
     // Only one task can run at a time:

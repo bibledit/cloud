@@ -82,7 +82,7 @@ std::string resource_sword (Webserver_Request& webserver_request)
   view.set_variable ("moduleblock", moduleblock);
 
   
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
   view.enable_zone ("client");
 #else
   view.enable_zone ("server");

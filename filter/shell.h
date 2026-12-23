@@ -44,7 +44,7 @@ enum class Executable {
   _end_,
 };
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 void check_existence_executables();
 #endif
 const char* get_executable_name(Executable executable);

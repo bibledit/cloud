@@ -28,7 +28,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <webserver/http.h>
 #include <webserver/request.h>
 #include <filter/url.h>
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 #include <microhttpd.h>
 #endif
 
@@ -365,7 +365,7 @@ TEST(http, parse_header)
 
 TEST(http, constants)
 {
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
     EXPECT_EQ (http::GET, MHD_HTTP_METHOD_GET);
     EXPECT_EQ (http::POST, MHD_HTTP_METHOD_POST);
     EXPECT_EQ (http::Location, MHD_HTTP_HEADER_LOCATION);

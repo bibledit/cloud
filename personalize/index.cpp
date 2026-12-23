@@ -481,13 +481,13 @@ std::string personalize_index (Webserver_Request& webserver_request)
   }
 
   
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
   view.enable_zone ("client_mode");
   if (client_logic_client_enabled ()) {
     view.enable_zone ("client_connected");
   }
 #endif
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   view.enable_zone ("cloud_mode");
 #endif
 

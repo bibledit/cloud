@@ -42,7 +42,7 @@ std::string checks_settingspairs_url ()
 
 bool checks_settingspairs_acl ([[maybe_unused]] Webserver_Request& webserver_request)
 {
-#ifndef HAVE_CLOUD
+#if !HAVE_CLOUD
   return true;
 #else
   return roles::access_control (webserver_request, roles::manager);

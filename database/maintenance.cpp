@@ -67,7 +67,7 @@ void database_maintenance ()
   database_mail.optimize ();
   
   
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   database::confirm::trim ();
   database::confirm::optimize ();
 #endif
@@ -112,12 +112,12 @@ void database_maintenance ()
   DatabasePrivileges::optimize ();
   
   
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   database::git::optimize ();
 #endif
 
   
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
   Database_Statistics::optimize ();
 #endif
 

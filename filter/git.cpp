@@ -39,7 +39,7 @@
 #include <locale/translate.h>
 
 
-#ifdef HAVE_CLOUD
+#if HAVE_CLOUD
 
 
 // This function returns the directory of the git repository belonging to $object.

@@ -17,6 +17,7 @@
  */
 
 
+#include <cstdint>
 #include <ostream>
 #include <vector>
 #include <client/logic.h>

@@ -19,6 +19,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <string>
 namespace tasks::enums { enum class paratext_sync : uint8_t; }
 

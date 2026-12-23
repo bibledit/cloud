@@ -20,7 +20,7 @@
 #include <algorithm>
 #include <functional>
 #include <map>
-#include <pugixml.hpp>
+#include <pugixml/include.h>
 #include <sstream>
 #include <utility>
 #include <vector>

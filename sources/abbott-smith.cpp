@@ -26,7 +26,7 @@
 #include <filter/string.h>
 #include <pugixml/include.h>
 #include <sources/abbott-smith.h>
-#ifdef HAVE_ICU
+#if HAVE_ICU
 #include <unicode/utypes.h>
 #endif
 
@@ -54,7 +54,7 @@ void sources_abbott_smith_parse_entry_element (pugi::xml_node & node)
 
   // Get the lemma, and the Strong's number, and the raw XML of the entry's contents.
   std::string lemma = filter::string::trim (node.attribute ("lemma").value ());
-#ifdef HAVE_ICU
+#if HAVE_ICU
   lemma = filter::string::icu_string_normalize (lemma, true, true);
 #endif
   std::string strong = filter::string::trim (node.attribute ("strong").value ());

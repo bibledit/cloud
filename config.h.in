@@ -22,11 +22,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #define VERSION_MINOR @bibledit_VERSION_MINOR@
 #define VERSION_PATCH @bibledit_VERSION_PATCH@
 #define VERSION "@bibledit_VERSION@"
-#cmakedefine HAVE_LIBPROC
-#cmakedefine HAVE_EXECINFO
-#cmakedefine HAVE_MACH_MACH
-#cmakedefine HAVE_ICU
-#cmakedefine HAVE_UTF8PROC
+#cmakedefine01 HAVE_LIBPROC
+#cmakedefine01 HAVE_EXECINFO
+#cmakedefine01 HAVE_MACH_MACH
+#cmakedefine01 HAVE_ICU
+#cmakedefine01 HAVE_UTF8PROC
 #cmakedefine HAVE_PUGIXML
 #cmakedefine HAVE_SWORD
 #cmakedefine01 HAVE_GTEST

@@ -20,7 +20,7 @@
 #include <config.h>
 #include <map>
 #include <optional>
-#include <pugixml.hpp>
+#include <pugixml/include.h>
 #include <sstream>
 #include <vector>
 #include <access/bible.h>

@@ -24,7 +24,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <cstddef>
 #include <functional>
 #include <limits>
-#include <pugixml.hpp>
+#include <pugixml/include.h>
 #include <sstream>
 #include <thread>
 #include <bb/logic.h>

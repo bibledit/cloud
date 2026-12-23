@@ -43,13 +43,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <filter/md5.h>
 #include <filter/url.h>
 #include <session/logic.h>
-#ifdef HAVE_UTF8PROC
+#if HAVE_UTF8PROC
 #include <utf8proc.h>
 #else
 #include <utf8proc/utf8proc.h>
 #endif
 #include <config/globals.h>
-#ifdef HAVE_ICU
+#if HAVE_ICU
 #include <unicode/normlzr.h>
 #include <unicode/translit.h>
 #include <unicode/unistr.h>
@@ -762,7 +762,7 @@ std::string unicode_string_str_replace (const std::string& search, const std::st
 }
 
 
-#ifdef HAVE_ICU
+#if HAVE_ICU
 std::string icu_string_normalize (const std::string& s, const bool remove_diacritics, const bool casefold)
 {
   // Skip any conversions that slow things down if no normalization is to be done.

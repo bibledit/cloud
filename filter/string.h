@@ -74,7 +74,7 @@ bool unicode_string_is_valid (const std::string& s);
 bool unicode_string_is_punctuation (std::string s);
 int unicode_string_convert_to_codepoint (std::string s);
 std::string unicode_string_str_replace (const std::string& search, const std::string& replace, std::string subject);
-#ifdef HAVE_ICU
+#if HAVE_ICU
 std::string icu_string_normalize (const std::string& s, const bool remove_diacritics, const bool casefold);
 #endif
 int rand (const int floor, const int ceiling);

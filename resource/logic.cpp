@@ -22,7 +22,7 @@
 #include <algorithm>
 #include <chrono>
 #include <config.h>
-#include <pugixml.hpp>
+#include <pugixml/include.h>
 #include <sstream>
 #include <stddef.h>
 #include <thread>
@@ -465,7 +465,7 @@ std::string resource_logic_cloud_get_comparison(Webserver_Request& webserver_req
     // there's a lot of flagging of difference, just because of the diacritics.
     // To handle such a situation, remove the diacritics.
     // Similarly to not mark small letters versus capitals as a difference, do case folding.
-#ifdef HAVE_ICU
+#if HAVE_ICU
     base = filter::string::icu_string_normalize(base, diacritics, casefold);
     update = filter::string::icu_string_normalize(update, diacritics, casefold);
 #endif

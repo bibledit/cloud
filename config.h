@@ -22,11 +22,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #define VERSION_MINOR 1
 #define VERSION_PATCH 063
 #define VERSION "5.1.063"
-#define HAVE_LIBPROC
-#define HAVE_EXECINFO
-#define HAVE_MACH_MACH
-#define HAVE_ICU
-#define HAVE_UTF8PROC
+#define HAVE_LIBPROC 1
+#define HAVE_EXECINFO 1
+#define HAVE_MACH_MACH 1
+#define HAVE_ICU 1
+#define HAVE_UTF8PROC 1
 #define HAVE_PUGIXML
 #define HAVE_SWORD
 #define HAVE_GTEST 1

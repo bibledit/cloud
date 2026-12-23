@@ -20,10 +20,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <filter/memory.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#ifdef HAVE_MACH_MACH
+#if HAVE_MACH_MACH
 #include <mach/mach.h>
 #endif
-#ifdef HAVE_EXECINFO
+#if HAVE_EXECINFO
 #include <execinfo.h>
 #endif
 #include <config.h>
@@ -36,7 +36,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 // Returns the memory available as a percentage of the total system memory.
 int filter_memory_percentage_available ()
 {
-#ifdef HAVE_MACH_MACH
+#if HAVE_MACH_MACH
   // macOS.
   struct vm_statistics64 stats;
   mach_port_t host = mach_host_self();
@@ -91,7 +91,7 @@ int filter_memory_percentage_available ()
 // Returns how many bytes of memory the app currently uses.
 uint64_t filter_memory_total_usage () 
 {
-#ifdef HAVE_MACH_MACH
+#if HAVE_MACH_MACH
   // macOS.
   struct task_basic_info t_info;
   mach_msg_type_number_t t_info_count = TASK_BASIC_INFO_COUNT;
@@ -111,7 +111,7 @@ uint64_t filter_memory_total_usage ()
 
 void filter_memory_print_back_trace ()
 {
-#ifdef HAVE_EXECINFO
+#if HAVE_EXECINFO
   // https://stackoverflow.com/questions/3899870/print-call-stack-in-c-or-c
   // To add linker flag -rdynamic is essential.
   char **strings;

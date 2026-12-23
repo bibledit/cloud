@@ -26,10 +26,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <filter/url.h>
 #include <filter/string.h>
 #include <filter/shell.h>
-#ifdef HAVE_LIBPROC
+#if HAVE_LIBPROC
 #include <libproc.h>
 #endif
-#ifdef HAVE_EXECINFO
+#if HAVE_EXECINFO
 #include <execinfo.h>
 #endif
 #include <csignal>
@@ -69,7 +69,7 @@ static std::string backtrace_path()
 }
 
 
-#ifdef HAVE_EXECINFO
+#if HAVE_EXECINFO
 // https://stackoverflow.com/questions/77005/how-to-generate-a-stacktrace-when-my-gcc-c-app-crashes
 // To add linker flag -rdynamic is essential.
 [[ noreturn ]]
@@ -115,7 +115,7 @@ int main()
     std::signal(SIGINT, sigint_handler);
 
 
-#ifdef HAVE_EXECINFO
+#if HAVE_EXECINFO
     // Handler for logging segmentation fault.
     signal(SIGSEGV, sigsegv_handler);
 #endif
@@ -141,7 +141,7 @@ int main()
         free(linkname);
     }
 #endif
-#ifdef HAVE_LIBPROC
+#if HAVE_LIBPROC
     {
         // The following works on Linux and on macOS:
         pid_t pid = getpid();

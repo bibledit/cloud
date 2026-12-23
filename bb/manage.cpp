@@ -19,7 +19,7 @@
 
 #include <algorithm>
 #include <map>
-#include <pugixml.hpp>
+#include <pugixml/include.h>
 #include <sstream>
 #include <vector>
 #include <access/bible.h>

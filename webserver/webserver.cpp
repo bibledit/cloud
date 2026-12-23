@@ -40,6 +40,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <openssl/bio.h>
 #include <openssl/evp.h>
 #include <openssl/types.h>
+#endif
+#if !HAVE_WINDOWS
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/socket.h>

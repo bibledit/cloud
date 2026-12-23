@@ -19,6 +19,6 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
 
 void pugixml_utils_error_logger (void * pugi_xml_parse_result, const std::string & xml);

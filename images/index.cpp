@@ -17,24 +17,25 @@
  */
 
 
-#include <images/index.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <map>
+#include <utility>
+#include <vector>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <database/bibleimages.h>
 #include <dialog/yes.h>
+#include <filter/archive.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#include <filter/archive.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
+#include <images/index.h>
 #include <journal/index.h>
-#include <tasks/logic.h>
 #include <journal/logic.h>
-#include <menu/logic.h>
-#include <database/bibleimages.h>
-
-#include "tasks/enums.h"
+#include <locale/translate.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
+#include <webserver/request.h>
 
 
 std::string images_index_url ()

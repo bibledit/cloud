@@ -17,27 +17,24 @@
  */
 
 
-#include <resource/comparative1edit.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <map>
+#include <optional>
+#include <stddef.h>
+#include <vector>
+#include <access/logic.h>
 #include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/url.h>
-#include <filter/archive.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <resource/logic.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <client/logic.h>
 #include <database/config/general.h>
-#include <database/books.h>
-#include <journal/index.h>
-#include <dialog/yes.h>
 #include <dialog/entry.h>
 #include <dialog/select.h>
-#include <tasks/logic.h>
-#include <menu/logic.h>
-#include <access/logic.h>
-#include <client/logic.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <locale/translate.h>
+#include <resource/comparative1edit.h>
+#include <resource/logic.h>
+#include <webserver/request.h>
 
 
 std::string resource_comparative1edit_url ()

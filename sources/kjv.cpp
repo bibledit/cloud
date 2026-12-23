@@ -17,15 +17,17 @@
  */
 
 
-#include <sources/kjv.h>
-#include <database/logs.h>
+#include <ostream>
+#include <string.h>
+#include <string>
+#include <vector>
 #include <database/kjv.h>
-#include <database/sqlite.h>
+#include <database/logs.h>
+#include <filter/passage.h>
 #include <filter/string.h>
 #include <filter/url.h>
 #include <pugixml/include.h>
-
-#include "filter/passage.h"
+#include <sources/kjv.h>
 
 
 // Declarations local functions.

@@ -17,17 +17,17 @@
  */
 
 
-#include <export/logic.h>
-#include <tasks/logic.h>
+#include <algorithm>
+#include <vector>
 #include <database/bibles.h>
 #include <database/books.h>
-#include <database/state.h>
-#include <filter/url.h>
-#include <filter/string.h>
+#include <export/logic.h>
 #include <filter/passage.h>
+#include <filter/string.h>
+#include <filter/url.h>
 #include <locale/translate.h>
-
-#include "tasks/enums.h"
+#include <tasks/enums.h>
+#include <tasks/logic.h>
 
 
 // Schedule all Bibles for exports.

@@ -17,10 +17,9 @@
  */
 
 
-#include <sources/hebrewlexicon.h>
-#include <database/logs.h>
 #include <database/hebrewlexicon.h>
-#include <filter/string.h>
+#include <database/logs.h>
+#include <sources/hebrewlexicon.h>
 
 
 void sources_hebrewlexicon_parse ()

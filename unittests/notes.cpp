@@ -17,31 +17,38 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
-#include <gtest/gtest.h>
-#include <unittests/utilities.h>
+#include <algorithm>
+#include <iostream>
+#include <list>
+#include <map>
+#include <ranges>
+#include <stddef.h>
+#include <string>
+#include <variant>
+#include <vector>
+#include <database/login.h>
+#include <database/mail.h>
 #include <database/noteactions.h>
+#include <database/noteassignment.h>
 #include <database/notes.h>
 #include <database/state.h>
-#include <database/mail.h>
-#include <database/noteassignment.h>
-#include <filter/date.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/note.h>
-#include <filter/text.h>
-#include <webserver/request.h>
-#include <database/login.h>
-#include <notes/logic.h>
-#include <sync/logic.h>
-
-#include "database/users.h"
 #include <database/config/user.h>
+#include <filter/date.h>
+#include <filter/note.h>
+#include <filter/passage.h>
+#include <filter/string.h>
+#include <filter/text.h>
+#include <filter/url.h>
+#include <gtest/gtest.h>
+#include <notes/logic.h>
 #include <session/logic.h>
-
-#include "database/styles.h"
-#include "filter/passage.h"
+#include <styles/logic.h>
+#include <sync/logic.h>
+#include <unittests/utilities.h>
+#include <webserver/request.h>
+#include "database/users.h"
 #include "html/text.h"
 
 

@@ -17,17 +17,17 @@
  */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
+#include <string>
+#include <vector>
 #include "database/users.h"
-
 #include <gtest/gtest.h>
 #include <unittests/utilities.h>
 #include <webserver/request.h>
 #include <filter/string.h>
 #include <filter/roles.h>
 #include <filter/md5.h>
-
 #include <session/logic.h>
 
 

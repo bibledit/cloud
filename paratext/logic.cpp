@@ -17,26 +17,33 @@
  */
 
 
-#include <paratext/logic.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/roles.h>
-#include <filter/usfm.h>
+#include <algorithm>
+#include <config.h>
+#include <fstream>
+#include <stdlib.h>
+#include <unistd.h>
+#include <utility>
+#include <classes/merge.h>
 #include <filter/merge.h>
+#include <filter/roles.h>
 #include <filter/shell.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <filter/usfm.h>
+#include <paratext/logic.h>
+#include <tasks/enums.h>
 #ifndef HAVE_WINDOWS
 #include <pwd.h>
 #endif
+#include <bb/logic.h>
+#include <client/logic.h>
+#include <database/bibles.h>
 #include <database/books.h>
 #include <database/logs.h>
 #include <database/config/bible.h>
 #include <database/config/general.h>
-#include <database/bibles.h>
-#include <tasks/logic.h>
 #include <locale/translate.h>
-#include <bb/logic.h>
-#include <client/logic.h>
-
+#include <tasks/logic.h>
 #include "filter/string.hpp"
 
 

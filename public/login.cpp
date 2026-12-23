@@ -17,23 +17,21 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <assets/view.h>
-#include <assets/page.h>
+#include <ostream>
 #include <assets/header.h>
-#include <public/login.h>
-#include <locale/translate.h>
-#include <webserver/request.h>
-#include <filter/url.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <config/logic.h>
+#include <database/logs.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <database/logs.h>
-#include <database/config/general.h>
+#include <filter/url.h>
+#include <locale/translate.h>
 #include <public/index.h>
-#include <config/logic.h>
-#include <config/logic.h>
-
-#include "database/users.h"
+#include <public/login.h>
 #include <session/logic.h>
+#include <webserver/request.h>
+#include "database/users.h"
 
 
 const char * public_login_url ()

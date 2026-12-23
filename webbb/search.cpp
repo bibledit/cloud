@@ -17,14 +17,18 @@
  */
 
 
-#include <webbb/search.h>
+#include <iomanip>
+#include <map>
+#include <sstream>
+#include <vector>
 #include <assets/view.h>
+#include <filter/passage.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
 #include <search/logic.h>
+#include <webbb/search.h>
+#include <webserver/request.h>
 
 
 std::string webbible_search_url ()

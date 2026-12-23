@@ -17,37 +17,34 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <personalize/index.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/url.h>
-#include <filter/date.h>
-#include <webserver/request.h>
-#include <database/config/general.h>
-#include <database/config/user.h>
-#include <database/logs.h>
-#include <database/cache.h>
-#include <locale/logic.h>
-#include <locale/translate.h>
-#include <dialog/entry.h>
-#include <styles/sheets.h>
-#include <styles/logic.h>
-#include <menu/logic.h>
-#include <access/logic.h>
+#include <algorithm>
+#include <config.h>
+#include <optional>
+#include <utility>
+#include <vector>
 #include <access/bible.h>
-#include <dialog/select.h>
-#include <bb/logic.h>
-#include <ipc/focus.h>
+#include <access/logic.h>
+#include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
 #include <client/logic.h>
 #include <config/globals.h>
 #include <config/logic.h>
-
 #include <database/bibles.h>
-
+#include <database/config/general.h>
+#include <database/config/user.h>
+#include <dialog/select.h>
+#include <filter/date.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <ipc/focus.h>
+#include <locale/translate.h>
+#include <menu/logic.h>
+#include <personalize/index.h>
 #include <session/logic.h>
+#include <styles/sheets.h>
+#include <webserver/request.h>
 
 
 std::string personalize_index_url ()

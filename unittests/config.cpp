@@ -16,8 +16,14 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
+#include <sys/stat.h>
+#include <utime.h>
+#include <functional>
+#include <ranges>
+#include <string>
+#include <vector>
 #include <gtest/gtest.h>
 #include <database/login.h>
 #include <database/state.h>
@@ -28,7 +34,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <filter/string.h>
 #include <filter/url.h>
 #include <unittests/utilities.h>
-
 #include "database/users.h"
 #include <database/config/user.h>
 #include <session/logic.h>

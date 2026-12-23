@@ -17,11 +17,17 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
+#include <map>
+#include <string>
+#include <unistd.h>
+#include <vector>
+#include <gtest/gtest.h>
+#include <sqlite/sqlite3.h>
 #ifdef HAVE_GTEST
+#include <database/sqlite.h>
 #include <gtest/gtest.h>
 #include <unittests/utilities.h>
-#include <database/sqlite.h>
 
 
 TEST (sqlite, functions)

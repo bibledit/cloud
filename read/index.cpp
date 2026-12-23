@@ -17,33 +17,31 @@
  */
 
 
-#include <read/index.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/css.h>
-#include <filter/url.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <locale/logic.h>
+#include <iomanip>
+#include <map>
+#include <optional>
+#include <sstream>
 #include <access/bible.h>
+#include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <config/globals.h>
+#include <config/logic.h>
 #include <database/config/bible.h>
 #include <database/config/general.h>
-#include <database/cache.h>
-#include <fonts/logic.h>
-#include <navigation/passage.h>
-#include <dialog/select.h>
-#include <ipc/focus.h>
-#include <menu/logic.h>
-#include <bb/logic.h>
-#include <config/globals.h>
-#include <workspace/logic.h>
-#include <public/new.h>
-#include <public/notes.h>
-
 #include <database/config/user.h>
+#include <dialog/select.h>
+#include <filter/css.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <fonts/logic.h>
+#include <ipc/focus.h>
+#include <locale/logic.h>
+#include <locale/translate.h>
+#include <navigation/passage.h>
+#include <read/index.h>
+#include <webserver/request.h>
 
 
 std::string read_index_url ()

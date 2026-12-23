@@ -17,9 +17,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <filter/passage.h>
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
+#include <algorithm>
+#include <string>
+#include <vector>
+#include <filter/passage.h>
 #include <gtest/gtest.h>
 #include <unittests/utilities.h>
 #include <database/versifications.h>
@@ -27,7 +30,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <filter/string.h>
 #include <checks/versification.h>
 #include <database/mappings.h>
-
 #include "filter/string.hpp"
 
 

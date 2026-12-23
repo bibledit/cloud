@@ -19,6 +19,6 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
 
 void export_html_book (const std::string& bible, const int book, const bool log);

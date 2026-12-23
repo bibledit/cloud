@@ -17,24 +17,17 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <session/confirm.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <config.h>
 #include <assets/header.h>
-#include <session/login.h>
-#include <locale/translate.h>
-#include <webserver/request.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/url.h>
 #include <confirm/worker.h>
-#include <email/send.h>
-#include <index/index.h>
 #include <database/logs.h>
 #include <database/config/general.h>
-#include <user/logic.h>
-
-#include "logic.h"
+#include <filter/roles.h>
+#include <filter/url.h>
+#include <index/index.h>
+#include <session/confirm.h>
+#include <webserver/request.h>
+#include <session/logic.h>
 
 
 struct Verification

@@ -17,27 +17,27 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <developer/index.h>
-#include <assets/view.h>
-#include <assets/page.h>
-#include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/url.h>
-#include <tasks/logic.h>
+#include <config.h>
 #ifdef HAVE_CLOUD
-#include <sources/etcbc4.h>
-#include <sources/kjv.h>
-#include <sources/morphgnt.h>
 #include <sources/hebrewlexicon.h>
 #endif
-#include <resource/external.h>
+#include <iostream>
+#include <map>
+#include <optional>
+#include <vector>
+#include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
 #include <config/globals.h>
-#include <library/bibledit.h>
+#include <developer/index.h>
 #include <developer/logic.h>
-#include <webserver/request.h>
 #include <dialog/select.h>
-
-#include "tasks/enums.h"
+#include <filter/roles.h>
+#include <filter/url.h>
+#include <library/bibledit.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
+#include <webserver/request.h>
 
 
 const char* developer_index_url()

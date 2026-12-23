@@ -17,8 +17,16 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
+#include <iomanip>
+#include <iostream>
+#include <map>
+#include <sstream>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
 #include <gtest/gtest.h>
 #include <unittests/utilities.h>
 #include <editor/html2usfm.h>
@@ -29,8 +37,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <filter/diff.h>
 #include <filter/quill.h>
 #include <database/state.h>
-#include <webserver/request.h>
-#include <edit/logic.h>
 #include "usfm.h"
 
 

@@ -17,14 +17,17 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
-#include <gtest/gtest.h>
-#include <unittests/utilities.h>
-#include <filter/url.h>
-#include <ldap/logic.h>
-#include <filter/roles.h>
+#include <string>
+#include <vector>
+#include <config/logic.h>
 #include <database/logs.h>
+#include <filter/roles.h>
+#include <filter/url.h>
+#include <gtest/gtest.h>
+#include <ldap/logic.h>
+#include <unittests/utilities.h>
 
 
 TEST (ldap, logic)

@@ -17,11 +17,14 @@
  */
 
 
-#include <sources/oshb.h>
+#include <iostream>
+#include <string>
+#include <vector>
 #include <database/oshb.h>
-#include <filter/string.h>
 #include <filter/passage.h>
+#include <filter/string.h>
 #include <pugixml/include.h>
+#include <sources/oshb.h>
 
 
 // Local declarations.

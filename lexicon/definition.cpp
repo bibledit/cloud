@@ -17,16 +17,20 @@
  */
 
 
-#include <lexicon/definition.h>
+#include <iomanip>
+#include <map>
+#include <sstream>
+#include <stddef.h>
+#include <vector>
+#include <database/kjv.h>
+#include <database/morphgnt.h>
+#include <database/oshb.h>
+#include <database/strong.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/url.h>
-#include <webserver/request.h>
+#include <lexicon/definition.h>
 #include <lexicon/logic.h>
-#include <database/kjv.h>
-#include <database/oshb.h>
-#include <database/morphgnt.h>
-#include <database/strong.h>
+#include <webserver/request.h>
 
 
 std::string lexicon_definition_url ()

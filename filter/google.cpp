@@ -17,6 +17,14 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <algorithm>
+#include <config.h>
+#include <exception>
+#include <functional>
+#include <iomanip>
+#include <map>
+#include <sstream>
+#include <stdlib.h>
 #include <config/logic.h>
 #include <database/logs.h>
 #include <filter/google.h>

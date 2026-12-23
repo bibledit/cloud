@@ -17,24 +17,27 @@
  */
 
 
-#include <resource/translated9edit.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <config.h>
+#include <map>
+#include <sstream>
+#include <stddef.h>
+#include <vector>
 #include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/google.h>
-#include <filter/url.h>
-#include <locale/translate.h>
-#include <resource/logic.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <client/logic.h>
+#include <database/config/general.h>
 #include <dialog/entry.h>
 #include <dialog/yes.h>
-#include <database/config/general.h>
+#include <filter/google.h>
+#include <filter/roles.h>
+#include <filter/url.h>
+#include <locale/translate.h>
 #include <pugixml/include.h>
+#include <resource/logic.h>
 #include <resource/translated1edit.h>
-#include <client/logic.h>
+#include <resource/translated9edit.h>
 #include <webserver/request.h>
-
 #include "filter/string.hpp"
 
 

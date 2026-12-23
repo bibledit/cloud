@@ -17,18 +17,20 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
-#include <gtest/gtest.h>
+#include <iostream>
+#include <string>
+#include <utility>
+#include <vector>
+#include <filter/passage.h>
 #include <gmock/gmock.h>
-#include <unittests/utilities.h>
+#include <gtest/gtest.h>
 #include <resource/logic.h>
 #include <resource/external.h>
 #include <filter/string.h>
 #include <database/versifications.h>
 #include <database/books.h>
-
-#include "filter/passage.h"
 
 
 TEST(scraper, biblegateway)

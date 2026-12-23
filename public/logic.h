@@ -19,8 +19,7 @@
 
 #pragma once
 
-#include <config/libraries.h>
-
-class Webserver_Request;
+#include <string>
+#include <vector>
 
 std::vector <std::string> public_logic_bibles ();

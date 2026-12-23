@@ -17,23 +17,27 @@
  */
 
 
-#include <paratext/index.h>
-#include <assets/view.h>
+#include <algorithm>
+#include <map>
+#include <optional>
+#include <utility>
+#include <vector>
 #include <assets/page.h>
+#include <assets/view.h>
+#include <database/bibles.h>
+#include <database/config/bible.h>
+#include <database/config/general.h>
 #include <dialog/entry.h>
 #include <dialog/select.h>
 #include <filter/roles.h>
 #include <filter/url.h>
-#include <filter/string.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <paratext/logic.h>
-#include <database/config/bible.h>
-#include <database/config/general.h>
-#include <tasks/logic.h>
 #include <journal/index.h>
-
-#include <database/bibles.h>
+#include <locale/translate.h>
+#include <paratext/index.h>
+#include <paratext/logic.h>
+#include <tasks/enums.h>
+#include <tasks/logic.h>
+#include <webserver/request.h>
 
 
 std::string paratext_index_url ()

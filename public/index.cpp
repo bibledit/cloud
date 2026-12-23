@@ -17,28 +17,26 @@
  */
 
 
-#include <public/index.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <optional>
+#include <vector>
 #include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/url.h>
-#include <filter/css.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <locale/logic.h>
-#include <public/logic.h>
-#include <dialog/select.h>
-#include <public/login.h>
-#include <fonts/logic.h>
-#include <database/config/bible.h>
-#include <styles/css.h>
+#include <assets/page.h>
+#include <assets/view.h>
 #include <config/logic.h>
-
+#include <database/config/bible.h>
 #include <database/config/user.h>
+#include <dialog/select.h>
+#include <filter/css.h>
+#include <filter/roles.h>
+#include <filter/url.h>
+#include <fonts/logic.h>
+#include <locale/translate.h>
+#include <public/index.h>
+#include <public/logic.h>
+#include <public/login.h>
 #include <session/logic.h>
-
+#include <styles/css.h>
+#include <webserver/request.h>
 #include "filter/string.hpp"
 
 

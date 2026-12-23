@@ -17,22 +17,21 @@
  */
 
 
-#include <export/usfm.h>
-#include <export/logic.h>
-#include <tasks/logic.h>
+#include <ostream>
+#include <vector>
 #include <database/bibles.h>
 #include <database/books.h>
 #include <database/logs.h>
-#include <database/config/bible.h>
 #include <database/state.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/roles.h>
-#include <filter/text.h>
+#include <database/config/bible.h>
+#include <export/logic.h>
+#include <export/usfm.h>
 #include <filter/archive.h>
+#include <filter/roles.h>
 #include <filter/shell.h>
+#include <filter/string.h>
+#include <filter/url.h>
 #include <locale/translate.h>
-#include <styles/sheets.h>
 
 
 void export_usfm (std::string bible, bool log)

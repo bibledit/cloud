@@ -17,11 +17,19 @@
  */
 
 
-#include <sources/morphgnt.h>
+#include <config.h>
+#ifndef HAVE_WINDOWS
+#include <dirent.h>
+#endif
+#include <ostream>
+#include <set>
+#include <string>
+#include <vector>
 #include <database/logs.h>
 #include <database/morphgnt.h>
 #include <filter/string.h>
 #include <filter/url.h>
+#include <sources/morphgnt.h>
 
 
 void sources_morphgnt_parse ()

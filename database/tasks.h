@@ -19,8 +19,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
-#include <tasks/enums.h>
+#include <deque>
+#include <string>
+#include <vector>
+namespace tasks { namespace enums { enum class task : uint8_t; } }
 
 namespace database::tasks {
 

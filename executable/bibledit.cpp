@@ -17,8 +17,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <config.h>
+#include <config/logic.h>
+#include <fcntl.h>
+#include <stdlib.h>
+#include <string.h>
 #include <library/bibledit.h>
-#include <config/libraries.h>
 #include <filter/url.h>
 #include <filter/string.h>
 #include <filter/shell.h>
@@ -34,6 +38,17 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <windows.h>
 #endif
 #include <config/globals.h>
+#ifdef HAVE_WINDOWS
+#include <ws2tcpip.h>
+#else
+#include <sys/param.h>
+#include <sys/socket.h>
+#include <unistd.h>
+#endif
+#include <iostream>
+#include <string>
+#include <vector>
+
 
 // Fix for architecture hurd-i386 that does not define MAXPATHLEN.
 #ifndef MAXPATHLEN

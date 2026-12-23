@@ -17,17 +17,22 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
+#include <config.h>
+#ifdef HAVE_GTEST
+#include <algorithm>
+#include <functional>
+#include <string>
+#include <string_view>
+#include <vector>
 #include <config/libraries.h>
 #include <database/mail.h>
 #include <database/users.h>
 #include <filter/mail.h>
 #include <filter/url.h>
-#ifdef HAVE_GTEST
 #include <gtest/gtest.h>
+#include <session/logic.h>
 #include <unittests/utilities.h>
 #include <webserver/request.h>
-
-#include <session/logic.h>
 
 
 TEST(database, mail)

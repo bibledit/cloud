@@ -17,21 +17,15 @@
  */
 
 
-#include <images/view.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <map>
 #include <assets/header.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/url.h>
-#include <filter/archive.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <journal/index.h>
-#include <tasks/logic.h>
-#include <journal/logic.h>
-#include <menu/logic.h>
+#include <assets/page.h>
+#include <assets/view.h>
 #include <database/bibleimages.h>
+#include <filter/roles.h>
+#include <images/view.h>
+#include <locale/translate.h>
+#include <webserver/request.h>
 
 
 std::string images_view_url ()

@@ -17,14 +17,14 @@
  */
 
 
-#include <images/logic.h>
-#include <tasks/logic.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/archive.h>
-#include <locale/translate.h>
+#include <vector>
 #include <database/bibleimages.h>
 #include <database/logs.h>
+#include <filter/archive.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <images/logic.h>
+#include <tasks/logic.h>
 
 
 void images_logic_import_images (std::string path)

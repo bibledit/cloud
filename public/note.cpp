@@ -17,19 +17,18 @@
  */
 
 
-#include <public/note.h>
-#include <assets/view.h>
-#include <assets/page.h>
+#include <map>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <config/logic.h>
+#include <database/notes.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/url.h>
-#include <webserver/request.h>
 #include <locale/translate.h>
-#include <database/notes.h>
-#include <public/index.h>
+#include <public/note.h>
 #include <read/index.h>
-#include <config/logic.h>
+#include <webserver/request.h>
 
 
 std::string public_note_url ()

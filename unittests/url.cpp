@@ -17,12 +17,17 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
-#include <gtest/gtest.h>
-#include <unittests/utilities.h>
-#include <filter/url.h>
+#include <map>
+#include <string>
+#include <utility>
+#include <vector>
 #include <filter/date.h>
+#include <filter/url.h>
+#include <gtest/gtest.h>
+#include <sys/stat.h>
+#include <unittests/utilities.h>
 
 
 class filter_url : public testing::Test {

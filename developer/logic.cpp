@@ -17,18 +17,23 @@
  */
 
 
-#include <session/logic.h>
-
+#include <algorithm>
+#include <functional>
+#include <map>
+#include <mutex>
+#include <stdlib.h>
+#include <vector>
+#include <database/bibles.h>
 #include <database/books.h>
 #include <database/logs.h>
 #include <developer/logic.h>
 #include <filter/date.h>
+#include <filter/passage.h>
 #include <filter/string.h>
 #include <filter/url.h>
 #include <filter/usfm.h>
+#include <session/logic.h>
 #include <webserver/request.h>
-#include <database/bibles.h>
-#include <filter/passage.h>
 
 
 // Internal function declarations.

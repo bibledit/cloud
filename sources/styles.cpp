@@ -17,10 +17,15 @@
  */
 
 
-#include <sources/styles.h>
+#include <iostream>
+#include <map>
+#include <stddef.h>
+#include <string>
+#include <utility>
+#include <vector>
 #include <filter/string.h>
 #include <filter/url.h>
-
+#include <sources/styles.h>
 #include "filter/string.hpp"
 
 

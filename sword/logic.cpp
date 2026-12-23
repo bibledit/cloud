@@ -17,6 +17,20 @@
  */
 
 
+#include <algorithm>
+#include <atomic>
+#include <chrono>
+#include <config.h>
+#include <cstdlib>
+#include <filesystem>
+#include <initializer_list>
+#include <map>
+#include <memory>
+#include <ranges>
+#include <sstream>
+#include <swkey.h>
+#include <thread>
+#include <utility>
 #include <client/logic.h>
 #include <database/books.h>
 #include <database/cache.h>
@@ -30,9 +44,8 @@
 #include <filter/url.h>
 #include <sword/logic.h>
 #include <sync/resources.h>
+#include <tasks/enums.h>
 #include <tasks/logic.h>
-
-#include "tasks/enums.h"
 #ifdef HAVE_CLOUD
 #include <filemgr.h>
 #include <installmgr.h>

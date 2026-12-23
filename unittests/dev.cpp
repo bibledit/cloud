@@ -17,11 +17,11 @@
  */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
+#include <memory>
 #include <unittests/utilities.h>
 #include <gtest/gtest.h>
-#include <webserver/webserver.h>
 
 
 TEST(dev, dev)

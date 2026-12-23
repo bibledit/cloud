@@ -19,8 +19,9 @@
 
 #pragma once
 
-#include <config/libraries.h>
-#include <filter/passage.h>
+#include <string>
+#include <vector>
+class Passage;
 
 std::string search_logic_index_folder ();
 std::string search_logic_bible_fragment (std::string bible);

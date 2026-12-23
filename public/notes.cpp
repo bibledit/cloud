@@ -17,16 +17,17 @@
  */
 
 
-#include <public/notes.h>
+#include <iomanip>
+#include <map>
+#include <sstream>
+#include <vector>
+#include <config/logic.h>
+#include <database/notes.h>
+#include <filter/passage.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/usfm.h>
-#include <filter/text.h>
-#include <filter/css.h>
+#include <public/notes.h>
 #include <webserver/request.h>
-#include <database/notes.h>
-#include <config/logic.h>
-#include <filter/passage.h>
 
 
 std::string public_notes_url ()

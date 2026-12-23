@@ -17,8 +17,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
+#include <stddef.h>
+#include <string>
+#include <vector>
 #include <gtest/gtest.h>
 #include <unittests/utilities.h>
 #include <filter/url.h>
@@ -69,19 +72,23 @@ TEST(filter, archive)
         std::string zipfile = filter::archive::zip_folder_shell_internal(directory);
         EXPECT_EQ(true, file_or_dir_exists (zipfile));
         int size = filter_url_filesize(zipfile);
-        if (constexpr int min = 3328; size < min)
+        if (constexpr int min = 3328; size < min) {
             EXPECT_EQ("Should be at least " + std::to_string (min) + " bytes", std::to_string (size));
-        if (constexpr int max = 3334; size > max)
+        }
+        if (constexpr int max = 3334; size > max) {
             EXPECT_EQ("Should be no larger than " + std::to_string (max) + " bytes", std::to_string (size));
+        }
 
         // Zip existing folder through the miniz library.
         zipfile = filter::archive::zip_folder_miniz_internal(directory);
         EXPECT_EQ(true, file_or_dir_exists (zipfile));
         size = filter_url_filesize(zipfile);
-        if (size < 2433)
+        if (size < 2433) {
             EXPECT_EQ("Should be at least 2433 bytes", std::to_string(size));
-        if (size > 2445)
+        }
+        if (size > 2445) {
             EXPECT_EQ("Should be no larger than 2445 bytes", std::to_string(size));
+        }
 
         // Zipping non-existing folder through the shell fails.
         zipfile = filter::archive::zip_folder_shell_internal("xxx");

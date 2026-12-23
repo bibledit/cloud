@@ -18,10 +18,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 
 #include <database/bibleimages.h>
-#include <filter/url.h>
 #include <filter/string.h>
+#include <filter/url.h>
 #include <webserver/request.h>
-#include <database/logic.h>
 
 
 // Database resilience: 

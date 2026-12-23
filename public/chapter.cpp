@@ -17,15 +17,15 @@
  */
 
 
-#include <public/chapter.h>
+#include <map>
+#include <config/logic.h>
+#include <database/config/bible.h>
+#include <filter/css.h>
 #include <filter/roles.h>
 #include <filter/string.h>
-#include <filter/usfm.h>
 #include <filter/text.h>
-#include <filter/css.h>
+#include <public/chapter.h>
 #include <webserver/request.h>
-#include <database/config/bible.h>
-#include <config/logic.h>
 
 #include <database/bibles.h>
 

@@ -17,18 +17,19 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
-#include <gtest/gtest.h>
+#include <map>
+#include <string>
 #include <database/ipc.h>
+#include <filter/string.h>
+#include <gtest/gtest.h>
+#include <ipc/focus.h>
+#include <ipc/notes.h>
+#include <session/logic.h>
 #include <unittests/utilities.h>
 #include <webserver/request.h>
-#include <ipc/notes.h>
-#include <ipc/focus.h>
-#include <filter/string.h>
-
 #include "database/users.h"
-#include <session/logic.h>
 
 
 TEST(ipc, basic)

@@ -17,13 +17,15 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <related/logic.h>
+#include <algorithm>
+#include <string>
 #include <database/books.h>
-#include <pugixml/include.h>
-#include <filter/url.h>
+#include <filter/passage.h>
 #include <filter/string.h>
+#include <filter/url.h>
 #include <filter/usfm.h>
-
+#include <pugixml/include.h>
+#include <related/logic.h>
 #include "filter/string.hpp"
 
 

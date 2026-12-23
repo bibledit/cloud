@@ -17,31 +17,27 @@
  */
 
 
-#include <resource/divider.h>
-#include <styles/logic.h>
-#include <assets/view.h>
+#include <map>
+#include <vector>
+#include <access/user.h>
+#include <assets/header.h>
 #include <assets/page.h>
-#include <dialog/entry.h>
-#include <dialog/color.h>
-#include <filter/roles.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <tasks/logic.h>
-#include <webserver/request.h>
-#include <journal/index.h>
+#include <assets/view.h>
+#include <database/temporal.h>
 #include <database/config/general.h>
 #include <database/config/user.h>
-#include <database/logs.h>
-#include <database/temporal.h>
-#include <access/user.h>
+#include <dialog/color.h>
+#include <dialog/entry.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/url.h>
 #include <locale/translate.h>
-#include <styles/sheets.h>
-#include <assets/header.h>
-#include <menu/logic.h>
-#include <styles/indexm.h>
+#include <resource/divider.h>
 #include <resource/logic.h>
 #include <resource/organize.h>
+#include <styles/logic.h>
 #include <sync/logic.h>
+#include <webserver/request.h>
 
 
 std::string resource_divider_url ()

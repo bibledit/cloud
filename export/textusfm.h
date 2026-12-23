@@ -19,6 +19,6 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
 
 void export_text_usfm_book (std::string bible, int book, bool log);

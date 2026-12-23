@@ -19,11 +19,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
+#include <vector>
 
 namespace database::bible_images {
 
-std::vector <std::string> get ();
+std::vector<std::string> get ();
 void store (const std::string& file);
 std::string get (const std::string& image);
 void erase (const std::string& image);

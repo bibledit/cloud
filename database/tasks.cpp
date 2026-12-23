@@ -17,12 +17,18 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <database/tasks.h>
+#include <algorithm>
+#include <cstddef>
+#include <exception>
+#include <map>
+#include <utility>
 #include <database/sqlite.h>
+#include <database/tasks.h>
 #include "logs.h"
 #include "filter/string.h"
 #include "filter/url.h"
 #include "tasks/logic.h"
+namespace tasks::enums { enum class task : uint8_t; }
 
 
 namespace database::tasks {

@@ -17,24 +17,28 @@
  */
 
 
-#include <export/web.h>
-#include <export/logic.h>
-#include <tasks/logic.h>
+#include <algorithm>
+#include <ostream>
+#include <stddef.h>
+#include <utility>
+#include <vector>
+#include <database/bibleimages.h>
 #include <database/bibles.h>
 #include <database/books.h>
 #include <database/logs.h>
-#include <database/config/bible.h>
 #include <database/state.h>
-#include <database/bibleimages.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/roles.h>
-#include <filter/text.h>
+#include <database/config/bible.h>
+#include <export/logic.h>
+#include <export/web.h>
 #include <filter/css.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/text.h>
+#include <filter/url.h>
 #include <filter/usfm.h>
 #include <fonts/logic.h>
-#include <html/text.h>
 #include <html/header.h>
+#include <html/text.h>
 #include <locale/translate.h>
 #include <styles/sheets.h>
 

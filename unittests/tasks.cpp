@@ -16,13 +16,18 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
-
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
+#include <algorithm>
+#include <deque>
+#include <functional>
+#include <string>
+#include <vector>
 #include <gtest/gtest.h>
 #include <unittests/utilities.h>
 #include <tasks/logic.h>
 #include "database/tasks.h"
+#include "tasks/enums.h"
 
 
 TEST(tasks, queuing)

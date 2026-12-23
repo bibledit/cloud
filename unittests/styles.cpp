@@ -17,19 +17,32 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
-#include <gtest/gtest.h>
-#include <unittests/utilities.h>
+#include <algorithm>
+#include <array>
+#include <initializer_list>
+#include <iomanip>
+#include <list>
+#include <map>
+#include <optional>
+#include <ranges>
+#include <sstream>
+#include <stddef.h>
+#include <string>
+#include <utility>
+#include <variant>
+#include <vector>
 #include <database/styles.h>
-#include <database/state.h>
-#include <webserver/request.h>
+#include <editor/styles.h>
+#include <filter/css.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <gtest/gtest.h>
 #include <styles/css.h>
 #include <styles/logic.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/css.h>
-#include <editor/styles.h>
+#include <unittests/utilities.h>
+#include <webserver/request.h>
 
 
 class styles : public testing::Test {

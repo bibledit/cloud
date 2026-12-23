@@ -17,10 +17,9 @@
  */
 
 
+#include <map>
 #include <images/fetch.h>
 #include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/url.h>
 #include <webserver/request.h>
 #include <database/bibleimages.h>
 

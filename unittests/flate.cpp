@@ -17,11 +17,15 @@
  */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
-#include <gtest/gtest.h>
-#include <flate/flate.h>
+#include <map>
+#include <string>
+#include <utility>
+#include <vector>
 #include <filter/url.h>
+#include <flate/flate.h>
+#include <gtest/gtest.h>
 
 
 static std::string tests_folder()

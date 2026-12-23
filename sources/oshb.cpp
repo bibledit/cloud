@@ -17,13 +17,18 @@
  */
 
 
-#include <sources/oshb.h>
-#include <database/oshb.h>
+#include <iostream>
+#include <map>
+#include <stdlib.h>
+#include <string>
+#include <unistd.h>
+#include <utility>
 #include <database/books.h>
-#include <filter/string.h>
-#include <filter/passage.h>
+#include <database/oshb.h>
 #include <filter/shell.h>
+#include <filter/string.h>
 #include <pugixml/include.h>
+#include <sources/oshb.h>
 
 
 void sources_oshb_parse ()

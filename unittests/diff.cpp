@@ -17,18 +17,21 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
-#include <gtest/gtest.h>
-#include <unittests/utilities.h>
-#include <filter/diff.h>
-#include <filter/url.h>
-#include <webserver/request.h>
+#include <algorithm>
+#include <string>
+#include <vector>
+#include <bb/logic.h>
+#include <client/logic.h>
+#include <database/bibles.h>
 #include <database/modifications.h>
 #include <database/state.h>
-#include <database/bibles.h>
-#include <client/logic.h>
-#include <bb/logic.h>
+#include <filter/diff.h>
+#include <filter/url.h>
+#include <gtest/gtest.h>
+#include <unittests/utilities.h>
+#include <webserver/request.h>
 
 
 TEST (filter, diff)

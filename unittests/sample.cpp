@@ -17,12 +17,14 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
+#include <algorithm>
+#include <string>
+#include <vector>
 #include <gtest/gtest.h>
 #include <unittests/utilities.h>
 #include <database/sample.h>
-#include <filter/string.h>
 
 
 TEST (database, sample)

@@ -17,6 +17,7 @@
  */
 
 
+#include <map>
 #include <read/verse.h>
 #include <filter/roles.h>
 #include <filter/string.h>

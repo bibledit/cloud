@@ -19,7 +19,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
+#include <vector>
 
 extern std::string testing_directory;
 void refresh_sandbox (bool displayjournal, std::vector <std::string> allowed = {});

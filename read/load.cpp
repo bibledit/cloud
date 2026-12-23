@@ -17,20 +17,22 @@
  */
 
 
-#include <read/load.h>
+#include <map>
+#include <optional>
+#include <vector>
+#include <access/bible.h>
+#include <checksum/logic.h>
+#include <config/globals.h>
+#include <database/bibles.h>
+#include <database/config/bible.h>
+#include <edit/logic.h>
+#include <editone/logic.h>
+#include <editor/usfm2html.h>
 #include <filter/roles.h>
 #include <filter/string.h>
 #include <filter/usfm.h>
+#include <read/load.h>
 #include <webserver/request.h>
-#include <checksum/logic.h>
-#include <editor/usfm2html.h>
-#include <config/globals.h>
-#include <access/bible.h>
-#include <editone/logic.h>
-#include <edit/logic.h>
-#include <database/config/bible.h>
-
-#include <database/bibles.h>
 
 
 std::string read_load_url ()

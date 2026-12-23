@@ -17,24 +17,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
 #include <gtest/gtest.h>
 #endif
-#include <unittests/utilities.h>
-#include <library/bibledit.h>
-#include <library/locks.h>
-#include <database/config/user.h>
-#include <database/styles.h>
-#include <database/books.h>
-#include <database/state.h>
 #include <config/globals.h>
 #include <filter/url.h>
-#include <filter/string.h>
-#include <filter/roles.h>
-#include <filter/md5.h>
-#include <filter/usfm.h>
-#include <session/logic.h>
+#include <unittests/utilities.h>
 
 
 int main ([[maybe_unused]] int argc, [[maybe_unused]] char **argv)

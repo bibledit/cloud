@@ -17,20 +17,25 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
 #include "html/text.h"
 #include "odf/text.h"
 #include "text/text.h"
-
-#include <gtest/gtest.h>
-#include <unittests/utilities.h>
-#include <database/config/bible.h>
+#include <iostream>
+#include <map>
+#include <stddef.h>
+#include <string>
+#include <utility>
+#include <vector>
 #include <database/bibleimages.h>
+#include <database/config/bible.h>
+#include <filter/diff.h>
+#include <filter/string.h>
 #include <filter/text.h>
 #include <filter/url.h>
-#include <filter/string.h>
-#include <filter/diff.h>
+#include <gtest/gtest.h>
+#include <unittests/utilities.h>
 #include "usfm.h"
 #include "styles/logic.h"
 

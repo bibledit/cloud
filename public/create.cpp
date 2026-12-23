@@ -17,31 +17,27 @@
  */
 
 
-#include <public/create.h>
-#include <assets/view.h>
-#include <assets/page.h>
 #include <assets/header.h>
+#include <assets/page.h>
+#include <assets/view.h>
+#include <config/logic.h>
+#include <database/bibles.h>
+#include <database/notes.h>
+#include <database/config/bible.h>
+#include <database/config/user.h>
+#include <filter/passage.h>
 #include <filter/roles.h>
 #include <filter/string.h>
+#include <filter/text.h>
 #include <filter/url.h>
 #include <filter/usfm.h>
-#include <filter/text.h>
-#include <webserver/request.h>
-#include <locale/translate.h>
-#include <database/notes.h>
-#include <notes/logic.h>
-#include <access/bible.h>
 #include <ipc/focus.h>
+#include <locale/translate.h>
+#include <notes/logic.h>
+#include <public/create.h>
 #include <public/index.h>
-#include <database/config/bible.h>
 #include <read/index.h>
-#include <config/logic.h>
-
-#include <database/bibles.h>
-
-#include <database/config/user.h>
-
-#include "filter/passage.h"
+#include <webserver/request.h>
 #include "html/text.h"
 
 

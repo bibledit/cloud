@@ -17,26 +17,23 @@
  */
 
 
-#include <export/odt.h>
-#include <export/logic.h>
-#include <tasks/logic.h>
+#include <ostream>
+#include <vector>
+#include <database/bibleimages.h>
 #include <database/bibles.h>
 #include <database/books.h>
 #include <database/logs.h>
 #include <database/state.h>
 #include <database/config/bible.h>
-#include <database/bibleimages.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/roles.h>
-#include <filter/text.h>
-#include <filter/archive.h>
-#include <filter/shell.h>
-#include <filter/usfm.h>
+#include <export/logic.h>
+#include <export/odt.h>
 #include <filter/passage.h>
+#include <filter/roles.h>
+#include <filter/shell.h>
+#include <filter/string.h>
+#include <filter/text.h>
+#include <filter/url.h>
 #include <locale/translate.h>
-#include <styles/sheets.h>
-
 #include "odf/text.h"
 
 

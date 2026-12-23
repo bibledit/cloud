@@ -16,11 +16,11 @@
  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-
-#include <pugixml/utils.h>
-#include <filter/string.h>
+#include <stddef.h>
 #include <database/logs.h>
+#include <filter/string.h>
 #include <pugixml/include.h>
+#include <pugixml/utils.h>
 
 
 void pugixml_utils_error_logger (void * pugi_xml_parse_result, const std::string & xml)

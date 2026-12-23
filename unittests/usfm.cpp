@@ -17,19 +17,28 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
-#include <gtest/gtest.h>
-#include <unittests/utilities.h>
-#include <styles/logic.h>
-#include <checks/usfm.h>
-#include <filter/usfm.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <database/books.h>
 #include "usfm.h"
-
-#include "database/styles.h"
+#include <algorithm>
+#include <array>
+#include <iomanip>
+#include <list>
+#include <numeric>
+#include <optional>
+#include <set>
+#include <stddef.h>
+#include <string>
+#include <utility>
+#include <vector>
+#include <checks/usfm.h>
+#include <database/books.h>
+#include <database/styles.h>
+#include <filter/string.h>
+#include <filter/url.h>
+#include <filter/usfm.h>
+#include <gtest/gtest.h>
+#include <styles/logic.h>
 
 
 constexpr const char* bible = "bible";

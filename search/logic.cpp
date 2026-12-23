@@ -18,17 +18,17 @@
 
 
 #include "styles/logic.h"
-
-#include <search/logic.h>
-#include <filter/url.h>
-#include <filter/string.h>
-#include <filter/usfm.h>
-#include <filter/text.h>
+#include <set>
 #include <config/globals.h>
 #include <database/bibles.h>
-#include <database/config/bible.h>
 #include <database/logic.h>
-
+#include <database/config/bible.h>
+#include <filter/passage.h>
+#include <filter/string.h>
+#include <filter/text.h>
+#include <filter/url.h>
+#include <filter/usfm.h>
+#include <search/logic.h>
 #include "text/text.h"
 
 

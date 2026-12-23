@@ -17,22 +17,25 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
 
-#include <config/libraries.h>
+#include <config.h>
 #ifdef HAVE_GTEST
-#include <gtest/gtest.h>
-#include <unittests/utilities.h>
-#include <webserver/request.h>
-#include <database/state.h>
+#include <algorithm>
+#include <string>
+#include <vector>
+#include <database/bibles.h>
 #include <database/git.h>
 #include <database/login.h>
-#include <database/bibles.h>
-#include <filter/url.h>
-#include <filter/git.h>
-#include <filter/shell.h>
+#include <database/state.h>
 #include <filter/date.h>
-
-#include "database/users.h"
+#include <filter/git.h>
+#include <filter/passage.h>
+#include <filter/shell.h>
+#include <filter/url.h>
+#include <gtest/gtest.h>
 #include <session/logic.h>
+#include <unittests/utilities.h>
+#include <webserver/request.h>
+#include "database/users.h"
 
 
 void test_filter_git_setup ([[maybe_unused]] Webserver_Request& webserver_request,

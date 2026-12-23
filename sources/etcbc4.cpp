@@ -17,12 +17,16 @@
  */
 
 
-#include <sources/etcbc4.h>
-#include <database/logs.h>
+#include <chrono>
+#include <string>
+#include <thread>
+#include <vector>
 #include <database/etcbc4.h>
+#include <database/logs.h>
 #include <filter/string.h>
 #include <filter/url.h>
 #include <pugixml/include.h>
+#include <sources/etcbc4.h>
 
 
 void sources_etcbc4_download ()

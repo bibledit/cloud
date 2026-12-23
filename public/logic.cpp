@@ -17,11 +17,9 @@
  */
 
 
-#include <public/logic.h>
-#include <webserver/request.h>
-#include <database/config/bible.h>
-
 #include <database/bibles.h>
+#include <database/config/bible.h>
+#include <public/logic.h>
 
 
 std::vector <std::string> public_logic_bibles ()

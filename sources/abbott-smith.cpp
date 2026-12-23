@@ -17,17 +17,17 @@
  */
 
 
-#include <sources/abbott-smith.h>
+#include <config.h>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
 #include <database/abbottsmith.h>
 #include <filter/string.h>
-#include <filter/passage.h>
 #include <pugixml/include.h>
+#include <sources/abbott-smith.h>
 #ifdef HAVE_ICU
-#include <unicode/ustdio.h>
-#include <unicode/normlzr.h>
 #include <unicode/utypes.h>
-#include <unicode/unistr.h>
-#include <unicode/translit.h>
 #endif
 
 

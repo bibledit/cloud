@@ -17,12 +17,16 @@
  */
 
 
-#include <ldap/logic.h>
+#include <ostream>
+#include <stddef.h>
+#include <vector>
+#include <config/logic.h>
+#include <database/logs.h>
+#include <filter/roles.h>
+#include <filter/shell.h>
 #include <filter/string.h>
 #include <filter/url.h>
-#include <filter/shell.h>
-#include <filter/roles.h>
-#include <database/logs.h>
+#include <ldap/logic.h>
 
 
 /*

@@ -19,7 +19,7 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
 
 void ldap_logic_initialize ();
 void ldap_logic_clear ();

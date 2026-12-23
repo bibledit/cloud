@@ -19,10 +19,12 @@
 
 #pragma once
 
-#include <config/libraries.h>
-#include <classes/merge.h>
-#include <filter/passage.h>
-#include <tasks/enums.h>
+#include <map>
+#include <string>
+#include <vector>
+namespace tasks::enums { enum class paratext_sync : uint8_t; }
+
+struct Merge_Conflict;
 
 class Paratext_Logic
 {

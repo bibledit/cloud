@@ -17,24 +17,21 @@
  */
 
 
-#include <public/new.h>
-#include <filter/url.h>
-#include <filter/roles.h>
-#include <filter/string.h>
-#include <filter/usfm.h>
-#include <filter/text.h>
-#include <filter/css.h>
-#include <webserver/request.h>
-#include <database/config/bible.h>
-#include <assets/view.h>
+#include <map>
 #include <assets/header.h>
 #include <assets/page.h>
-#include <locale/translate.h>
-#include <read/index.h>
+#include <assets/view.h>
 #include <config/logic.h>
-
 #include <database/bibles.h>
-
+#include <database/config/bible.h>
+#include <filter/roles.h>
+#include <filter/string.h>
+#include <filter/text.h>
+#include <filter/usfm.h>
+#include <locale/translate.h>
+#include <public/new.h>
+#include <read/index.h>
+#include <webserver/request.h>
 #include "html/text.h"
 
 

@@ -19,7 +19,8 @@
 
 #pragma once
 
-#include <config/libraries.h>
+#include <string>
+#include <vector>
 
 void sword_logic_refresh_module_list();
 std::string sword_logic_get_source(std::string line);

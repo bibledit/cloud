@@ -24,7 +24,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <string>
 #include <string_view>
 #include <vector>
-#include <config/libraries.h>
 #include <database/mail.h>
 #include <database/users.h>
 #include <filter/mail.h>

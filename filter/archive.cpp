@@ -25,7 +25,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <database/logs.h>
 #include <filter/archive.h>
 #include <filter/shell.h>
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 #include <filter/string.h>
 #endif
 #include <filter/url.h>
@@ -91,7 +91,7 @@ std::string zip_folder_miniz_internal (std::string folder)
   for (auto path : paths) {
     bool is_dir = filter_url_is_dir (path);
     std::string file = path.substr (folder.size () + 1);
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
     // The file names in Windows will be backslashes (\) at this point.
     // But the mzip library, in its current configuration, works with forward slashes (/).
     // So the code below, in case of Windows, updates the type of slashes.

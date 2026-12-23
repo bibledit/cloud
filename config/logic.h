@@ -117,7 +117,7 @@ consteval int count_defined_platforms()
 #if HAVE_CLOUD
     count++;
 #endif
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
     count++;
 #endif
 #ifdef HAVE_ANDROID

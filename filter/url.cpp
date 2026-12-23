@@ -45,7 +45,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include "mbedtls/ssl.h"
 #include "webserver/http.h"
 #pragma GCC diagnostic pop
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 #pragma comment(lib, "bcrypt.lib")
 #endif
 #include <algorithm>
@@ -56,10 +56,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <fstream>
 #include <functional>
 #include <map>
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 #include <ws2tcpip.h>
 #endif
-#ifndef HAVE_WINDOWS
+#if !HAVE_WINDOWS
 #include <netdb.h>
 #include <netinet/tcp.h>
 #include <sys/param.h>
@@ -70,7 +70,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <string.h>
 #include <string>
 #include <thread>
-#ifndef HAVE_WINDOWS
+#if !HAVE_WINDOWS
 #include <unistd.h>
 #endif
 #include <utility>
@@ -82,7 +82,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <psa/crypto.h>
 #include <psa/crypto_extra.h>
 #include <psa/crypto_types.h>
-#ifndef HAVE_WINDOWS
+#if !HAVE_WINDOWS
 #include <sys/time.h>
 #endif
 
@@ -447,7 +447,7 @@ std::string filter_url_file_get_contents(const std::string& filename)
         return {};
     try
     {
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
         std::wstring wfilename = filter::string::string2wstring(filename);
         std::ifstream ifs(wfilename.c_str(), std::ios::in | std::ios::binary | std::ios::ate);
 #else
@@ -472,7 +472,7 @@ void filter_url_file_put_contents(const std::string& filename, const std::string
     try
     {
         std::ofstream file;
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
         std::wstring wfilename = filter::string::string2wstring(filename);
         file.open(wfilename, std::ios::binary | std::ios::trunc);
 #else
@@ -494,7 +494,7 @@ void filter_url_file_put_contents_append(const std::string& filename, const std:
     try
     {
         std::ofstream file;
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
         std::wstring wfilename = filter::string::string2wstring(filename);
         file.open(wfilename, std::ios::binary | std::ios::app);
 #else
@@ -1358,7 +1358,7 @@ std::string filter_url_http_request_mbed(std::string url, std::string& error,
         if (res != 0)
         {
             error = "Internet connection failure: " + hostname + ": ";
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
             wchar_t* err = gai_strerrorW(res);
             error.append(filter::string::wstring2string(err));
 #else
@@ -1464,7 +1464,7 @@ std::string filter_url_http_request_mbed(std::string url, std::string& error,
                 // Failure: Socket should be closed.
                 if (sock)
                 {
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
                     closesocket(sock);
 #else
                     close(sock);
@@ -1497,7 +1497,7 @@ std::string filter_url_http_request_mbed(std::string url, std::string& error,
         int comm_sock = sock;
         if (secure) comm_sock = fd.fd;
         // Make the timeout not too short, so it can support very slow networks.
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
         // Windows: Timeout value is a DWORD in milliseconds, address passed to setsockopt() is const char *
         const char* tv = "600000";
 #else
@@ -1510,13 +1510,13 @@ std::string filter_url_http_request_mbed(std::string url, std::string& error,
         // If it cannot be set, record it in the journal,
         // but still proceed with the connection, because this is not fatal.
         int ret;
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
         ret = setsockopt(comm_sock, SOL_SOCKET, SO_RCVTIMEO, tv, sizeof (tv));
 #else
         ret = setsockopt(comm_sock, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(timeval));
 #endif
         if (ret != 0) database::logs::log(strerror(errno));
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
         ret = setsockopt(comm_sock, SOL_SOCKET, SO_SNDTIMEO, tv, sizeof (tv));
 #else
         ret = setsockopt(comm_sock, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(timeval));
@@ -1654,7 +1654,7 @@ std::string filter_url_http_request_mbed(std::string url, std::string& error,
         FILE* file{nullptr};
         if (!filename.empty())
         {
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
             std::wstring wfilename = filter::string::string2wstring(filename);
             file = _wfopen(wfilename.c_str(), L"w");
 #else
@@ -1674,7 +1674,7 @@ std::string filter_url_http_request_mbed(std::string url, std::string& error,
             }
             else
             {
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
                 ret = (int)recv(sock, &cur, 1, 0);
 #else
                 ret = static_cast<int>(read(sock, &cur, 1));
@@ -1747,7 +1747,7 @@ std::string filter_url_http_request_mbed(std::string url, std::string& error,
         // and on Android and iOS, when this was done a couple of times, it would crash the app.
         if (sock > 0)
         {
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
             closesocket(sock);
 #else
             close(sock);
@@ -1964,7 +1964,7 @@ std::string filter_url_filename_unclean(std::string name)
 // Works on Windows only.
 std::string filter_url_update_directory_separator_if_windows(std::string filename)
 {
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
     filename = filter::string::replace("/", std::string(1, directory_separator), filename);
 #endif
     return filename;
@@ -2009,7 +2009,7 @@ bool filter_url_port_can_connect(std::string hostname, int port)
         // Socket should be closed.
         if (sock)
         {
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
             closesocket(sock);
 #else
             close(sock);

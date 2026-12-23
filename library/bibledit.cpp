@@ -124,7 +124,7 @@ void bibledit_initialize_library(const char* package, const char* webroot)
     sqlite3_config(SQLITE_CONFIG_SERIALIZED);
 
     // Binary file mode on Windows.
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
     _set_fmode(_O_BINARY);
 #endif
 
@@ -143,7 +143,7 @@ void bibledit_initialize_library(const char* package, const char* webroot)
 #if !HAVE_CLOUD
     // Set local timezone offset in the library on Windows.
     int hours{0};
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
     TIME_ZONE_INFORMATION tzi;
     [[maybe_unused]] auto dwRet = GetTimeZoneInformation(&tzi);
     hours = 0 - (tzi.Bias / 60);
@@ -220,7 +220,7 @@ void bibledit_start_library()
 
     // Ignore SIGPIPE signal on Linux: When the browser cancels the request, it won't kill Bibledit.
     // On Windows, this is not needed.
-#ifndef HAVE_WINDOWS
+#if !HAVE_WINDOWS
     signal(SIGPIPE, SIG_IGN);
 #endif
 

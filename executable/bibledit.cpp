@@ -34,11 +34,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #endif
 #include <csignal>
 #include <database/logs.h>
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 #include <windows.h>
 #endif
 #include <config/globals.h>
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 #include <ws2tcpip.h>
 #else
 #include <sys/param.h>
@@ -92,7 +92,7 @@ static void sigsegv_handler([[maybe_unused]] int sig)
 #endif
 
 
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 void my_invalid_parameter_handler(const wchar_t* expression, const wchar_t* function, const wchar_t* file,
                                   unsigned int line, uintptr_t pReserved)
 {
@@ -121,7 +121,7 @@ int main()
 #endif
 
 
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
     // Set our own invalid parameter handler for on Windows.
     _set_invalid_parameter_handler(my_invalid_parameter_handler);
     // Disable the message box for assertions on Windows.
@@ -131,7 +131,7 @@ int main()
 
     // Get the executable path and derive the document root from it.
     std::string webroot{};
-#ifndef HAVE_WINDOWS
+#if !HAVE_WINDOWS
     {
         // The following works on Linux but not on macOS:
         auto linkname = static_cast<char*>(malloc(256));
@@ -153,7 +153,7 @@ int main()
         }
     }
 #endif
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
     {
         // Getting the web root on Windows.
         // The following gets the path to the server.exe.

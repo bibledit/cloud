@@ -402,7 +402,7 @@ std::string any_space_to_standard_space (std::string s)
 // Returns a no-break space (NBSP) (x00A0).
 std::string non_breaking_space_u00A0 ()
 {
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
   // On Visual Studio 2015 the C-style code below does not work.
   return " ";
 #endif
@@ -414,7 +414,7 @@ std::string non_breaking_space_u00A0 ()
 // Returns a soft hyphen.
 std::string soft_hyphen_u00AD ()
 {
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
   // On Visual Studio 2015 the C-style code below does not work.
   return "­";
 #endif
@@ -426,7 +426,7 @@ std::string soft_hyphen_u00AD ()
 // Returns an "en space", this is a nut, half an em space.
 std::string en_space_u2002 ()
 {
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
   // On Visual Studio 2015 the C-style code below does not work.
   return " ";
 #endif
@@ -441,7 +441,7 @@ std::string en_space_u2002 ()
 // It does not break, it keeps the numbers together.
 std::string figure_space_u2007 ()
 {
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
   // On Visual Studio 2015 the C-style code below does not work.
   return " ";
 #endif
@@ -452,7 +452,7 @@ std::string figure_space_u2007 ()
 // Returns a "narrow no-break space (x202F)
 std::string narrow_non_breaking_space_u202F ()
 {
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
   // On Visual Studio 2015 the C-style code below does not work.
   return " ";
 #endif
@@ -1364,7 +1364,7 @@ const char * english ()
 }
 
 
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 std::wstring string2wstring(const std::string& str)
 {
   using convert_typeX = std::codecvt_utf8<wchar_t>;
@@ -1374,7 +1374,7 @@ std::wstring string2wstring(const std::string& str)
 #endif
 
 
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 std::string wstring2string(const std::wstring& wstr)
 {
   using convert_typeX = std::codecvt_utf8<wchar_t>;

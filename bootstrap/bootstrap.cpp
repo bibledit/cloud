@@ -571,7 +571,7 @@ void bootstrap_index(Webserver_Request& webserver_request)
         return;
     }
 
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
     if (url == navigation_paratext_url())
     {
         webserver_request.reply = navigation_paratext(webserver_request);

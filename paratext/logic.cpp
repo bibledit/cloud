@@ -32,7 +32,7 @@
 #include <filter/usfm.h>
 #include <paratext/logic.h>
 #include <tasks/enums.h>
-#ifndef HAVE_WINDOWS
+#if !HAVE_WINDOWS
 #include <pwd.h>
 #endif
 #include <bb/logic.h>
@@ -53,7 +53,7 @@ std::string Paratext_Logic::searchProjectsFolder ()
 
   // Try Linux.
   if ((homedir = getenv("HOME")) == nullptr) {
-#ifndef HAVE_WINDOWS
+#if !HAVE_WINDOWS
     homedir = getpwuid(getuid())->pw_dir;
 #endif
   }
@@ -66,7 +66,7 @@ std::string Paratext_Logic::searchProjectsFolder ()
     }
   }
   
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
   // Try Windows.
   homedir = "C:\\";
   std::vector <std::string> files = filter_url_scandir (homedir);

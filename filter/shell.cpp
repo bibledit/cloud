@@ -26,7 +26,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #if HAVE_CLOUD
 #include <sys/wait.h>
 #endif
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 #include <tlhelp32.h>
 #endif
 #include <errno.h>
@@ -37,7 +37,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <stdlib.h>
 #include <string.h>
 #include <thread>
-#ifndef HAVE_WINDOWS
+#if !HAVE_WINDOWS
 #include <unistd.h>
 #endif
 
@@ -258,7 +258,7 @@ std::vector<std::string> active_processes ()
 {
   std::vector<std::string> processes;
   
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
   
   HANDLE hProcessSnap = CreateToolhelp32Snapshot (TH32CS_SNAPPROCESS, 0);
   if (hProcessSnap != INVALID_HANDLE_VALUE) {

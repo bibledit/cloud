@@ -109,7 +109,7 @@ std::string emoji_heavy_plus_sign ();
 void array_move_up_down (std::vector <std::string>& container, const size_t item, const bool up);
 void array_move_from_to (std::vector <std::string>& container, size_t from, size_t to);
 const char * english ();
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 std::wstring string2wstring (const std::string& str);
 std::string wstring2string (const std::wstring& wstr);
 #endif

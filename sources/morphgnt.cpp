@@ -18,7 +18,7 @@
 
 
 #include <config.h>
-#ifndef HAVE_WINDOWS
+#if !HAVE_WINDOWS
 #include <dirent.h>
 #endif
 #include <ostream>

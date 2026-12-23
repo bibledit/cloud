@@ -25,7 +25,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <webserver/http.h>
 #include <webserver/request.h>
 #include <webserver/webserver.h>
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 #include <io.h>
 #endif
 #if HAVE_CLOUD
@@ -46,7 +46,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <memory>
 #include <fcntl.h>
 #include <sys/stat.h>
-#ifndef HAVE_WINDOWS
+#if !HAVE_WINDOWS
 #include <unistd.h>
 #endif
 #include <chrono>
@@ -230,7 +230,7 @@ static void webserver_process_request (const int conn_fd, const std::string clie
                     if (!request.stream_file.empty())
                     {
                         const int file_fd =
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
                             _open
 #else
                             open
@@ -241,7 +241,7 @@ static void webserver_process_request (const int conn_fd, const std::string clie
                         do
                         {
                             byte_count = static_cast<int>(
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
                                 _read
 #else
                                 read
@@ -254,7 +254,7 @@ static void webserver_process_request (const int conn_fd, const std::string clie
                             }
                         }
                         while (byte_count > 0);
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
                         _close
 #else
                         close
@@ -283,7 +283,7 @@ static void webserver_process_request (const int conn_fd, const std::string clie
     }
 
     // Done: Close.
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
     shutdown(conn_fd, SD_BOTH);
     closesocket(conn_fd);
 #else
@@ -293,7 +293,7 @@ static void webserver_process_request (const int conn_fd, const std::string clie
 }
 
 
-#ifndef HAVE_WINDOWS
+#if !HAVE_WINDOWS
 // This http server uses BSD sockets.
 void plain_web_server()
 {
@@ -417,7 +417,7 @@ void plain_web_server()
 #endif
 
 
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 bool server_accepting_flag {false};
 std::mutex server_accepting_mutex;
 
@@ -460,7 +460,7 @@ void http_server_acceptor_processor(SOCKET listen_socket)
 #endif
 
 
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 // This http server uses Windows sockets.
 void plain_web_server()
 {

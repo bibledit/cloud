@@ -492,7 +492,7 @@ std::string personalize_index (Webserver_Request& webserver_request)
 #endif
 
   
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
   view.enable_zone ("windows");
 #endif
 
@@ -501,7 +501,7 @@ std::string personalize_index (Webserver_Request& webserver_request)
 #ifdef HAVE_MACOS
   enable_accordance_settings = true;
 #endif
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
   enable_accordance_settings = true;
 #endif
   if (enable_accordance_settings) view.enable_zone ("macos");

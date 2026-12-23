@@ -194,7 +194,7 @@ bool tasks_logic_queued_or_running(const enums::task task, const std::vector<std
 // while the task is in progress.
 static void tasks_logic_run_one(database::tasks::Task task)
 {
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 // Fix for Visual Studio 2026: fatal error C1001: Internal compiler error.
 #pragma optimize("", off)
 #endif
@@ -509,7 +509,7 @@ static void tasks_logic_run_one(database::tasks::Task task)
         }
     }
 }
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 #pragma optimize("", on)
 #endif
 

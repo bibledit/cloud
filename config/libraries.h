@@ -26,7 +26,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 // Basic C headers.
 #include <cstdlib>
-#ifndef HAVE_WINDOWS
+#if !HAVE_WINDOWS
 #include <dirent.h>
 #include <unistd.h>
 #include <utime.h>
@@ -42,10 +42,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 // C headers in sub folders.
 #include <sys/stat.h>
-#ifndef HAVE_WINDOWS
+#if !HAVE_WINDOWS
 #include <sys/time.h>
 #endif
-#ifdef HAVE_WINDOWS
+#if HAVE_WINDOWS
 #include <ws2tcpip.h>
 #else
 #include <netdb.h>

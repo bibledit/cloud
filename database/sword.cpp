@@ -16,12 +16,15 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
+#include <filesystem>
 #include <map>
-#include <database/sword.h>
+#include <string>
+#include <system_error>
+#include <vector>
 #include <database/sqlite.h>
+#include <database/sword.h>
+#include <filter/string.h>
 #include <filter/url.h>
-
-#include "filter/string.h"
 
 // Databases resilience:
 // They contain cached data.
@@ -30,14 +33,22 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 namespace database::sword {
 
-static std::string database_path (const std::string& module)
+static std::string database_path()
 {
-    return filter_url_create_root_path({"databases", "sword_" + module + ".sqlite"});
+    return filter_url_create_root_path({"databases"});
+}
+
+constexpr auto sword_ {"sword_"};
+constexpr auto dot_sqlite {".sqlite"};
+
+static std::string module_path (const std::string& module)
+{
+    return filter_url_create_path({database_path(), sword_ + module + dot_sqlite});
 }
 
 bool exists(const std::string& module)
 {
-    return file_or_dir_exists(database_path(module));
+    return file_or_dir_exists(module_path(module));
 }
 
 void store_all(const std::string& module, const std::vector<VerseText>& data)
@@ -45,7 +56,7 @@ void store_all(const std::string& module, const std::vector<VerseText>& data)
     if (exists(module))
         remove(module);
 
-    SqliteDatabase sql(database_path(module));
+    SqliteDatabase sql(module_path(module));
 
     // Greatly speed up data insertion.
     sql.add("PRAGMA synchronous=OFF;");
@@ -86,7 +97,7 @@ void store_all(const std::string& module, const std::vector<VerseText>& data)
 
 std::string get_verse(const std::string& module, const int book, const int chapter, const int verse)
 {
-    SqliteDatabase sql(database_path(module));
+    SqliteDatabase sql(module_path(module));
     sql.add("SELECT text FROM verses WHERE book =");
     sql.add(book);
     sql.add("AND chapter =");
@@ -101,15 +112,28 @@ std::string get_verse(const std::string& module, const int book, const int chapt
 
 void remove(const std::string& module)
 {
-    filter_url_unlink(database_path(module));
+    filter_url_unlink(module_path(module));
 }
 
 void remove_all()
 {
-    constexpr auto tag {"removeall"};
-    const std::string path = filter::string::replace(tag, "*", database_path(tag));
-    const std::string command = "rm " + path;
-    system (command.c_str());
+    std::vector<std::filesystem::path> matches;
+
+    // Collect the files matching sword_*.sqlite.
+    std::error_code ec;
+    for (std::filesystem::directory_iterator it(database_path(), ec), end; not ec && it != end; it.increment(ec)) {
+        if (std::error_code type_ec; it->is_directory(type_ec))
+            continue;
+        if (const std::string name = it->path().filename().string();
+            name.starts_with(sword_) and name.ends_with(dot_sqlite))
+            matches.push_back(it->path());
+    }
+
+    // Remove after iterating, so the directory is not modified during the scan.
+    for (const auto& match : matches) {
+        std::error_code remove_ec;
+        std::filesystem::remove(match, remove_ec);
+    }
 }
 
 }

@@ -102,6 +102,8 @@ add_compile_options(-g)
 
 # Compiler error if a definition is not defined.
 add_compile_options(-Werror=undef)
+# This introduces some errors in embedded libraries: Work around those.
+add_compile_definitions(SUPPORT_CONSOLE_APP=0)
 
 
 # Enable compiler warnings.

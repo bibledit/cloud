@@ -22,6 +22,6 @@
 #include <string>
 class Webserver_Request;
 
-std::string resource_studylight_url ();
-bool resource_studylight_acl (Webserver_Request& webserver_request);
-std::string resource_studylight (Webserver_Request& webserver_request);
+std::string resource_studylight_url();
+bool resource_studylight_acl (Webserver_Request&);
+std::string resource_studylight (Webserver_Request&);

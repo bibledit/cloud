@@ -32,6 +32,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <database/versifications.h>
 #include <database/books.h>
 
+#include "filter/url.h"
+
 
 TEST(scraper, biblegateway)
 {
@@ -680,6 +682,17 @@ TEST(scraper, gbs)
         "Wetten aangaande de manier van het vrijwillig brandoffer in den tabernakel te slachten, vs. 1 , enz. Hetwelk moest zijn óf van grootvee, als van runderen, 2 . Of van kleinvee, als van schapen en geiten, 10 . Of van vogels, als van tortelduiven en jonge duiven, 14 .";
     text = resource_external_cloud_fetch_cache_extract(resource, book, 1, 0);
     EXPECT_EQ(standard, text);
+}
+
+
+TEST(scraper, studylight_index) // Todo write it.
+{
+    const std::string error = resource_logic_study_light_module_list_refresh();
+    EXPECT_TRUE(error.empty());
+    std::string path = resource_logic_study_light_module_list_path();
+    std::string contents = filter_url_file_get_contents(path);
+    EXPECT_TRUE(contents.find("Barnes' Notes") != std::string::npos);
+    EXPECT_TRUE(contents.find("Calvin's Commentary") != std::string::npos);
 }
 
 

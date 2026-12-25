@@ -31,48 +31,49 @@
 #include <webserver/request.h>
 
 
-std::string resource_studylight_url ()
+std::string resource_studylight_url()
 {
-  return "resource/studylight";
+    return "resource/studylight";
 }
 
 
-bool resource_studylight_acl (Webserver_Request& webserver_request)
+bool resource_studylight_acl(Webserver_Request& webserver_request)
 {
-  return roles::access_control (webserver_request, roles::consultant);
+    return roles::access_control(webserver_request, roles::consultant);
 }
 
 
-std::string resource_studylight (Webserver_Request& webserver_request)
+std::string resource_studylight(Webserver_Request& webserver_request)
 {
-  std::string page;
-  Assets_Header header = Assets_Header (translate("Resources"), webserver_request);
-  page = header.run ();
-  Assets_View view;
+    std::string page;
+    Assets_Header header(translate("Resources"), webserver_request);
+    page = header.run();
+    Assets_View view;
 
-  
-  if (webserver_request.query.count ("refresh")) {
-    std::string error = resource_logic_study_light_module_list_refresh ();
-    if (error.empty ()) {
-      view.set_variable ("success", translate ("The list was updated"));
+
+    if (webserver_request.query.contains("refresh"))
+    {
+        const std::string error = resource_logic_study_light_module_list_refresh();
+        if (error.empty())
+            view.set_variable("success", translate("The list was updated"));
+        view.set_variable("error", error);
     }
-    view.set_variable ("error", error);
-  }
-  
-  
-  std::string path = resource_logic_study_light_module_list_path ();
-  std::string moduleblock = filter_url_file_get_contents (path);
-  std::vector <std::string> lines = filter::string::explode (moduleblock, '\n');
-  moduleblock.clear ();
-  for (auto line : lines) {
-    moduleblock.append ("<p>");
-    moduleblock.append (line);
-    moduleblock.append ("</p>\n");
-  }
-  view.set_variable ("moduleblock", moduleblock);
 
-  
-  page += view.render ("resource", "studylight");
-  page += assets_page::footer ();
-  return page;
+
+    std::string path = resource_logic_study_light_module_list_path();
+    std::string moduleblock = filter_url_file_get_contents(path);
+    std::vector<std::string> lines = filter::string::explode(moduleblock, '\n');
+    moduleblock.clear();
+    for (const auto& line : lines)
+    {
+        moduleblock.append("<p>");
+        moduleblock.append(line);
+        moduleblock.append("</p>\n");
+    }
+    view.set_variable("moduleblock", moduleblock);
+
+
+    page += view.render("resource", "studylight");
+    page += assets_page::footer();
+    return page;
 }

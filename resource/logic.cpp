@@ -1305,48 +1305,46 @@ std::string resource_logic_study_light_module_list_refresh()
     database::logs::log("Refresh StudyLight resources");
     std::string path{resource_logic_study_light_module_list_path()};
     std::string error{};
-    std::string html = filter_url_http_get("https://www.studylight.org/commentaries", error, false);
+    std::string html = filter_url_http_get("https://www.studylight.org/commentaries/eng.html", error, false);
     if (error.empty())
     {
         std::vector<std::string> resources;
         // Example commentary fragment:
-        // <h3><a class="emphasis" href="//www.studylight.org/commentaries/gsb.html">Geneva Study Bible</a></h3>
-        do
+        // <a href="//www.studylight.org/commentaries/eng/nlp.html"><desktop>Neale and Littledale's Commentary on the Psalms from Primitive and Mediaeval Writers</desktop><mobile>Neale &amp; Littledale on the Psalms</mobile></a>
+        // Match on the link itself, not on CSS classes, which change when the website is redesigned.
+        // The protocol-relative "//www..." prefix skips the menu links, which look like "/commentaries/eng/...".
+        const std::string start = R"(<a href="//www.studylight.org/commentaries/eng/)";
+        const std::string middle = R"(.html">)";
+        const std::string end = "</a>";
+        size_t pos = 0;
+        while ((pos = html.find(start, pos)) != std::string::npos)
         {
-            // <a class="emphasis" ...
-            // std::string fragment = R"(<a class="emphasis")";
-            // New fragment on updated website:
-            // std::string fragment = R"(<a class="fg-darkgrey")";
-            // New fragent on updated website:
-            std::string fragment = R"(<a class="fg-dark")";
-            size_t pos = html.find(fragment);
-            if (pos == std::string::npos) break;
-            html.erase(0, pos + fragment.size());
-            fragment = "commentaries";
-            pos = html.find(fragment);
-            if (pos == std::string::npos) break;
-            html.erase(0, pos + fragment.size() + 1);
-            fragment = ".html";
-            pos = html.find(fragment);
-            if (pos == std::string::npos) break;
-            std::string abbreviation = html.substr(0, pos);
-            html.erase(0, pos + fragment.size() + 2);
-            pos = html.find("</a>");
-            if (pos == std::string::npos) break;
-            std::string name = html.substr(0, pos);
+            pos += start.size();
+            const size_t middle_pos = html.find(middle, pos);
+            if (middle_pos == std::string::npos) break;
+            const std::string abbreviation = html.substr(pos, middle_pos - pos);
+            pos = middle_pos + middle.size();
+            const size_t end_pos = html.find(end, pos);
+            if (end_pos == std::string::npos) break;
+            std::string name = html.substr(pos, end_pos - pos);
+            pos = end_pos + end.size();
+            // Keep the short (mobile) name.
             filter::string::replace_between(name, "<desktop>", "</desktop>", std::string());
-            name = filter::string::replace("<mobile>", std::string(), name);
-            name = filter::string::replace("</mobile>", std::string(), name);
-            std::string resource = name + " (studylight-" + abbreviation + ")";
-            resources.push_back(resource);
+            name = filter::string::replace("<mobile>", {}, name);
+            name = filter::string::replace("</mobile>", {}, name);
+            name = filter::string::replace("&amp;", "&", name);
+            resources.push_back(name + " (studylight-" + abbreviation + ")");
         }
-        while (true);
         // Store the resources in a file.
-        filter_url_file_put_contents(path, filter::string::implode(resources, "\n"));
+        // If nothing was found, the page layout has changed: keep the existing list.
+        if (resources.empty())
+            error = "No StudyLight commentaries found";
+        else
+            filter_url_file_put_contents(path, filter::string::implode(resources, "\n"));
         // Done.
         database::logs::log("Modules:", resources.size());
     }
-    else
+    if (not error.empty())
     {
         database::logs::log(error);
     }

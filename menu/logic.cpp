@@ -96,6 +96,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <workspace/logic.h>
 #include <workspace/organize.h>
 
+#include "resource/youversion.h"
+
 
 std::string menu_logic_href(std::string href)
 {
@@ -1072,7 +1074,17 @@ std::string menu_logic_settings_resources_category([[maybe_unused]] Webserver_Re
     }
 #endif
 
-    if (!html.empty())
+#if HAVE_CLOUD
+    if (not config_globals_hide_bible_resources)
+    {
+        if (resource_youversion_acl(webserver_request))
+        {
+            html.push_back(menu_logic_create_item(resource_youversion_url(), "YouVersion", true, "", ""));
+        }
+    }
+#endif
+
+    if (not html.empty())
     {
         html.insert(html.begin(), menu_logic_resources_text() + ": ");
     }

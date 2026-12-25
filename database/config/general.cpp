@@ -692,4 +692,18 @@ void set_keep_osis_content_in_sword_resources(const bool value)
 {
     set_value<bool>(keep_osis_content_in_sword_resources_key, value);
 }
+
+
+constexpr auto you_version_api_key_key{"you-version-api-key"};
+
+std::string get_you_version_api_key()
+{
+    return get_value<std::string>(you_version_api_key_key, {});
+}
+
+void set_you_version_api_key(const std::string& value)
+{
+    set_value<std::string>(you_version_api_key_key, value);
+}
+
 }

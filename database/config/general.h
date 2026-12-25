@@ -146,4 +146,7 @@ void set_keep_resources_cache_for_long (bool value);
 bool get_keep_osis_content_in_sword_resources ();
 void set_keep_osis_content_in_sword_resources (bool value);
 
+std::string get_you_version_api_key ();
+void set_you_version_api_key (const std::string& value);
+
 }

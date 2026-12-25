@@ -205,6 +205,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <workspace/organize.h>
 #include <workspace/settings.h>
 
+#include "resource/youversion.h"
+
 
 // Check whether a request coming from the browser is considered secure enough.
 // It returns true if the security is okay.
@@ -400,6 +402,7 @@ static const std::unordered_map<std::string, Route>& get_route_table()
         ROUTE(resource_comparative1edit);
         ROUTE(resource_translated9edit);
         ROUTE(resource_translated1edit);
+        ROUTE(resource_youversion);
         ROUTE(images_index);
         ROUTE(images_view);
         ROUTE(images_fetch);

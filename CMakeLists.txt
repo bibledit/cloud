@@ -464,6 +464,7 @@ add_library(bibledit STATIC
         resource/user1view.cpp
         resource/bbgateway.cpp
         resource/studylight.cpp
+		resource/youversion.cpp
         resource/unload.cpp
         mapping/index.cpp
         mapping/map.cpp

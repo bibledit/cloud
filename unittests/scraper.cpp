@@ -32,6 +32,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <database/versifications.h>
 #include <database/books.h>
 
+#include "database/config/general.h"
 #include "filter/url.h"
 
 
@@ -685,7 +686,7 @@ TEST(scraper, gbs)
 }
 
 
-TEST(scraper, studylight_index) // Todo write it.
+TEST(scraper, studylight_index)
 {
     const std::string error = resource_logic_study_light_module_list_refresh();
     EXPECT_TRUE(error.empty());
@@ -798,6 +799,21 @@ TEST(scraper, bible_server)
     const std::string text = resource_external_cloud_fetch_cache_extract(bible, hebrews, 2, 3);
     EXPECT_THAT(text, HasSubstr("wie werden wir entfliehen")); // Text.
     EXPECT_THAT(text, HasSubstr("so große Rettung")); // Text.
+}
+
+
+void set_you_version_api_key()
+{
+    // A YouVersion API key can be obtained from https://platform.youversion.com for free.
+    database::config::general::set_you_version_api_key("OVroUT8zWLWpxVW6OLYNwxZnG7HJb4AN25VouYtvlrAsA99P");
+}
+
+
+TEST(scraper, you_version_index) // Todo
+{
+    set_you_version_api_key();
+    const std::string error = resource_logic_you_version_module_list_refresh();
+    EXPECT_EQ(error, "");
 }
 
 

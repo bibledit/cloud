@@ -736,7 +736,7 @@ std::string filter_url_build_http_query(std::string url,
 {
     for (const auto& [parameter, value] : parameters_values)
     {
-        url.append((url.find("?") == std::string::npos) ? "?" : "&");
+        url.append((url.find('?') == std::string::npos) ? "?" : "&");
         url.append(parameter);
         url.append("=");
         url.append(value);
@@ -755,7 +755,7 @@ std::string filter_url_build_http_query(std::string url,
 // Sends a http GET request to the $url.
 // It returns the response from the server.
 // It writes any error to $error.
-std::string filter_url_http_get(std::string url, std::string& error, [[maybe_unused]] bool check_certificate)
+std::string filter_url_http_get(const std::string& url, std::string& error, [[maybe_unused]] bool check_certificate, const std::vector<std::pair<std::string, std::string>>& headers)
 {
     std::string response;
 #if !HAVE_CLOUD
@@ -795,6 +795,12 @@ std::string filter_url_http_get(std::string url, std::string& error, [[maybe_unu
         extra_headers = curl_slist_append(extra_headers, R"(upgrade-insecure-requests: 1)");
         extra_headers = curl_slist_append(extra_headers,
                                           R"(user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36)");
+        // Append the extra headers passed by the caller.
+        for (const auto& [name, value] : headers)
+        {
+            const std::string line = name + ": " + value;
+            extra_headers = curl_slist_append(extra_headers, line.c_str());
+        }
         curl_easy_setopt(curl, CURLOPT_HTTPHEADER, extra_headers);
         CURLcode res = curl_easy_perform(curl);
         if (res == CURLE_OK)

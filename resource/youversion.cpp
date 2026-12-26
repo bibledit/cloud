@@ -62,7 +62,7 @@ std::string resource_youversion(Webserver_Request& webserver_request)
             translate("Enter the YouVersion API key"),
             database::config::general::get_you_version_api_key(),
             "key",
-            translate("Get your YouVersion API key at") + " https://platform.youversion.com");
+            {});
         page += dialog_entry.run();
         return page;
     }
@@ -76,26 +76,24 @@ std::string resource_youversion(Webserver_Request& webserver_request)
 
     if (webserver_request.query.contains("refresh"))
     {
-        const std::string error = resource_logic_study_light_module_list_refresh();
+        const std::string error = resource_logic_you_version_module_list_refresh();
         if (error.empty())
             view.set_variable("success", translate("The list was updated"));
         view.set_variable("error", error);
     }
 
-
     // Todo fix.
-    // std::string path = resource_logic_study_light_module_list_path();
-    // std::string moduleblock = filter_url_file_get_contents(path);
-    // std::vector<std::string> lines = filter::string::explode(moduleblock, '\n');
-    // moduleblock.clear();
-    // for (const auto& line : lines)
-    // {
-    //     moduleblock.append("<p>");
-    //     moduleblock.append(line);
-    //     moduleblock.append("</p>\n");
-    // }
-    // view.set_variable("moduleblock", moduleblock);
-
+    std::string path = resource_logic_you_version_module_list_path();
+    std::string moduleblock = filter_url_file_get_contents(path);
+    std::vector<std::string> lines = filter::string::explode(moduleblock, '\n');
+    moduleblock.clear();
+    for (const auto& line : lines)
+    {
+        moduleblock.append("<p>");
+        moduleblock.append(line);
+        moduleblock.append("</p>\n");
+    }
+    view.set_variable("moduleblock", moduleblock);
 
     page += view.render("resource", "youversion");
     page += assets_page::footer();

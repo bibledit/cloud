@@ -18,7 +18,6 @@
 
 
 #include "styles/logic.h"
-
 #include <algorithm>
 #include <chrono>
 #include <config.h>
@@ -63,6 +62,7 @@
 #include "database/sword.h"
 #include "filter/string.hpp"
 #include "html/text.h"
+#include <nlohmann/json.hpp>
 
 
 /*
@@ -1985,6 +1985,168 @@ void resource_logic_easy_english_bible_handle_verse_marker(const std::string& pa
         }
     }
     if (at_passage) return;
+}
+
+
+// The path to the list of YouVersion resources.
+// It is stored in the client files area.
+// Clients will download it from there.
+std::string resource_logic_you_version_module_list_path() // Todo make it work on clients.
+{
+    return filter_url_create_root_path({database_logic_databases(), "client", "you_version_modules.txt"});
+}
+
+
+constexpr auto you_version_api_address {"https://api.youversion.com/v1/bibles"};
+constexpr auto you_version_app_key_header {"X-YVP-App-Key"};
+
+// Refreshes the list of resources available from YouVersion.
+std::string resource_logic_you_version_module_list_refresh() // Todo write it.
+{
+    try
+    {
+        database::logs::log("Refresh YouVersion resources");
+        const auto url = []() -> std::string
+        {
+            std::vector<std::pair<std::string, std::string>> query{
+                {"language_ranges[]", "*"},
+                {"fields[]", "id"},
+                {"fields[]", "title"},
+                {"page_size", "*"},
+            };
+            return filter_url_build_http_query(you_version_api_address, query);
+        };
+        const std::vector<std::pair<std::string, std::string>> headers{
+            {you_version_app_key_header, database::config::general::get_you_version_api_key()},
+        };
+        std::string error{};
+        std::string json = filter_url_http_get(url(), error, false, headers);
+        if (not error.empty())
+            throw std::runtime_error(error);
+        // Will throw on invalid input.
+        const nlohmann::json document = nlohmann::json::parse(json, nullptr);
+        if (not document.is_object())
+            throw std::runtime_error("JSON document is not an object");
+        std::vector<std::string> resources;
+        for (const auto& item : document.at("data"))
+        {
+            const int id = item.at("id").get<int>();
+            const std::string name = item.at("title").get<std::string>();
+            resources.push_back(name + " (youversion-" + std::to_string(id) + ")");
+        }
+        // If nothing was found, the API has changed: keep the existing list.
+        if (resources.empty())
+            throw std::runtime_error("No YouVersion resources found");
+        // Store the resources in a file.
+        std::string path{resource_logic_you_version_module_list_path()};
+        filter_url_file_put_contents(path, filter::string::implode(resources, "\n"));
+        // Done.
+        database::logs::log("Modules:", resources.size());
+    }
+    catch (const std::exception& exception)
+    {
+        database::logs::log(exception.what());
+        return exception.what();
+    }
+    // All's OK.
+    return {};
+
+}
+
+
+// Get the list of StudyLight resources.
+std::vector<std::string> resource_logic_you_version_module_list_get() // Todo write it.
+{
+    std::string path = resource_logic_study_light_module_list_path();
+    std::string contents = filter_url_file_get_contents(path);
+    return filter::string::explode(contents, '\n');
+}
+
+
+// Get the slightly formatted of a passage of a YouVersion resource. Todo write it.
+std::string resource_logic_you_version_get(std::string resource, int book, int chapter, int verse)
+{
+    std::string result{};
+
+#if HAVE_CLOUD
+    // Transform the full name to the abbreviation for the website, e.g.:
+    // "Adam Clarke Commentary (acc)" becomes "acc".
+    size_t pos = resource.find_last_of("(");
+    if (pos == std::string::npos) return std::string();
+    resource.erase(0, pos + 1);
+    pos = resource.find(")");
+    if (pos == std::string::npos) return std::string();
+    resource.erase(pos);
+
+    // The resource abbreviation might look like this:
+    // studylight-eng/bnb
+    // Also remove that "studylight-" bit.
+    resource.erase(0, 11);
+
+    // Example URL: https://www.studylight.org/commentaries/eng/acc/revelation-1.html
+    std::string url{};
+    url.append("https://www.studylight.org/commentaries/");
+    url.append(resource + "/");
+    url.append(resource_external_convert_book_studylight(book));
+    url.append("-" + std::to_string(chapter) + ".html");
+
+    // Get the html from the server.
+    std::string error{};
+    std::string html = resource_logic_web_or_cache_get(url, error);
+
+    // It appears that the html from this website is not well-formed.
+    // It cannot be loaded as an XML document without errors and missing text.
+    // Therefore the html is tidied first.
+    //  html = filter::string::fix_invalid_html_gumbo (html);
+    html = filter::string::fix_invalid_html_tidy(html);
+
+    // Where to start (updated over time).
+    //  std::string start_key = R"(<div class="ptb10">)";
+    //  start_key = R"(<h3 class="commentaries-entry-number">)";
+    //  start_key = R"(<body )";
+    //  const std::vector <int> class_lightgrey_book {
+    //    23, // Isaiah
+    //    27, // Daniel
+    //    52, // 1 Thessalonians
+    //    53, // 2 Thessalonians
+    //    54, // 1 Timothy
+    //    58, // Hebrews
+    //  };
+    //  if (filter::string::in_array(book, class_lightgrey_book)) {
+    //    start_key = R"(<div class="tl-lightgrey ptb10">)";
+    //  }
+    //  pos = html.find(start_key);
+    //  if (pos != std::string::npos) html.erase (0, pos);
+
+    // Parse the html into a DOM.
+    std::string verse_s{std::to_string(verse)};
+    pugi::xml_document document{};
+    pugi::xml_parse_result parse_result = document.load_string(html.c_str());
+    pugixml_utils_error_logger(&parse_result, html);
+
+    // Example verse indicator within the XML:
+    // <a name="verses-2-10"></a>
+    // <a name="verse-2"></a>
+    std::string selector1 = "//a[contains(@name,'verses-" + std::to_string(verse) + "-')]";
+    std::string selector2 = "//a[@name='verse-" + std::to_string(verse) + "']";
+    std::string selector = selector1 + "|" + selector2;
+    pugi::xpath_node_set nodeset = document.select_nodes(selector.c_str());
+    nodeset.sort();
+    for (pugi::xpath_node xpathnode : nodeset)
+    {
+        pugi::xml_node h3_node = xpathnode.node().parent();
+        pugi::xml_node div_node = h3_node.parent();
+        std::stringstream ss{};
+        div_node.print(ss, "", pugi::format_raw);
+        result.append(ss.str());
+    }
+#endif
+
+#if !HAVE_CLOUD
+    result = resource_logic_client_fetch_cache_from_cloud(resource, book, chapter, verse);
+#endif
+
+    return result;
 }
 
 

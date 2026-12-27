@@ -24,16 +24,16 @@
 class Webserver_Request;
 
 std::string resource_logic_get_html (Webserver_Request& webserver_request,
-                                     std::string resource, int book, int chapter, int verse,
+                                     const std::string& resource, int book, int chapter, int verse,
                                      bool add_verse_numbers);
-std::string resource_logic_get_verse (Webserver_Request& webserver_request, std::string resource, int book, int chapter, int verse);
+std::string resource_logic_get_verse (Webserver_Request& webserver_request, const std::string& resource, int book, int chapter, int verse);
 std::string resource_logic_cloud_get_comparison (Webserver_Request& webserver_request,
                                                  std::string resource, int book, int chapter, int verse,
                                                  bool add_verse_numbers);
 std::string resource_logic_cloud_get_translation (Webserver_Request& webserver_request,
                                                   const std::string & resource, int book, int chapter, int verse,
                                                   bool add_verse_numbers);
-std::string resource_logic_get_contents_for_client (std::string resource, int book, int chapter, int verse);
+std::string resource_logic_get_contents_for_client (const std::string& resource, int book, int chapter, int verse);
 std::string resource_logic_client_fetch_cache_from_cloud (std::string resource, int book, int chapter, int verse);
 
 std::vector <std::string> resource_logic_get_names (Webserver_Request& webserver_request, bool bibles_only);
@@ -50,7 +50,8 @@ bool resource_logic_parse_rich_divider (std::string input, std::string & title, 
 std::string resource_logic_assemble_rich_divider (std::string title, std::string link,
                                                   std::string foreground, std::string background);
 
-std::string resource_logic_web_or_cache_get (std::string url, std::string & error);
+std::string resource_logic_web_or_cache_get(const std::string& url, std::string& error,
+                                            const std::vector<std::pair<std::string, std::string>>& headers = {});
 
 std::string resource_logic_selector_page (Webserver_Request& webserver_request);
 std::string resource_logic_selector_caller (Webserver_Request& webserver_request);
@@ -98,6 +99,7 @@ bool resource_logic_is_sword (const std::string& resource);
 bool resource_logic_is_divider (const std::string& resource);
 bool resource_logic_is_biblegateway (const std::string& resource);
 bool resource_logic_is_studylight (const std::string& resource);
+bool resource_logic_is_youversion (const std::string& resource);
 bool resource_logic_is_comparative (const std::string & resource);
 bool resource_logic_is_translated (const std::string & resource);
 

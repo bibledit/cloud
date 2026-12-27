@@ -25,6 +25,9 @@
 #include <sstream>
 #include <stddef.h>
 #include <thread>
+#include <charconv>
+#include <optional>
+#include <string_view>
 #include <access/bible.h>
 #include <client/logic.h>
 #include <database/bibles.h>
@@ -144,7 +147,7 @@ std::vector<std::string> resource_logic_get_names(Webserver_Request& webserver_r
 
 
 std::string resource_logic_get_html(Webserver_Request& webserver_request,
-                                    std::string resource, int book, int chapter, int verse,
+                                    const std::string& resource, int book, int chapter, int verse,
                                     bool add_verse_numbers)
 {
     // Determine the type of the resource.
@@ -155,6 +158,7 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
     bool is_sword = resource_logic_is_sword(resource);
     bool is_bible_gateway = resource_logic_is_biblegateway(resource);
     bool is_study_light = resource_logic_is_studylight(resource);
+    bool is_you_version = resource_logic_is_youversion(resource); // Todo  use this.
     bool is_comparative = resource_logic_is_comparative(resource);
     bool is_translated = resource_logic_is_translated(resource);
 
@@ -175,7 +179,7 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
 
     // Handle a translated resource.
     // This type of resource is special.
-    // It consists of any of the other types of resources, as the base resource.
+    // It consists of the other types of resources, as the base resource.
     // It gets that data, and then has that translated.
     if (is_translated)
     {
@@ -196,7 +200,7 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
 
     // Determine the versification system of the current resource.
     std::string resource_versification;
-    if (is_bible || is_usfm)
+    if (is_bible or is_usfm)
     {
         resource_versification = database::config::bible::get_versification_system(bible);
     }
@@ -221,6 +225,10 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
     {
         resource_versification = filter::string::english();
     }
+    else if (is_you_version)
+    {
+        resource_versification = filter::string::english();
+    }
     else
     {
     }
@@ -235,12 +243,12 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
     }
     else
     {
-        passages.push_back(Passage("", book, chapter, std::to_string(verse)));
+        passages.emplace_back("", book, chapter, std::to_string(verse));
     }
 
     // If there's been a mapping, the resource should include the verse number for clarity.
     if (passages.size() != 1) add_verse_numbers = true;
-    for (auto passage : passages)
+    for (const auto& passage : passages)
     {
         if (verse != filter::string::convert_to_int(passage.verse()))
         {
@@ -285,7 +293,7 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
 
     std::string html{};
 
-    for (auto passage : passages)
+    for (const auto& passage : passages)
     {
         std::string possible_included_passage;
         if (add_verse_numbers) possible_included_passage = passage.verse() + " ";
@@ -303,32 +311,33 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
 // This is the most basic version that fetches the text of a $resource.
 // It works on server and on client.
 // It uses the cache.
-std::string resource_logic_get_verse(Webserver_Request& webserver_request, std::string resource, int book, int chapter,
-                                     int verse)
+std::string resource_logic_get_verse(Webserver_Request& webserver_request, const std::string& resource,
+                                     int book, int chapter, int verse)
 {
     std::string data{};
 
     // Determine the type of the current resource.
-    bool isBible = resource_logic_is_bible(resource);
-    std::vector<std::string> local_usfms{database::usfm_resources::get_resources()};
-    bool isLocalUsfm = filter::string::in_array(resource, local_usfms);
+    bool is_bible = resource_logic_is_bible(resource);
+    std::vector local_usfms{database::usfm_resources::get_resources()};
+    bool is_local_usfm = filter::string::in_array(resource, local_usfms);
     std::vector<std::string> remote_usfms{};
 #if !HAVE_CLOUD
     remote_usfms = client_logic_usfm_resources_get();
 #endif
-    bool isRemoteUsfm = filter::string::in_array(resource, remote_usfms);
-    bool isExternal = resource_logic_is_external(resource);
-    bool isLexicon = resource_logic_is_lexicon(resource);
-    bool isSword = resource_logic_is_sword(resource);
-    bool isBibleGateway = resource_logic_is_biblegateway(resource);
-    bool isStudyLight = resource_logic_is_studylight(resource);
+    bool is_remote_usfm = filter::string::in_array(resource, remote_usfms);
+    bool is_external = resource_logic_is_external(resource);
+    bool is_lexicon = resource_logic_is_lexicon(resource);
+    bool is_sword = resource_logic_is_sword(resource);
+    bool is_bible_gateway = resource_logic_is_biblegateway(resource);
+    bool is_study_light = resource_logic_is_studylight(resource);
+    bool is_you_version = resource_logic_is_youversion(resource); // Todo use it.
 
-    if (isBible || isLocalUsfm)
+    if (is_bible or is_local_usfm)
     {
         std::string chapter_usfm{};
-        if (isBible)
+        if (is_bible)
             chapter_usfm = database::bibles::get_chapter(resource, book, chapter);
-        if (isLocalUsfm) chapter_usfm = database::usfm_resources::get_usfm(resource, book, chapter);
+        if (is_local_usfm) chapter_usfm = database::usfm_resources::get_usfm(resource, book, chapter);
         std::string verse_usfm = filter::usfm::get_verse_text(chapter_usfm, verse);
         std::string stylesheet = stylesv2::standard_sheet();
         Filter_Text filter_text = Filter_Text(resource);
@@ -337,11 +346,11 @@ std::string resource_logic_get_verse(Webserver_Request& webserver_request, std::
         filter_text.run(stylesheet);
         data = filter_text.html_text_standard->get_inner_html();
     }
-    else if (isRemoteUsfm)
+    else if (is_remote_usfm)
     {
         data = resource_logic_client_fetch_cache_from_cloud(resource, book, chapter, verse);
     }
-    else if (isExternal)
+    else if (is_external)
     {
 #if !HAVE_CLOUD
         // A client fetches it from the cache or from the Cloud.
@@ -351,23 +360,27 @@ std::string resource_logic_get_verse(Webserver_Request& webserver_request, std::
         data.append(resource_external_cloud_fetch_cache_extract(resource, book, chapter, verse));
 #endif
     }
-    else if (isLexicon)
+    else if (is_lexicon)
     {
         data = lexicon_logic_get_html(webserver_request, resource, book, chapter, verse);
     }
-    else if (isSword)
+    else if (is_sword)
     {
         const std::string sword_module = sword_logic_get_remote_module(resource);
         const std::string sword_source = sword_logic_get_source(resource);
         data = sword_logic_get_text(sword_source, sword_module, book, chapter, verse);
     }
-    else if (isBibleGateway)
+    else if (is_bible_gateway)
     {
         data = resource_logic_bible_gateway_get(resource, book, chapter, verse);
     }
-    else if (isStudyLight)
+    else if (is_study_light)
     {
         data = resource_logic_study_light_get(resource, book, chapter, verse);
+    }
+    else if (is_you_version)
+    {
+        data = resource_logic_you_version_get(resource, book, chapter, verse);
     }
     else
     {
@@ -514,7 +527,7 @@ std::string resource_logic_cloud_get_translation(Webserver_Request& webserver_re
 
 // This runs on the server.
 // It gets the html or text contents for a $resource for serving it to a client.
-std::string resource_logic_get_contents_for_client(std::string resource, int book, int chapter, int verse)
+std::string resource_logic_get_contents_for_client(const std::string& resource, int book, int chapter, int verse)
 {
     // Determine the type of the current resource.
     bool is_external = resource_logic_is_external(resource);
@@ -522,6 +535,7 @@ std::string resource_logic_get_contents_for_client(std::string resource, int boo
     bool is_sword = resource_logic_is_sword(resource);
     bool is_bible_gateway = resource_logic_is_biblegateway(resource);
     bool is_study_light = resource_logic_is_studylight(resource);
+    bool is_you_version = resource_logic_is_youversion(resource); // Todo use this.
     bool is_comparative = resource_logic_is_comparative(resource);
     bool is_translated = resource_logic_is_translated(resource);
 
@@ -761,27 +775,23 @@ std::string resource_logic_get_divider(std::string resource)
 
 // In Cloud mode, this function wraps around http GET.
 // It fetches existing content from the cache, and caches new content.
-std::string resource_logic_web_or_cache_get(std::string url, std::string& error)
+std::string resource_logic_web_or_cache_get(const std::string& url, std::string& error,
+                                            const std::vector<std::pair<std::string, std::string>>& headers)
 {
 #if HAVE_CLOUD
     // On the Cloud, check if the URL is in the cache.
     if (database::cache::file::exists(url))
-    {
         return database::cache::file::get(url);
-    }
 #endif
 
     // Fetch the URL from the network.
     error.clear();
-    std::string html = filter_url_http_get(url, error, false);
+    std::string html = filter_url_http_get(url, error, false, headers);
 
 #if HAVE_CLOUD
     // In the Cloud, cache the response based on certain criteria.
-    const bool cache = database::cache::can_cache(error, html);
-    if (cache)
-    {
+    if (database::cache::can_cache(error, html))
         database::cache::file::put(url, html);
-    }
 #endif
 
     // Done.
@@ -1646,7 +1656,7 @@ std::string resource_logic_easy_english_bible_get(int book, int chapter, int ver
 
         // It appears that the html from this website is not well-formed.
         // It cannot be loaded as an XML document without errors and missing text.
-        // Therefore the html is tidied first.
+        // Therefore, the html is tidied first.
         html = filter::string::fix_invalid_html_gumbo(html);
 
         // The html from this website requires further cleaning.
@@ -2056,99 +2066,144 @@ std::string resource_logic_you_version_module_list_refresh()
 }
 
 
-// Get the list of StudyLight resources.
+// Get the cached list of YouVersion resources.
 std::vector<std::string> resource_logic_you_version_module_list_get()
 {
-    std::string path = resource_logic_study_light_module_list_path();
-    std::string contents = filter_url_file_get_contents(path);
+    const std::string path = resource_logic_you_version_module_list_path();
+    const std::string contents = filter_url_file_get_contents(path);
     return filter::string::explode(contents, '\n');
 }
+
+
+
+// Yodo integrate.
+
+
+
 
 
 // Get the slightly formatted of a passage of a YouVersion resource. Todo write it.
 std::string resource_logic_you_version_get(std::string resource, int book, int chapter, int verse)
 {
-    std::string result{};
-
-#if HAVE_CLOUD
-    // Transform the full name to the abbreviation for the website, e.g.:
-    // "Adam Clarke Commentary (acc)" becomes "acc".
-    size_t pos = resource.find_last_of('(');
-    if (pos == std::string::npos) return std::string();
-    resource.erase(0, pos + 1);
-    pos = resource.find(')');
-    if (pos == std::string::npos) return std::string();
-    resource.erase(pos);
-
-    // The resource abbreviation might look like this:
-    // studylight-eng/bnb
-    // Also remove that "studylight-" bit.
-    resource.erase(0, 11);
-
-    // Example URL: https://www.studylight.org/commentaries/eng/acc/revelation-1.html
-    std::string url{};
-    url.append("https://www.studylight.org/commentaries/");
-    url.append(resource + "/");
-    url.append(resource_external_convert_book_studylight(book));
-    url.append("-" + std::to_string(chapter) + ".html");
-
-    // Get the html from the server.
-    std::string error{};
-    std::string html = resource_logic_web_or_cache_get(url, error);
-
-    // It appears that the html from this website is not well-formed.
-    // It cannot be loaded as an XML document without errors and missing text.
-    // Therefore, the html is tidied first.
-    //  html = filter::string::fix_invalid_html_gumbo (html);
-    html = filter::string::fix_invalid_html_tidy(html);
-
-    // Where to start (updated over time).
-    //  std::string start_key = R"(<div class="ptb10">)";
-    //  start_key = R"(<h3 class="commentaries-entry-number">)";
-    //  start_key = R"(<body )";
-    //  const std::vector <int> class_lightgrey_book {
-    //    23, // Isaiah
-    //    27, // Daniel
-    //    52, // 1 Thessalonians
-    //    53, // 2 Thessalonians
-    //    54, // 1 Timothy
-    //    58, // Hebrews
-    //  };
-    //  if (filter::string::in_array(book, class_lightgrey_book)) {
-    //    start_key = R"(<div class="tl-lightgrey ptb10">)";
-    //  }
-    //  pos = html.find(start_key);
-    //  if (pos != std::string::npos) html.erase (0, pos);
-
-    // Parse the html into a DOM.
-    std::string verse_s{std::to_string(verse)};
-    pugi::xml_document document{};
-    pugi::xml_parse_result parse_result = document.load_string(html.c_str());
-    pugixml_utils_error_logger(&parse_result, html);
-
-    // Example verse indicator within the XML:
-    // <a name="verses-2-10"></a>
-    // <a name="verse-2"></a>
-    std::string selector1 = "//a[contains(@name,'verses-" + std::to_string(verse) + "-')]";
-    std::string selector2 = "//a[@name='verse-" + std::to_string(verse) + "']";
-    std::string selector = selector1 + "|" + selector2;
-    pugi::xpath_node_set nodeset = document.select_nodes(selector.c_str());
-    nodeset.sort();
-    for (pugi::xpath_node xpathnode : nodeset)
+    try
     {
-        pugi::xml_node h3_node = xpathnode.node().parent();
-        pugi::xml_node div_node = h3_node.parent();
-        std::stringstream ss{};
-        div_node.print(ss, "", pugi::format_raw);
-        result.append(ss.str());
-    }
+#if HAVE_CLOUD
+        // Transform the full name to the identifier for the REST API, e.g.:
+        // "The Word of God (youversion-2230)" becomes 2230.
+        int you_version_id{};
+        {
+            constexpr std::string_view prefix{"(youversion-"};
+            const auto pos = resource.find(prefix);
+            if (pos == std::string::npos)
+                throw std::runtime_error("Cannot find the YouVersion prefix in the Resource name");;
+            const char* first = resource.data() + pos + prefix.size();
+            const char* last = resource.data() + resource.size();
+            const auto [ptr, ec] = std::from_chars(first, last, you_version_id);
+            // There must be a number, directly followed by the closing parenthesis.
+            if (ec != std::errc{} or ptr == last or *ptr != ')')
+                throw std::runtime_error("Cannot fetch the YouVersion ID from the Resource name");
+        }
+
+        if (database::config::general::get_you_version_api_key().empty())
+            throw std::runtime_error("No YouVersion API key found");
+
+        // Get text of one chapter like this.
+        // curl -sS -H "X-YVP-App-Key: your-key" "https://api.youversion.com/v1/bibles/2230/passages/JHN.3?format=html"
+        const auto url = [&]() -> std::string
+        {
+            std::ostringstream oss;
+            oss << you_version_api_address;
+            oss << "/" << you_version_id;
+            oss << "/passages";
+            oss << "/" << database::books::get_usfm_from_id(static_cast<book_id>(book)) << "." << chapter;
+            oss << "?format=html";
+            return std::move(oss).str();
+        };
+        const std::vector<std::pair<std::string, std::string>> headers{
+            {you_version_app_key_header, database::config::general::get_you_version_api_key()},
+        };
+
+        // Get the html from the server.
+        std::string error{};
+        std::string json = resource_logic_web_or_cache_get(url(), error, headers);
+
+        // The JSON holds the response body from the endpoint.
+        // Will throw on invalid input or if "content" is missing or not a string.
+        const nlohmann::json json_document = nlohmann::json::parse(json);
+        const std::string html = json_document.at("content").get<std::string>();
+
+        // Parse the HTML to get one verse from it.
+        pugi::xml_document document;
+        // Keep whitespace between elements, and allow more than one top-level element.
+        const unsigned int options = pugi::parse_default | pugi::parse_ws_pcdata | pugi::parse_fragment;
+        if (!document.load_buffer(html.data(), html.size(), options, pugi::encoding_utf8))
+            return {};
+
+        struct Collector
+        {
+            int verse;
+            std::string text{};
+            bool in_verse = false;
+
+            static bool has_class(const pugi::xml_node& node, const std::string& name)
+            {
+                const std::string classes = std::string(" ") + node.attribute("class").value() + " ";
+                return classes.find(" " + name + " ") != std::string::npos;
+            }
+
+            // Visit the document in reading order.
+            void visit(const pugi::xml_node& node)
+            {
+                if (node.type() == pugi::node_pcdata or node.type() == pugi::node_cdata)
+                {
+                    if (in_verse) text += node.value();
+                    return;
+                }
+
+                // A verse marker starts a new verse, which runs until the next marker.
+                if (has_class(node, "yv-v"))
+                {
+                    const char* number = node.attribute("v").value();
+                    if (*number)
+                    {
+                        const int first = std::atoi(number);
+                        const char* dash = std::strchr(number, '-');
+                        const int last = dash ? std::atoi(dash + 1) : first;
+                        in_verse = first <= verse && verse <= last;
+                    }
+                }
+
+                // Skip verse labels, footnotes and headings.
+                if (has_class(node, "yv-vlbl") or has_class(node, "yv-n") or has_class(node, "yv-h"))
+                    return;
+
+                // Keep words apart across paragraphs and poetry lines.
+                const std::string_view name = node.name();
+                const bool block = name == "div" or name == "p" or name == "br";
+
+                if (block and in_verse)
+                    text += ' ';
+                for (const pugi::xml_node& child : node.children())
+                    visit(child);
+                if (block and in_verse)
+                    text += ' ';
+            }
+        };
+
+        Collector collector{verse};
+        collector.visit(document);
+        return collector.text;
 #endif
 
 #if !HAVE_CLOUD
-    result = resource_logic_client_fetch_cache_from_cloud(resource, book, chapter, verse);
+        return resource_logic_client_fetch_cache_from_cloud(resource, book, chapter, verse);
 #endif
-
-    return result;
+    }
+    catch (const std::exception& exception)
+    {
+        database::logs::log("Error getting a verse from YouVersion", exception.what());
+    }
+    return {};
 }
 
 
@@ -2216,6 +2271,13 @@ bool resource_logic_is_biblegateway(const std::string& resource)
 bool resource_logic_is_studylight(const std::string& resource)
 {
     const std::vector<std::string> names = resource_logic_study_light_module_list_get();
+    return filter::string::in_array(resource, names);
+}
+
+
+bool resource_logic_is_youversion(const std::string& resource)
+{
+    const std::vector<std::string> names = resource_logic_you_version_module_list_get();
     return filter::string::in_array(resource, names);
 }
 

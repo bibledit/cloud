@@ -768,7 +768,7 @@ std::string filter_url_http_get(const std::string& url, std::string& error, [[ma
         curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, filter_url_curl_write_function);
         curl_easy_setopt(curl, CURLOPT_WRITEDATA, &response);
         curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
-        //curl_easy_setopt (curl, CURLOPT_VERBOSE, 1L);
+        // curl_easy_setopt (curl, CURLOPT_VERBOSE, 1L);
         // Because a Bibledit client should work even over very bad networks,
         // pass some timeout options to curl so it properly deals with such networks.
         filter_url_curl_set_timeout(curl);

@@ -817,4 +817,16 @@ TEST(scraper, you_version_index)
 }
 
 
+TEST(scraper, you_version_get)
+{
+    set_you_version_api_key();
+    constexpr auto resource {"Ndebele Contemporary Bible 2022 (youversion-1626)"};
+    constexpr int book = 42;
+    constexpr int chapter = 2;
+    constexpr int verse = 10;
+    const std::string html = resource_logic_you_version_get (resource, book, chapter, verse);
+    EXPECT_EQ(html, R"(Kodwa ingilosi yathi kubo, “Lingesabi. Ngizolitshela izindaba ezinhle ezizaletha intokozo enkulu ebantwini bonke. )");
+}
+
+
 #endif

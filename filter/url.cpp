@@ -755,7 +755,7 @@ std::string filter_url_build_http_query(std::string url,
 // Sends a http GET request to the $url.
 // It returns the response from the server.
 // It writes any error to $error.
-std::string filter_url_http_get(const std::string& url, std::string& error, [[maybe_unused]] bool check_certificate, const std::vector<std::pair<std::string, std::string>>& headers)
+std::string filter_url_http_get(const std::string& url, std::string& error, [[maybe_unused]] bool check_certificate, [[maybe_unused]] const std::vector<std::pair<std::string, std::string>>& headers)
 {
     std::string response;
 #if !HAVE_CLOUD

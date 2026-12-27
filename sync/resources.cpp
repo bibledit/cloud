@@ -18,6 +18,7 @@
 
 
 #include <chrono>
+#include <iostream>
 #include <map>
 #include <thread>
 #include <vector>
@@ -30,7 +31,7 @@
 #include <tasks/enums.h>
 #include <tasks/logic.h>
 #include <webserver/request.h>
-#include "filter/string.hpp"
+#include <filter/string.hpp>
 
 
 std::string sync_resources_url()
@@ -48,7 +49,7 @@ std::string sync_resources(Webserver_Request& webserver_request)
     {
         // When the Cloud enforces https, inform the client to upgrade.
         webserver_request.response_code = 426;
-        return std::string();
+        return {};
     }
 
     // If the client's IP address very recently made a prioritized server call,
@@ -126,5 +127,5 @@ std::string sync_resources(Webserver_Request& webserver_request)
     // Bad request. Delay flood of bad requests.
     std::this_thread::sleep_for(std::chrono::seconds(1));
     webserver_request.response_code = 400;
-    return std::string();
+    return {};
 }

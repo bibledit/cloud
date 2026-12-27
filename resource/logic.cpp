@@ -158,7 +158,7 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
     bool is_sword = resource_logic_is_sword(resource);
     bool is_bible_gateway = resource_logic_is_biblegateway(resource);
     bool is_study_light = resource_logic_is_studylight(resource);
-    bool is_you_version = resource_logic_is_youversion(resource); // Todo  use this.
+    bool is_you_version = resource_logic_is_youversion(resource);
     bool is_comparative = resource_logic_is_comparative(resource);
     bool is_translated = resource_logic_is_translated(resource);
 
@@ -330,7 +330,7 @@ std::string resource_logic_get_verse(Webserver_Request& webserver_request, const
     bool is_sword = resource_logic_is_sword(resource);
     bool is_bible_gateway = resource_logic_is_biblegateway(resource);
     bool is_study_light = resource_logic_is_studylight(resource);
-    bool is_you_version = resource_logic_is_youversion(resource); // Todo use it.
+    bool is_you_version = resource_logic_is_youversion(resource);
 
     if (is_bible or is_local_usfm)
     {
@@ -535,7 +535,7 @@ std::string resource_logic_get_contents_for_client(const std::string& resource, 
     bool is_sword = resource_logic_is_sword(resource);
     bool is_bible_gateway = resource_logic_is_biblegateway(resource);
     bool is_study_light = resource_logic_is_studylight(resource);
-    bool is_you_version = resource_logic_is_youversion(resource); // Todo use this.
+    bool is_you_version = resource_logic_is_youversion(resource);
     bool is_comparative = resource_logic_is_comparative(resource);
     bool is_translated = resource_logic_is_translated(resource);
 
@@ -576,6 +576,12 @@ std::string resource_logic_get_contents_for_client(const std::string& resource, 
     {
         // The server fetches it from the web.
         return resource_logic_study_light_get(resource, book, chapter, verse);
+    }
+
+    if (is_you_version)
+    {
+        // The server fetches it from the web.
+        return resource_logic_you_version_get(resource, book, chapter, verse);
     }
 
     if (is_comparative)
@@ -2001,7 +2007,7 @@ void resource_logic_easy_english_bible_handle_verse_marker(const std::string& pa
 // The path to the list of YouVersion resources.
 // It is stored in the client files area.
 // Clients will download it from there.
-std::string resource_logic_you_version_module_list_path() // Todo make it work on clients.
+std::string resource_logic_you_version_module_list_path()
 {
     return filter_url_create_root_path({database_logic_databases(), "client", "you_version_modules.txt"});
 }
@@ -2082,7 +2088,7 @@ std::vector<std::string> resource_logic_you_version_module_list_get()
 
 
 
-// Get the slightly formatted of a passage of a YouVersion resource. Todo write it.
+// Get the slightly formatted of a passage of a YouVersion resource.
 std::string resource_logic_you_version_get(std::string resource, int book, int chapter, int verse)
 {
     try

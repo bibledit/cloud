@@ -2001,14 +2001,14 @@ constexpr auto you_version_api_address {"https://api.youversion.com/v1/bibles"};
 constexpr auto you_version_app_key_header {"X-YVP-App-Key"};
 
 // Refreshes the list of resources available from YouVersion.
-std::string resource_logic_you_version_module_list_refresh() // Todo write it.
+std::string resource_logic_you_version_module_list_refresh()
 {
     try
     {
         database::logs::log("Refresh YouVersion resources");
         const auto url = []() -> std::string
         {
-            std::vector<std::pair<std::string, std::string>> query{
+            const std::vector<std::pair<std::string, std::string>> query{
                 {"language_ranges[]", "*"},
                 {"fields[]", "id"},
                 {"fields[]", "title"},
@@ -2016,6 +2016,8 @@ std::string resource_logic_you_version_module_list_refresh() // Todo write it.
             };
             return filter_url_build_http_query(you_version_api_address, query);
         };
+        if (database::config::general::get_you_version_api_key().empty())
+            throw std::runtime_error("No YouVersion API key found");
         const std::vector<std::pair<std::string, std::string>> headers{
             {you_version_app_key_header, database::config::general::get_you_version_api_key()},
         };
@@ -2055,7 +2057,7 @@ std::string resource_logic_you_version_module_list_refresh() // Todo write it.
 
 
 // Get the list of StudyLight resources.
-std::vector<std::string> resource_logic_you_version_module_list_get() // Todo write it.
+std::vector<std::string> resource_logic_you_version_module_list_get()
 {
     std::string path = resource_logic_study_light_module_list_path();
     std::string contents = filter_url_file_get_contents(path);

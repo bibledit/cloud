@@ -802,14 +802,14 @@ TEST(scraper, bible_server)
 }
 
 
-void set_you_version_api_key()
+static void set_you_version_api_key()
 {
     // A YouVersion API key can be obtained from https://platform.youversion.com for free.
     database::config::general::set_you_version_api_key("OVroUT8zWLWpxVW6OLYNwxZnG7HJb4AN25VouYtvlrAsA99P");
 }
 
 
-TEST(scraper, you_version_index) // Todo
+TEST(scraper, you_version_index)
 {
     set_you_version_api_key();
     const std::string error = resource_logic_you_version_module_list_refresh();

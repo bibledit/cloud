@@ -82,7 +82,6 @@ std::string resource_youversion(Webserver_Request& webserver_request)
         view.set_variable("error", error);
     }
 
-    // Todo fix.
     std::string path = resource_logic_you_version_module_list_path();
     std::string moduleblock = filter_url_file_get_contents(path);
     std::vector<std::string> lines = filter::string::explode(moduleblock, '\n');

@@ -429,6 +429,7 @@ static void tasks_logic_run_one(database::tasks::Task task)
         {
             resource_logic_bible_gateway_module_list_refresh();
             resource_logic_study_light_module_list_refresh();
+            resource_logic_you_version_module_list_refresh();
             break;
         }
     case enums::task::produce_bibles_transferfile:

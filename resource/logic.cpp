@@ -2073,10 +2073,10 @@ std::string resource_logic_you_version_get(std::string resource, int book, int c
 #if HAVE_CLOUD
     // Transform the full name to the abbreviation for the website, e.g.:
     // "Adam Clarke Commentary (acc)" becomes "acc".
-    size_t pos = resource.find_last_of("(");
+    size_t pos = resource.find_last_of('(');
     if (pos == std::string::npos) return std::string();
     resource.erase(0, pos + 1);
-    pos = resource.find(")");
+    pos = resource.find(')');
     if (pos == std::string::npos) return std::string();
     resource.erase(pos);
 
@@ -2098,7 +2098,7 @@ std::string resource_logic_you_version_get(std::string resource, int book, int c
 
     // It appears that the html from this website is not well-formed.
     // It cannot be loaded as an XML document without errors and missing text.
-    // Therefore the html is tidied first.
+    // Therefore, the html is tidied first.
     //  html = filter::string::fix_invalid_html_gumbo (html);
     html = filter::string::fix_invalid_html_tidy(html);
 
@@ -2152,48 +2152,48 @@ std::string resource_logic_you_version_get(std::string resource, int book, int c
 }
 
 
-bool resource_logic_is_bible(std::string resource)
+bool resource_logic_is_bible(const std::string& resource)
 {
-    std::vector<std::string> names = database::bibles::get_bibles();
+    const std::vector<std::string> names = database::bibles::get_bibles();
     return filter::string::in_array(resource, names);
 }
 
 
-bool resource_logic_is_usfm(std::string resource)
+bool resource_logic_is_usfm(const std::string& resource)
 {
-    std::vector<std::string> names{};
+    const std::vector<std::string> names
 #if !HAVE_CLOUD
-    names = client_logic_usfm_resources_get();
+    = client_logic_usfm_resources_get();
 #else
-    names = database::usfm_resources::get_resources();
+    = database::usfm_resources::get_resources();
 #endif
     return filter::string::in_array(resource, names);
 }
 
 
-bool resource_logic_is_external(std::string resource)
+bool resource_logic_is_external(const std::string& resource)
 {
-    std::vector<std::string> names = resource_external_names();
+    const std::vector<std::string> names = resource_external_names();
     return filter::string::in_array(resource, names);
 }
 
 
-bool resource_logic_is_lexicon(std::string resource)
+bool resource_logic_is_lexicon(const std::string& resource)
 {
-    std::vector<std::string> names = lexicon_logic_resource_names();
+    const std::vector<std::string> names = lexicon_logic_resource_names();
     return filter::string::in_array(resource, names);
 }
 
 
-bool resource_logic_is_sword(std::string resource)
+bool resource_logic_is_sword(const std::string& resource)
 {
-    std::string module = sword_logic_get_remote_module(resource);
-    std::string source = sword_logic_get_source(resource);
-    return (!source.empty() && !module.empty());
+    const std::string module = sword_logic_get_remote_module(resource);
+    const std::string source = sword_logic_get_source(resource);
+    return (not source.empty() and not module.empty());
 }
 
 
-bool resource_logic_is_divider(std::string resource)
+bool resource_logic_is_divider(const std::string& resource)
 {
     if (resource == resource_logic_yellow_divider()) return true;
     if (resource == resource_logic_green_divider()) return true;
@@ -2206,14 +2206,14 @@ bool resource_logic_is_divider(std::string resource)
 }
 
 
-bool resource_logic_is_biblegateway(std::string resource)
+bool resource_logic_is_biblegateway(const std::string& resource)
 {
     const std::vector<std::string> names = resource_logic_bible_gateway_module_list_get();
     return filter::string::in_array(resource, names);
 }
 
 
-bool resource_logic_is_studylight(std::string resource)
+bool resource_logic_is_studylight(const std::string& resource)
 {
     const std::vector<std::string> names = resource_logic_study_light_module_list_get();
     return filter::string::in_array(resource, names);

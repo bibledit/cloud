@@ -910,17 +910,21 @@ if (HAVE_CLOUD)
 	endif ()
     set(HAVE_SWORD ON)
 	pkg_check_modules(SWORD REQUIRED IMPORTED_TARGET sword)
-    find_package(ZLIB REQUIRED)
-    find_package(BZip2 REQUIRED)
-    find_package(LibLZMA REQUIRED)
-    # On Apple Silicon weird enough the SWORD library is built static not dynamic.
-    # This requires to link the SWORD dependencies manually.
     target_link_libraries(bibledit PRIVATE
-            ZLIB::ZLIB
-            BZip2::BZip2
-            LibLZMA::LibLZMA
             PkgConfig::SWORD
     )
+    # On Apple Silicon weird enough the SWORD library is built static not dynamic.
+    # This requires to link the SWORD dependencies manually.
+    if (APPLE)
+        find_package(ZLIB REQUIRED)
+        find_package(BZip2 REQUIRED)
+        find_package(LibLZMA REQUIRED)
+        target_link_libraries(bibledit PRIVATE
+                ZLIB::ZLIB
+                BZip2::BZip2
+                LibLZMA::LibLZMA
+        )
+    endif ()
 endif ()
 
 if (BUILD_UNITTESTS)

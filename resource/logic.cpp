@@ -838,25 +838,27 @@ void resource_logic_create_cache()
     // This is undesired.
     // Here's some logic to ensure there's only one book at a time being cached.
     static bool resource_logic_create_cache_running = false;
-    if (resource_logic_create_cache_running) return;
+    if (resource_logic_create_cache_running)
+        return;
     resource_logic_create_cache_running = true;
 
     // Get the signatures of the resources to cache.
     std::vector<std::string> signatures = database::config::general::get_resources_to_cache();
     // If there's nothing to cache, bail out.
-    if (signatures.empty()) return;
+    if (signatures.empty())
+        return;
 
     // A signature is the resource title, then a space, and then the book number.
     // Remove this signature and store the remainder back into the configuration.
     std::string signature = signatures[0];
     signatures.erase(signatures.begin());
     database::config::general::set_resources_to_cache(signatures);
-    size_t pos = signature.find_last_of(" ");
+    const size_t pos = signature.find_last_of(' ');
     std::string resource = signature.substr(0, pos);
-    int book = filter::string::convert_to_int(signature.substr(pos++));
+    int book = filter::string::convert_to_int(signature.substr(pos + 1));
     std::string bookname = database::books::get_english_from_id(static_cast<book_id>(book));
 
-    // In case of a  SWORD module, ensure it has been extracted.
+    // In case of a SWORD module, ensure it has been extracted.
     {
         const std::string sword_source = sword_logic_get_source(resource);
         const std::string sword_module = sword_logic_get_remote_module(resource);

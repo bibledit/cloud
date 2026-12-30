@@ -110,6 +110,7 @@ std::string sync_resources(Webserver_Request& webserver_request)
                 {
                     tasks::tasks_logic_queue(tasks::enums::task::cache_resources);
                 }
+                // The database is not ready yet.
                 return "0";
             }
 

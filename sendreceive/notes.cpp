@@ -54,13 +54,13 @@ std::string sendreceive_notes_text ()
 
 std::string sendreceive_notes_sendreceive_text ()
 {
-  return sendreceive_notes_text () + translate ("Send/receive");
+  return sendreceive_notes_text() + translate ("Send/receive");
 }
 
 
 std::string sendreceive_notes_up_to_date_text ()
 {
-  return sendreceive_notes_text () + translate ("Up to date");
+  return sendreceive_notes_text() + translate ("Up to date");
 }
 
 

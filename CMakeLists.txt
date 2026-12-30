@@ -908,9 +908,19 @@ if (HAVE_CLOUD)
 		# The SWORD library to be installed on macOS manually so add the search path.
 		list(APPEND CMAKE_PREFIX_PATH /usr/local)
 	endif ()
+    set(HAVE_SWORD ON)
 	pkg_check_modules(SWORD REQUIRED IMPORTED_TARGET sword)
-	set(HAVE_SWORD ON)
-	target_link_libraries(bibledit PRIVATE PkgConfig::SWORD)
+    find_package(ZLIB REQUIRED)
+    find_package(BZip2 REQUIRED)
+    find_package(LibLZMA REQUIRED)
+    # On Apple Silicon weird enough the SWORD library is built static not dynamic.
+    # This requires to link the SWORD dependencies manually.
+    target_link_libraries(bibledit PRIVATE
+            ZLIB::ZLIB
+            BZip2::BZip2
+            LibLZMA::LibLZMA
+            PkgConfig::SWORD
+    )
 endif ()
 
 if (BUILD_UNITTESTS)

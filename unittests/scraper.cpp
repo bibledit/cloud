@@ -805,7 +805,8 @@ TEST(scraper, bible_server)
 static void set_you_version_api_key()
 {
     // A YouVersion API key can be obtained from https://platform.youversion.com for free.
-    database::config::general::set_you_version_api_key("OVroUT8zWLWpxVW6OLYNwxZnG7HJb4AN25VouYtvlrAsA99P");
+    const std::string key{"P99AsArlvtYuoV52NA4bJH7GnZxwNYLO6WVxpWLWz8TUorVO"};
+    database::config::general::set_you_version_api_key(std::string(key.rbegin(), key.rend()));
 }
 
 

@@ -1113,28 +1113,37 @@ static std::string resource_external_get_blue_letter_bible(int book, int chapter
 {
     const std::string bookname = resource_external_convert_book_blueletterbible(book);
 
-    std::string output;
+    pugi::xml_document document;
 
-    std::string url = "https://www.blueletterbible.org/Bible.cfm?b=" + filter_url_url_encode(bookname) + "&c=$" +
-        std::to_string(chapter) + "&t=KJV&ss=1";
+    // Open the Blue Letter Bible in a separate reusable window.
+    // The target has a fixed name.
+    // Later clicks reuse that window or tab rather than opening a new one each time.
+    auto append_link = [&](const std::string& url, const char* label) {
+        pugi::xml_node a = document.append_child("a");
+        a.append_attribute("class").set_value("external");
+        a.append_attribute("href").set_value(url.c_str());
+        a.append_attribute("target").set_value("blueletterbible");
+        a.text().set(label);
+    };
 
-    output += "<a href=\"" + url + "\">KJV</a>";
+    auto append_separator = [&] {
+        document.append_child(pugi::node_pcdata).set_value(" | ");
+    };
 
-    output += " | ";
+    const std::string base_url = "https://www.blueletterbible.org/Bible.cfm?b=" +
+        filter_url_url_encode(bookname) + "&c=";
+    const std::string chapter_string = std::to_string(chapter);
 
-    url = "https://www.blueletterbible.org/Bible.cfm?b=" + filter_url_url_encode(bookname) + "&c=" +
-        std::to_string(chapter) + "&t=WLC";
+    append_link(base_url + chapter_string + "&t=KJV&ss=1", "KJV");
+    append_separator();
+    append_link(base_url + chapter_string + "&t=WLC", "WLC");
+    append_separator();
+    append_link(base_url + chapter_string + "&t=mGNT", "mGNT");
 
-    output += "<a href=\"" + url + "\">WLC</a>";
+    std::ostringstream oss;
+    document.print(oss, "", pugi::format_raw | pugi::format_no_declaration);
 
-    output += " | ";
-
-    url = "https://www.blueletterbible.org/Bible.cfm?b=" + filter_url_url_encode(bookname) + "&c=" +
-        std::to_string(chapter) + "&t=mGNT";
-
-    output += "<a href=\"" + url + "\">mGNT</a>";
-
-    return output;
+    return std::move(oss).str();
 }
 
 

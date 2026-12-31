@@ -841,8 +841,9 @@ static void throw_if_backing_youversion_off () {
     // When the backoff time was set to 30 minutes, it would start to cache a large book,
     // e.g. Ezekiel. It would do 38 chapters of Ezekiel, then run into rate limiting again.
     // The same after 30 minutes. The result was that it never would complete Ezekiel.
-    // Next the backoff time was set to 1 hour.
-    if (constexpr int minimum_backoff_time = 60 * 60;
+    // Next the backoff time was set to 1 hour. That made no difference.
+    // Reverted to 30 minutes again.
+    if (constexpr int minimum_backoff_time = 30 * 60;
         filter::date::get_seconds_since_epoch() - most_recent_rate_limit_moment < minimum_backoff_time) {
         throw YouVersionRateLimitBackoffException();
     }
@@ -880,10 +881,13 @@ void resource_logic_create_cache() { // Todo
         database::config::general::set_resources_to_cache(signatures);
         const size_t pos = signature.find_last_of(' ');
         std::string resource = signature.substr(0, pos);
-        if (resource_logic_is_youversion(resource))
-            throw_if_backing_youversion_off();
         int book = filter::string::convert_to_int(signature.substr(pos + 1));
         std::string bookname = database::books::get_english_from_id(static_cast<book_id>(book));
+
+        // The YouVersion API does rate limiting, so do special handling for it.
+        const bool is_you_version {resource_logic_is_youversion(resource)};
+        if (is_you_version)
+            throw_if_backing_youversion_off();
 
         // In case of a SWORD module, ensure it has been extracted.
         {
@@ -895,12 +899,18 @@ void resource_logic_create_cache() { // Todo
         }
 
         // Database layout is per book: Create a database for this book.
-        database::cache::sql::remove(resource, book);
-        database::cache::sql::create(resource, book);
+        // An existing YouVersion database is kept, so its already cached content is not lost.
+        if (not is_you_version or not database::cache::sql::exists(resource, book)) {
+            database::cache::sql::remove(resource, book);
+            database::cache::sql::create(resource, book);
+        }
 
         Database_Versifications database_versifications;
-        std::vector<int> chapters = database_versifications.getMaximumChapters(book);
+        const std::vector<int> chapters = database_versifications.getMaximumChapters(book);
         for (const auto &chapter: chapters) {
+            // The YouVersion REST API does not provide chapter 0, it gives an error, so skip it.
+            if (is_you_version and chapter == 0)
+                continue;
             database::logs::log<roles::consultant>("Caching", resource, " ", bookname, " ", chapter);
 
             // The verse numbers in the chapter.
@@ -908,6 +918,11 @@ void resource_logic_create_cache() { // Todo
 
             // Iterate over the verses.
             for (auto &verse: verses) {
+                // Special handling for YouVersion because of rate limiting.
+                // If the verse is already cached, skip it.
+                if (is_you_version)
+                    if (database::cache::sql::exists(resource, book, chapter, verse))
+                        continue;
                 // Fetch the text for the passage.
                 bool server_is_installing_module = false;
                 bool server_is_updating = false;

@@ -132,7 +132,7 @@ bool exists(const std::string& resource, const int book, const int chapter, cons
         sql.add(";");
         std::vector<std::string> result = sql.query()["count(*)"];
         int count = 0;
-        if (!result.empty())
+        if (not result.empty())
             count = filter::string::convert_to_int(result.at(0));
         return count > 0;
     }

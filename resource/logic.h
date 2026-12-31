@@ -45,10 +45,11 @@ std::string resource_logic_violet_divider ();
 std::string resource_logic_red_divider ();
 std::string resource_logic_orange_divider ();
 std::string resource_logic_rich_divider ();
-std::string resource_logic_get_divider (std::string resource);
-bool resource_logic_parse_rich_divider (std::string input, std::string & title, std::string & link, std::string & foreground, std::string & background);
-std::string resource_logic_assemble_rich_divider (std::string title, std::string link,
-                                                  std::string foreground, std::string background);
+std::string resource_logic_get_divider (const std::string& resource);
+bool resource_logic_parse_rich_divider (const std::string& input, std::string& title, std::string& link,
+                                       std::string& foreground, std::string& background);
+std::string resource_logic_assemble_rich_divider (const std::string &title, const std::string &link,
+                                                  const std::string &foreground, const std::string &background);
 
 std::string resource_logic_web_or_cache_get(const std::string& url, std::string& error,
                                             const std::vector<std::pair<std::string, std::string>>& headers = {});
@@ -59,7 +60,7 @@ std::string resource_logic_selector_caller (Webserver_Request& webserver_request
 std::string resource_logic_default_user_url ();
 
 void resource_logic_create_cache ();
-bool resource_logic_can_cache (std::string resource);
+bool resource_logic_can_cache (const std::string& resource);
 
 std::string resource_logic_bible_gateway_module_list_path ();
 std::string resource_logic_bible_gateway_module_list_refresh ();

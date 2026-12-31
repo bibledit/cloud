@@ -712,7 +712,7 @@ std::string resource_logic_rich_divider()
 }
 
 
-bool resource_logic_parse_rich_divider(std::string input, std::string& title, std::string& link,
+bool resource_logic_parse_rich_divider(const std::string& input, std::string& title, std::string& link,
                                        std::string& foreground, std::string& background)
 {
     title.clear();
@@ -730,15 +730,15 @@ bool resource_logic_parse_rich_divider(std::string input, std::string& title, st
 }
 
 
-std::string resource_logic_assemble_rich_divider(std::string title, std::string link, std::string foreground,
-                                                 std::string background)
+std::string resource_logic_assemble_rich_divider(const std::string &title, const std::string &link, const std::string &foreground,
+                                                 const std::string &background)
 {
     std::vector<std::string> bits = {resource_logic_rich_divider(), title, link, foreground, background};
     return filter::string::implode(bits, "|");
 }
 
 
-std::string resource_logic_get_divider(std::string resource)
+std::string resource_logic_get_divider(const std::string& resource)
 {
     std::string title{};
     std::string link{};
@@ -856,7 +856,8 @@ void resource_logic_create_cache() { // Todo
     // the Cloud would start to cache several books in parallel.
     // This is undesired.
     // Here's some logic to ensure there's only one book at a time being cached.
-    static std::atomic<bool> resource_logic_create_cache_running = false;
+    // It handles this by using an atomic flag to ensure only one cache creation is running at a time.
+    static std::atomic<bool> resource_logic_create_cache_running {false};
     if (resource_logic_create_cache_running.exchange(true))
         return;
     struct FlagGuard {
@@ -956,7 +957,7 @@ void resource_logic_create_cache() { // Todo
 
 
 // Returns true if the resource can be installed locally.
-bool resource_logic_can_cache(std::string resource)
+bool resource_logic_can_cache(const std::string& resource)
 {
     // Bibles are local already, cannot be installed.
     if (resource_logic_is_bible(resource)) return false;
@@ -1183,7 +1184,7 @@ struct bible_gateway_walker : pugi::xml_tree_walker
     std::string text{};
     std::vector<std::string> footnotes{};
 
-    virtual bool for_each(pugi::xml_node& node) override
+    bool for_each(pugi::xml_node& node) override
     {
         // Details of the current node.
         std::string classname = node.attribute("class").value();
@@ -1238,12 +1239,12 @@ std::string resource_logic_bible_gateway_get(std::string resource, int book, int
     std::string result{};
 #if HAVE_CLOUD
     // Convert the resource name to a resource abbreviation for biblegateway.com.
-    size_t pos = resource.find_last_of("(");
+    size_t pos = resource.find_last_of('(');
     if (pos != std::string::npos)
     {
         pos++;
         resource.erase(0, pos);
-        pos = resource.find_last_of(")");
+        pos = resource.find_last_of(')');
         if (pos != std::string::npos)
         {
             resource.erase(pos);
@@ -1269,7 +1270,7 @@ std::string resource_logic_bible_gateway_get(std::string resource, int book, int
                         html.c_str(), pugi::parse_default | pugi::parse_fragment);
                     if (parse_result.offset > 10)
                     {
-                        size_t pos2 = static_cast<size_t>(parse_result.offset - 2);
+                        const auto pos2 = static_cast<size_t>(parse_result.offset - 2);
                         html.erase(pos2);
                     }
                 }
@@ -1277,10 +1278,10 @@ std::string resource_logic_bible_gateway_get(std::string resource, int book, int
                 std::string verse_s = std::to_string(verse);
                 pugi::xml_document document;
                 document.load_string(html.c_str());
-                // There can be cross references in the html.
+                // There can be cross-references in the html.
                 // These result in e.g. "A" or "B" scattered through the final text.
                 // So remove these.
-                // Sample cross reference XML:
+                // Sample cross-reference XML:
                 // <sup class='crossreference' data-cr='#cen-NASB-30388A'  data-link='(&lt;a href=&quot;#cen-NASB-30388A&quot; title=&quot;See cross-reference A&quot;&gt;A&lt;/a&gt;)'>(<a href="#cen-NASB-30388A" title="See cross-reference A">A</a>)</sup>
                 {
                     std::string selector = "//sup[@class='crossreference']";
@@ -1409,10 +1410,10 @@ std::string resource_logic_study_light_get(std::string resource, int book, int c
 #if HAVE_CLOUD
     // Transform the full name to the abbreviation for the website, e.g.:
     // "Adam Clarke Commentary (acc)" becomes "acc".
-    size_t pos = resource.find_last_of("(");
+    size_t pos = resource.find_last_of('(');
     if (pos == std::string::npos) return std::string();
     resource.erase(0, pos + 1);
-    pos = resource.find(")");
+    pos = resource.find(')');
     if (pos == std::string::npos) return std::string();
     resource.erase(pos);
 
@@ -1624,7 +1625,7 @@ struct easy_english_bible_walker : pugi::xml_tree_walker
 {
     std::string text{};
 
-    virtual bool for_each(pugi::xml_node& node) override
+    bool for_each(pugi::xml_node& node) override
     {
         // Handle this node if it's a text node.
         if (node.type() == pugi::node_pcdata)
@@ -1660,7 +1661,7 @@ std::string resource_logic_easy_english_bible_get(int book, int chapter, int ver
     std::vector<std::string> urls{};
     {
         std::vector<std::string> pages = resource_logic_easy_english_bible_pages(book, chapter);
-        for (auto page : pages)
+        for (const auto& page : pages)
         {
             // Example URL: https://www.easyenglish.bible/bible-commentary/matthew-lbw.htm
             std::string url = "https://www.easyenglish.bible/bible-commentary/";
@@ -1673,7 +1674,7 @@ std::string resource_logic_easy_english_bible_get(int book, int chapter, int ver
     }
 
     // Handle the possible URLs.
-    for (auto url : urls)
+    for (const auto& url : urls)
     {
         // Flag for whether the current paragraph contains the desired passage.
         bool near_passage{false};
@@ -1768,7 +1769,7 @@ std::string resource_logic_easy_english_bible_get(int book, int chapter, int ver
                 // Such text is canonical text, and is not part of the commentary.
                 if (at_passage)
                 {
-                    if (paragraph.find("v") == 0) at_passage = false;
+                    if (paragraph.find('v') == 0) at_passage = false;
                 }
 
                 // Another situation occurs in Judges and likely other books.
@@ -1872,7 +1873,7 @@ bool resource_logic_easy_english_bible_handle_passage_heading(const std::string&
     // So look for the last complete word in the line.
     // That last word consists of digits, one or two colons, and one hyphen.
     // No other characters are in that last word.
-    size_t space_pos = paragraph.find_last_of(" ");
+    size_t space_pos = paragraph.find_last_of(' ');
     if (space_pos == std::string::npos) return false;
     std::string last_word = paragraph.substr(space_pos + 1);
 
@@ -1883,9 +1884,9 @@ bool resource_logic_easy_english_bible_handle_passage_heading(const std::string&
 
     // Look for the first colon and the first hyphen.
     // This will obtain the starting chapter and verse numbers.
-    size_t colon_pos = last_word.find(":");
+    size_t colon_pos = last_word.find(':');
     if (colon_pos == std::string::npos) return false;
-    size_t hyphen_pos = last_word.find("-");
+    size_t hyphen_pos = last_word.find('-');
     if (hyphen_pos == std::string::npos) return false;
     std::string ch_fragment = last_word.substr(0, colon_pos);
     int starting_chapter = filter::string::convert_to_int(ch_fragment);
@@ -1907,7 +1908,7 @@ bool resource_logic_easy_english_bible_handle_passage_heading(const std::string&
     // it means that the figure following the hyphen and before the colon,
     // is that last chapter number.
     int ending_chapter = starting_chapter;
-    colon_pos = last_word.find(":");
+    colon_pos = last_word.find(':');
     if (colon_pos != std::string::npos)
     {
         std::string chapter_fragment = last_word.substr(0, colon_pos);

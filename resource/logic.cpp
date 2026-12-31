@@ -67,6 +67,8 @@
 #include "html/text.h"
 #include <nlohmann/json.hpp>
 
+#include "filter/date.h"
+
 
 /*
 
@@ -830,106 +832,121 @@ std::string resource_logic_default_user_url()
 }
 
 
+// The YouVersion REST API does rate limiting.
+// This facilitates backing off in case of rate limiting.
+static int most_recent_rate_limit_moment {0}; // Todo
+struct YouVersionRateLimitBackoffException {};
+static void throw_if_backing_youversion_off () {
+    if (constexpr int minimum_backoff_time = 30 * 60; // 30 minutes backoff.
+        filter::date::get_seconds_since_epoch() - most_recent_rate_limit_moment < minimum_backoff_time) {
+        throw YouVersionRateLimitBackoffException();
+    }
+}
+
+
 // This creates a resource database cache and runs in the Cloud.
-void resource_logic_create_cache()
-{
+void resource_logic_create_cache() { // Todo
+
     // Because clients usually request caches in a quick sequence,
     // the Cloud would start to cache several books in parallel.
     // This is undesired.
     // Here's some logic to ensure there's only one book at a time being cached.
-    static bool resource_logic_create_cache_running = false;
-    if (resource_logic_create_cache_running)
+    static std::atomic<bool> resource_logic_create_cache_running = false;
+    if (resource_logic_create_cache_running.exchange(true))
         return;
-    resource_logic_create_cache_running = true;
+    struct FlagGuard {
+        std::atomic<bool> &flag;
+        ~FlagGuard() { flag = false; } // Guard out of scope: Flag is cleared.
+    } guard{resource_logic_create_cache_running};
 
     // Get the signatures of the resources to cache.
     std::vector<std::string> signatures = database::config::general::get_resources_to_cache();
-    // If there's nothing to cache, bail out.
-    if (signatures.empty())
-        return;
 
-    // A signature is the resource title, then a space, and then the book number.
-    // Remove this signature and store the remainder back into the configuration.
-    std::string signature = signatures[0];
-    signatures.erase(signatures.begin());
-    database::config::general::set_resources_to_cache(signatures);
-    const size_t pos = signature.find_last_of(' ');
-    std::string resource = signature.substr(0, pos);
-    int book = filter::string::convert_to_int(signature.substr(pos + 1));
-    std::string bookname = database::books::get_english_from_id(static_cast<book_id>(book));
+    try {
+        // If there's nothing to cache, bail out.
+        if (signatures.empty())
+            return;
 
-    // In case of a SWORD module, ensure it has been extracted.
-    {
-        const std::string sword_source = sword_logic_get_source(resource);
-        const std::string sword_module = sword_logic_get_remote_module(resource);
-        if (not sword_source.empty() and not sword_module.empty())
-            if (not database::sword::exists(sword_module))
-                sword_logic_run_scheduled_module_extract(sword_source, sword_module);
-    }
+        // A signature is the resource title, then a space, and then the book number.
+        // Remove this signature and store the remainder back into the configuration.
+        std::string signature = signatures[0];
+        signatures.erase(signatures.begin());
+        database::config::general::set_resources_to_cache(signatures);
+        const size_t pos = signature.find_last_of(' ');
+        std::string resource = signature.substr(0, pos);
+        if (resource_logic_is_youversion(resource))
+            throw_if_backing_youversion_off();
+        int book = filter::string::convert_to_int(signature.substr(pos + 1));
+        std::string bookname = database::books::get_english_from_id(static_cast<book_id>(book));
 
-    // Database layout is per book: Create a database for this book.
-    database::cache::sql::remove(resource, book);
-    database::cache::sql::create(resource, book);
-
-    Database_Versifications database_versifications;
-    std::vector<int> chapters = database_versifications.getMaximumChapters(book);
-    for (const auto& chapter : chapters)
-    {
-        database::logs::log<roles::consultant>("Caching", resource, " ", bookname, " ", chapter);
-
-        // The verse numbers in the chapter.
-        std::vector<int> verses = database_versifications.getMaximumVerses(book, chapter);
-
-        // Iterate over the verses.
-        for (auto& verse : verses)
+        // In case of a SWORD module, ensure it has been extracted.
         {
-            // Fetch the text for the passage.
-            bool server_is_installing_module = false;
-            bool server_is_updating = false;
-            bool server_is_unavailable = false;
-            int wait_iterations = 0;
-            std::string html, error;
-            do
-            {
-                // Fetch the resource data.
-                html = resource_logic_get_contents_for_client(resource, book, chapter, verse);
-                // Check on errors.
-                server_is_installing_module = (html == sword_logic_installing_module_text());
-                if (server_is_installing_module)
-                {
-                    database::logs::log("Waiting while installing SWORD module:", resource);
-                }
-                server_is_updating = html.find("... upgrading ...") != std::string::npos;
-                if (server_is_updating)
-                {
-                    database::logs::log("Waiting while Cloud is upgrading itself");
-                }
-                // In case of server unavailability, wait a while, then try again.
-                server_is_unavailable = server_is_installing_module || server_is_updating;
-                if (server_is_unavailable)
-                {
-                    std::this_thread::sleep_for(std::chrono::seconds(60));
-                    wait_iterations++;
-                }
-            }
-            while (server_is_unavailable && (wait_iterations < 5));
-
-            // Cache the verse data, even if there's an error.
-            // If it were not cached at, say, Leviticus, then the caching mechanism,
-            // after restart, would always continue from that same book, from Leviticus,
-            // and never finish. Therefore something should be cached, even if it's an empty string.
-            if (server_is_installing_module) html.clear();
-            database::cache::sql::cache(resource, book, chapter, verse, html);
+            const std::string sword_source = sword_logic_get_source(resource);
+            const std::string sword_module = sword_logic_get_remote_module(resource);
+            if (not sword_source.empty() and not sword_module.empty())
+                if (not database::sword::exists(sword_module))
+                    sword_logic_run_scheduled_module_extract(sword_source, sword_module);
         }
-    }
 
-    // Done.
-    database::cache::sql::ready(resource, book, true);
-    database::logs::log<roles::consultant>("Completed caching", resource, " ", bookname);
-    resource_logic_create_cache_running = false;
+        // Database layout is per book: Create a database for this book.
+        database::cache::sql::remove(resource, book);
+        database::cache::sql::create(resource, book);
+
+        Database_Versifications database_versifications;
+        std::vector<int> chapters = database_versifications.getMaximumChapters(book);
+        for (const auto &chapter: chapters) {
+            database::logs::log<roles::consultant>("Caching", resource, " ", bookname, " ", chapter);
+
+            // The verse numbers in the chapter.
+            std::vector<int> verses = database_versifications.getMaximumVerses(book, chapter);
+
+            // Iterate over the verses.
+            for (auto &verse: verses) {
+                // Fetch the text for the passage.
+                bool server_is_installing_module = false;
+                bool server_is_updating = false;
+                bool server_is_unavailable = false;
+                int wait_iterations = 0;
+                std::string html, error;
+                do {
+                    // Fetch the resource data.
+                    html = resource_logic_get_contents_for_client(resource, book, chapter, verse);
+                    // Check on errors.
+                    server_is_installing_module = (html == sword_logic_installing_module_text());
+                    if (server_is_installing_module) {
+                        database::logs::log("Waiting while installing SWORD module:", resource);
+                    }
+                    server_is_updating = html.find("... upgrading ...") != std::string::npos;
+                    if (server_is_updating) {
+                        database::logs::log("Waiting while Cloud is upgrading itself");
+                    }
+                    // In case of server unavailability, wait a while, then try again.
+                    server_is_unavailable = server_is_installing_module || server_is_updating;
+                    if (server_is_unavailable) {
+                        std::this_thread::sleep_for(std::chrono::seconds(60));
+                        wait_iterations++;
+                    }
+                } while (server_is_unavailable && (wait_iterations < 5));
+
+                // Cache the verse data, even if there's an error.
+                // If it were not cached at, say, Leviticus, then the caching mechanism,
+                // after restart, would always continue from that same book, from Leviticus,
+                // and never finish. Therefore, something should be cached, even if it's an empty string.
+                if (server_is_installing_module) html.clear();
+                database::cache::sql::cache(resource, book, chapter, verse, html);
+            }
+        }
+
+        // Done.
+        database::cache::sql::ready(resource, book, true);
+        database::logs::log<roles::consultant>("Completed caching", resource, " ", bookname);
+    }
+    catch (const YouVersionRateLimitBackoffException&) {
+    }
 
     // If there's another resource database waiting to be cached, schedule it for caching.
-    if (!signatures.empty()) tasks::tasks_logic_queue(tasks::enums::task::cache_resources);
+    if (not signatures.empty())
+        tasks::tasks_logic_queue(tasks::enums::task::cache_resources);
 }
 
 
@@ -995,8 +1012,8 @@ std::string resource_logic_bible_gateway_module_list_refresh()
 // Get the list of BibleGateway resources.
 std::vector<std::string> resource_logic_bible_gateway_module_list_get()
 {
-    std::string path = resource_logic_bible_gateway_module_list_path();
-    std::string contents = filter_url_file_get_contents(path);
+    const std::string path = resource_logic_bible_gateway_module_list_path();
+    const std::string contents = filter_url_file_get_contents(path);
     return filter::string::explode(contents, '\n');
 }
 
@@ -2131,9 +2148,20 @@ std::string resource_logic_you_version_get(std::string resource, int book, int c
             {you_version_app_key_header, database::config::general::get_you_version_api_key()},
         };
 
+        // Before getting the HTML from the server, and triggering another rate limited operation,
+        // check if we are rate limited.
+        throw_if_backing_youversion_off();
+
         // Get the html from the server.
         std::string error{};
         std::string json = resource_logic_web_or_cache_get(url(), error, headers);
+
+        // Todo check on rate limiting, set global flag to track it.
+        if (json.find("http code 429") != std::string::npos) {
+            database::logs::log("Ran into YouVersion API rate limiter, backing off for a good while");
+            most_recent_rate_limit_moment = filter::date::get_seconds_since_epoch();
+            throw YouVersionRateLimitBackoffException();
+        }
 
         // The JSON holds the response body from the endpoint.
         // Will throw on invalid input or if "content" is missing or not a string.

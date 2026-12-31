@@ -834,7 +834,7 @@ std::string resource_logic_default_user_url()
 
 // The YouVersion REST API does rate limiting.
 // This facilitates backing off in case of rate limiting.
-static int most_recent_rate_limit_moment {0}; // Todo
+static int most_recent_rate_limit_moment {0};
 struct YouVersionRateLimitBackoffException {};
 static void throw_if_backing_youversion_off () {
     // How long to back off is to be found experimentally.
@@ -851,7 +851,7 @@ static void throw_if_backing_youversion_off () {
 
 
 // This creates a resource database cache and runs in the Cloud.
-void resource_logic_create_cache() { // Todo
+void resource_logic_create_cache() {
 
     // Because clients usually request caches in a quick sequence,
     // the Cloud would start to cache several books in parallel.
@@ -2121,13 +2121,6 @@ std::vector<std::string> resource_logic_you_version_module_list_get()
 }
 
 
-
-// Yodo integrate.
-
-
-
-
-
 // Get the slightly formatted of a passage of a YouVersion resource.
 std::string resource_logic_you_version_get(std::string resource, int book, int chapter, int verse)
 {
@@ -2177,7 +2170,7 @@ std::string resource_logic_you_version_get(std::string resource, int book, int c
         std::string error{};
         std::string json = resource_logic_web_or_cache_get(url(), error, headers);
 
-        // Todo check on rate limiting, set global flag to track it.
+        // Check on rate limiting, set global flag to track it.
         if (json.find("http code 429") != std::string::npos) {
             database::logs::log("Ran into YouVersion API rate limiter, backing off for a good while");
             most_recent_rate_limit_moment = filter::date::get_seconds_since_epoch();

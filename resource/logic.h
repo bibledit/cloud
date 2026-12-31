@@ -91,7 +91,6 @@ std::string resource_logic_you_version_module_list_refresh ();
 std::vector <std::string> resource_logic_you_version_module_list_get ();
 std::string resource_logic_you_version_get (std::string resource, int book, int chapter, int verse);
 
-
 bool resource_logic_is_bible (const std::string& resource);
 bool resource_logic_is_usfm (const std::string& resource);
 bool resource_logic_is_external (const std::string& resource);

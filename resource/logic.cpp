@@ -837,7 +837,12 @@ std::string resource_logic_default_user_url()
 static int most_recent_rate_limit_moment {0}; // Todo
 struct YouVersionRateLimitBackoffException {};
 static void throw_if_backing_youversion_off () {
-    if (constexpr int minimum_backoff_time = 30 * 60; // 30 minutes backoff.
+    // How long to back off is to be found experimentally.
+    // When the backoff time was set to 30 minutes, it would start to cache a large book,
+    // e.g. Ezekiel. It would do 38 chapters of Ezekiel, then run into rate limiting again.
+    // The same after 30 minutes. The result was that it never would complete Ezekiel.
+    // Next the backoff time was set to 1 hour.
+    if (constexpr int minimum_backoff_time = 60 * 60;
         filter::date::get_seconds_since_epoch() - most_recent_rate_limit_moment < minimum_backoff_time) {
         throw YouVersionRateLimitBackoffException();
     }

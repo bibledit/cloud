@@ -837,6 +837,7 @@ std::string resource_logic_default_user_url()
 using backoff_clock = std::chrono::steady_clock;
 static backoff_clock::time_point most_recent_rate_limit_moment {};
 struct YouVersionRateLimitBackoffException {};
+constexpr auto backoff_time = std::chrono::hours(4);
 static void throw_if_backing_youversion_off () {
     // How long to back off is to be found experimentally.
     // When the backoff time was set to 30 minutes, it would start to cache a large book,
@@ -845,7 +846,7 @@ static void throw_if_backing_youversion_off () {
     // Next the backoff time was set to 1 hour: Made no difference.
     // Next the backoff time was set to 2 hours: Still the rate limit was not fully reset.
     // Set backoff time to 4 hours: ...
-    if (backoff_clock::now() - most_recent_rate_limit_moment < std::chrono::hours(4)) {
+    if (backoff_clock::now() - most_recent_rate_limit_moment < backoff_time) {
         throw YouVersionRateLimitBackoffException();
     }
 }
@@ -2173,7 +2174,7 @@ std::string resource_logic_you_version_get(std::string resource, int book, int c
 
         // Check on rate limiting, set global flag to track it.
         if (json.find("http code 429") != std::string::npos) {
-            database::logs::log("Ran into YouVersion API rate limiter, backing off for a good while");
+            database::logs::log("Ran into YouVersion API rate limiter, backing off for", backoff_time.count(), "hours");
             most_recent_rate_limit_moment = backoff_clock::now();
             throw YouVersionRateLimitBackoffException();
         }

@@ -834,17 +834,17 @@ std::string resource_logic_default_user_url()
 
 // The YouVersion REST API does rate limiting.
 // This facilitates backing off in case of rate limiting.
-static int most_recent_rate_limit_moment {0};
+using backoff_clock = std::chrono::steady_clock;
+static backoff_clock::time_point most_recent_rate_limit_moment {};
 struct YouVersionRateLimitBackoffException {};
 static void throw_if_backing_youversion_off () {
     // How long to back off is to be found experimentally.
     // When the backoff time was set to 30 minutes, it would start to cache a large book,
     // e.g. Ezekiel. It would do 38 chapters of Ezekiel, then run into rate limiting again.
     // The same after 30 minutes. The result was that it never would complete Ezekiel.
-    // Next the backoff time was set to 1 hour. That made no difference.
-    // Reverted to 30 minutes again.
-    if (constexpr int minimum_backoff_time = 30 * 60;
-        filter::date::get_seconds_since_epoch() - most_recent_rate_limit_moment < minimum_backoff_time) {
+    // Next the backoff time was set to 1 hour: Made no difference.
+    // Next the backoff time was set to 2 hours: ...
+    if (backoff_clock::now() - most_recent_rate_limit_moment < std::chrono::hours(2)) {
         throw YouVersionRateLimitBackoffException();
     }
 }

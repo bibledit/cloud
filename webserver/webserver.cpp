@@ -787,37 +787,12 @@ static void request_completed(
     // The per-request pointer set in the handler callback.
     void** request_closure,
     // The reason the request ended.
-    const MHD_RequestTerminationCode request_termination_code)
+    [[maybe_unused]] const MHD_RequestTerminationCode request_termination_code)
 {
     if (*request_closure)
     {
         delete static_cast<std::string*>(*request_closure);
         *request_closure = nullptr;
-    }
-
-    if (request_termination_code != MHD_REQUEST_TERMINATED_COMPLETED_OK)
-    {
-        constexpr auto termination_code_to_string = [](const MHD_RequestTerminationCode code)
-        {
-            switch (code)
-            {
-            case MHD_REQUEST_TERMINATED_COMPLETED_OK:
-                return "Completed OK";
-            case MHD_REQUEST_TERMINATED_WITH_ERROR:
-                return "Terminated with error";
-            case MHD_REQUEST_TERMINATED_TIMEOUT_REACHED:
-                return "Timeout reached";
-            case MHD_REQUEST_TERMINATED_DAEMON_SHUTDOWN:
-                return "Daemon shutdown";
-            case MHD_REQUEST_TERMINATED_READ_ERROR:
-                return "Read error";
-            case MHD_REQUEST_TERMINATED_CLIENT_ABORT:
-                return "Client abort";
-            default:
-                return "Unknown";
-            }
-        };
-        // Avoid irrelevant logging: database::logs::log("Web request terminated:", termination_code_to_string(request_termination_code));
     }
 }
 

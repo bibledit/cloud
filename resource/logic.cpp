@@ -2173,7 +2173,7 @@ std::string resource_logic_you_version_get(std::string resource, int book, int c
         // Check on rate limiting, set global flag to track it.
         if (json.find("http code 429") != std::string::npos) {
             database::logs::log("Ran into YouVersion API rate limiter, backing off for a good while");
-            most_recent_rate_limit_moment = filter::date::get_seconds_since_epoch();
+            most_recent_rate_limit_moment = backoff_clock::now();
             throw YouVersionRateLimitBackoffException();
         }
 

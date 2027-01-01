@@ -162,6 +162,7 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
     const bool is_study_light = resource_logic_is_studylight(resource);
     const bool is_you_version = resource_logic_is_youversion(resource);
     const bool is_bible_study_tools = resource_logic_is_bible_study_tools(resource);
+    const bool is_bible_server = resource_logic_is_bible_server(resource);
     const bool is_comparative = resource_logic_is_comparative(resource);
     const bool is_translated = resource_logic_is_translated(resource);
 
@@ -233,6 +234,10 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
         resource_versification = filter::string::english();
     }
     else if (is_bible_study_tools)
+    {
+        resource_versification = filter::string::english();
+    }
+    else if (is_bible_server)
     {
         resource_versification = filter::string::english();
     }
@@ -339,6 +344,7 @@ std::string resource_logic_get_verse(Webserver_Request& webserver_request, const
     const bool is_study_light = resource_logic_is_studylight(resource);
     const bool is_you_version = resource_logic_is_youversion(resource);
     const bool is_bible_study_tools = resource_logic_is_bible_study_tools(resource);
+    const bool is_bible_server = resource_logic_is_bible_server(resource);
 
     if (is_bible or is_local_usfm)
     {
@@ -393,6 +399,10 @@ std::string resource_logic_get_verse(Webserver_Request& webserver_request, const
     else if (is_bible_study_tools)
     {
         data = resource_logic_bible_study_tools_get(resource, book, chapter, verse);
+    }
+    else if (is_bible_server)
+    {
+        data = resource_logic_bible_server_get(resource, book, chapter, verse);
     }
     else
     {
@@ -549,6 +559,7 @@ std::string resource_logic_get_contents_for_client(const std::string& resource, 
     const bool is_study_light = resource_logic_is_studylight(resource);
     const bool is_you_version = resource_logic_is_youversion(resource);
     const bool is_bible_study_tools = resource_logic_is_bible_study_tools(resource);
+    const bool is_bible_server = resource_logic_is_bible_server(resource);
     const bool is_comparative = resource_logic_is_comparative(resource);
     const bool is_translated = resource_logic_is_translated(resource);
 
@@ -601,6 +612,12 @@ std::string resource_logic_get_contents_for_client(const std::string& resource, 
     {
         // The server fetches it from the web.
         return resource_logic_bible_study_tools_get(resource, book, chapter, verse);
+    }
+
+    if (is_bible_server)
+    {
+        // The server fetches it from the web.
+        return resource_logic_bible_server_get(resource, book, chapter, verse);
     }
 
     if (is_comparative)
@@ -2502,6 +2519,271 @@ std::string resource_logic_bible_study_tools_get (const std::string& resource, i
 }
 
 
+// This fixed list is generated from this page:
+// https://www.bibleserver.com/webmasters
+std::vector<std::string> resource_logic_bible_server_module_list_get() // Todo
+{
+    return {
+        "English Standard Version (bibleserver-ESV)",
+        "New International Version (bibleserver-NIV)",
+        "New International Reader’s Version (bibleserver-NIRV)",
+        "King James Version (bibleserver-KJV)",
+        "Lutherbibel 2017 (bibleserver-LUT)",
+        "Elberfelder Bibel (bibleserver-ELB)",
+        "Hoffnung für alle (bibleserver-HFA)",
+        "Schlachter 2000 (bibleserver-SLT)",
+        "Zürcher Bibel (bibleserver-ZB)",
+        "Gute Nachricht Bibel 2018 (bibleserver-GNB)",
+        "Neue Genfer Übersetzung (bibleserver-NGÜ)",
+        "Einheitsübersetzung 2016 (bibleserver-EU)",
+        "Neues Leben. Die Bibel (bibleserver-NLB)",
+        "Neue evangelistische Übersetzung (bibleserver-NeÜ)",
+        "Menge Bibel (bibleserver-MENG)",
+        "Das Buch (bibleserver-DBU)",
+        "VOLXBIBEL (bibleserver-VXB)",
+        "La Bible du Semeur (bibleserver-BDS)",
+        "La Parola è Vita (bibleserver-PEV)",
+        "Segond 21 (bibleserver-S21)",
+        "Louis Segond 1910 (bibleserver-LSG)",
+        "Nuova Riveduta 2006 (bibleserver-NRS)",
+        "Het Boek (bibleserver-HET)",
+        "Nueva Versión Internacional (Castellano) (bibleserver-NVIC)",
+        "O Livro (bibleserver-OL)",
+        "Nova Versão Internacional (bibleserver-NVIP)",
+        "Nueva Versión Internacional (bibleserver-NVI)",
+        "Nueva Biblia Viva (bibleserver-NBV)",
+        "La Biblia Textual (bibleserver-BTX)",
+        "En Levende Bok (bibleserver-NOR)",
+        "Nya Levande Bibeln (bibleserver-BSV)",
+        "nuBibeln (bibleserver-NUB)",
+        "Bibelen på hverdagsdansk (bibleserver-BPH)",
+        "Słowo Życia (bibleserver-PSZ)",
+        "Pismo Święte Starego i Nowego Przymierza (dosłowny) (bibleserver-SNPD4)",
+        "Pismo Święte Starego i Nowego Przymierza (literacki) (bibleserver-SNP)",
+        "Český ekumenický překlad (bibleserver-CEP)",
+        "Slovo na cestu (bibleserver-SNC)",
+        "Bible, překlad 21. století (bibleserver-B21)",
+        "Bible Kralická (bibleserver-BKR)",
+        "Nádej pre kazdého (bibleserver-NPK)",
+        "IBS-fordítás (Új Károli) (bibleserver-KAR)",
+        "Újszövetség: élet, igazság és világosság (bibleserver-EIV)",
+        "Noua Traducere Românească (bibleserver-NTR)",
+        "Верен (bibleserver-BGV)",
+        "Съвременен български превод (bibleserver-CBT)",
+        "Библия, ревизирано издание (bibleserver-BPB)",
+        "Библия, синодално издание (bibleserver-BOB)",
+        "Knjiga O Kristu (bibleserver-CKK)",
+        "Новый Русский Перевод (bibleserver-NRT)",
+        "Священное Писание, Восточный перевод (bibleserver-CARS)",
+        "Синодальный перевод (bibleserver-RST)",
+        "Kutsal Kitap Yeni Çeviri (bibleserver-TR)",
+        "الكتاب المقدس (bibleserver-NAV)",
+        "کتاب مقدس، ترجمۀ معاصر (bibleserver-PCB)",
+        "中文和合本（简体） (bibleserver-CUVS)",
+        "聖經當代譯本修訂版 (bibleserver-CCBT)",
+        "圣经当代译本修订版 (bibleserver-CCB)",
+        "Новий Переклад Українською (bibleserver-NPU)",
+        "Українська Біблія LXX УБТ (bibleserver-UTT)",
+    };
+}
+
+
+// On bibleserver.com, Genesis is "1.Mose", Exodus is "2.Mose", and so on.
+// Returns an empty string_view for books without a mapping.
+static constexpr std::string_view resource_external_convert_book_bibleserver(const book_id book)
+{
+    switch (book) {
+        case book_id::_genesis:         return "1.Mose";
+        case book_id::_exodus:          return "2.Mose";
+        case book_id::_leviticus:       return "3.Mose";
+        case book_id::_numbers:         return "4.Mose";
+        case book_id::_deuteronomy:     return "5.Mose";
+        case book_id::_joshua:          return "Josua";
+        case book_id::_judges:          return "Richter";
+        case book_id::_ruth:            return "Rut";
+        case book_id::_1_samuel:        return "1.Samuel";
+        case book_id::_2_samuel:        return "2.Samuel";
+        case book_id::_1_kings:         return "1.Könige";
+        case book_id::_2_kings:         return "2.Könige";
+        case book_id::_1_chronicles:    return "1.Chronik";
+        case book_id::_2_chronicles:    return "2.Chronik";
+        case book_id::_ezra:            return "Esra";
+        case book_id::_nehemiah:        return "Nehemia";
+        case book_id::_esther:          return "Esther";
+        case book_id::_job:             return "Hiob";
+        case book_id::_psalms:          return "Psalm";
+        case book_id::_proverbs:        return "Sprüche";
+        case book_id::_ecclesiastes:    return "Prediger";
+        case book_id::_song_of_solomon: return "Hoheslied";
+        case book_id::_isaiah:          return "Jesaja";
+        case book_id::_jeremiah:        return "Jeremia";
+        case book_id::_lamentations:    return "Klagelieder";
+        case book_id::_ezekiel:         return "Hesekiel";
+        case book_id::_daniel:          return "Daniel";
+        case book_id::_hosea:           return "Hosea";
+        case book_id::_joel:            return "Joel";
+        case book_id::_amos:            return "Amos";
+        case book_id::_obadiah:         return "Obadja";
+        case book_id::_jonah:           return "Jona";
+        case book_id::_micah:           return "Micha";
+        case book_id::_nahum:           return "Nahum";
+        case book_id::_habakkuk:        return "Habakuk";
+        case book_id::_zephaniah:       return "Zefanja";
+        case book_id::_haggai:          return "Haggai";
+        case book_id::_zechariah:       return "Sacharja";
+        case book_id::_malachi:         return "Maleachi";
+        case book_id::_matthew:         return "Matthäus";
+        case book_id::_mark:            return "Markus";
+        case book_id::_luke:            return "Lukas";
+        case book_id::_john:            return "Johannes";
+        case book_id::_acts:            return "Apostelgeschichte";
+        case book_id::_romans:          return "Römer";
+        case book_id::_1_corinthians:   return "1.Korinther";
+        case book_id::_2_corinthians:   return "2.Korinther";
+        case book_id::_galatians:       return "Galater";
+        case book_id::_ephesians:       return "Epheser";
+        case book_id::_philippians:     return "Philipper";
+        case book_id::_colossians:      return "Kolosser";
+        case book_id::_1_thessalonians: return "1.Thessalonicher";
+        case book_id::_2_thessalonians: return "2.Thessalonicher";
+        case book_id::_1_timothy:       return "1.Timotheus";
+        case book_id::_2_timothy:       return "2.Timotheus";
+        case book_id::_titus:           return "Titus";
+        case book_id::_philemon:        return "Philemon";
+        case book_id::_hebrews:         return "Hebräer";
+        case book_id::_james:           return "Jakobus";
+        case book_id::_1_peter:         return "1.Petrus";
+        case book_id::_2_peter:         return "2.Petrus";
+        case book_id::_1_john:          return "1.Johannes";
+        case book_id::_2_john:          return "2.Johannes";
+        case book_id::_3_john:          return "3.Johannes";
+        case book_id::_jude:            return "Judas";
+        case book_id::_revelation:      return "Offenbarung";
+        // Books without a mapping.
+        case book_id::_unknown:
+        case book_id::_front_matter:
+        case book_id::_back_matter:
+        case book_id::_other_material:
+        case book_id::_tobit:
+        case book_id::_judith:
+        case book_id::_esther_greek:
+        case book_id::_wisdom_of_solomon:
+        case book_id::_sirach:
+        case book_id::_baruch:
+        case book_id::_letter_of_jeremiah:
+        case book_id::_song_of_the_three_children:
+        case book_id::_susanna:
+        case book_id::_bel_and_the_dragon:
+        case book_id::_1_maccabees:
+        case book_id::_2_maccabees:
+        case book_id::_1_esdras_greek:
+        case book_id::_prayer_of_manasses:
+        case book_id::_psalm_151:
+        case book_id::_3_maccabees:
+        case book_id::_2_esdras_latin:
+        case book_id::_4_maccabees:
+        case book_id::_daniel_greek:
+        case book_id::_odes:
+        case book_id::_psalms_of_solomon:
+        case book_id::_ezra_apocalypse:
+        case book_id::_5_ezra:
+        case book_id::_6_ezra:
+        case book_id::_psalms_152_155:
+        case book_id::_2_baruch_apocalypse:
+        case book_id::_letter_of_baruch:
+        case book_id::_jubilees:
+        case book_id::_enoch:
+        case book_id::_1_meqabyan_mekabis:
+        case book_id::_2_meqabyan_mekabis:
+        case book_id::_3_meqabyan_mekabis:
+        case book_id::_reproof:
+        case book_id::_4_baruch:
+        case book_id::_letter_to_the_laodiceans:
+        case book_id::_introduction_matter:
+        case book_id::_concordance:
+        case book_id::_glossary_wordlist:
+        case book_id::_topical_index:
+        case book_id::_names_index:
+        default: return {};
+    }
+}
+
+
+std::string resource_logic_bible_server_get (const std::string& resource, const int book, const int chapter, const int verse) // Todo
+{
+    // Converts e.g. "Elberfelder Bibel (bibleserver-ELB)" to "ELB".
+    // Returns an empty string_view if the pattern isn't found.
+    constexpr auto extract_bibleserver_abbreviation = [] (const std::string_view name) -> std::string_view
+    {
+        constexpr std::string_view prefix = "(bibleserver-";
+        const auto start = name.rfind(prefix);
+        if (start == std::string_view::npos)
+            return {};
+        const auto code_start = start + prefix.size();
+        const auto end = name.find(')', code_start);
+        if (end == std::string_view::npos)
+            return {};
+        return name.substr(code_start, end - code_start);
+    };
+    static_assert(extract_bibleserver_abbreviation("Elberfelder Bibel (bibleserver-ELB)") == "ELB");
+
+    // The directory on bibleserver.com.
+    const std::string_view directory = extract_bibleserver_abbreviation(resource);
+
+    const std::string_view bookname = resource_external_convert_book_bibleserver(static_cast<book_id>(book));
+
+    std::ostringstream url;
+    url << "https://www.bibleserver.com/text/" << directory << "/" << bookname << chapter;
+
+    std::string error;
+    std::string text = resource_logic_web_or_cache_get(std::move(url).str(), error);
+
+    text = filter::string::html_tidy(std::move(text));
+
+    // The canonical text starts after the second, that is, the last occurrence of "</header>".
+    for (int i{0}; i < 3; i++)
+    {
+        constexpr const std::string_view header{"</header>"};
+        const size_t pos = text.find(header);
+        if (pos == std::string::npos)
+            break;
+        text.erase(0, pos + header.length());
+    }
+
+    // Remove footnotes.
+    filter::string::replace_between(text, "<sup", "</sup>", std::string());
+
+    // Removing cross-references was not done just now because it was not that simple.
+    //  filter::string::replace_between(tidy, "<a", "</a>", std::string());
+
+    // Remove some weird cruft.
+    text = filter::string::replace("<!--[-->", "", std::move(text));
+    text = filter::string::replace("<!---->", "", std::move(text));
+
+    // No new lines anymore.
+    text = filter::string::replace("\n", "", std::move(text));
+
+    // The canonical text ends at the location of this string: <footer
+    if (const size_t pos = text.find("<footer"); pos != std::string::npos)
+        text.erase(pos);
+
+    // The text having been cleaned up above, a verse starts like this: <span>1</span>
+    // So take the text between the verse marker and the next verse marker, if available.
+    const std::string start_markup = "<span>" + std::to_string(verse) + "</span>";
+    if (const size_t pos1 = text.find(start_markup); pos1 != std::string::npos)
+    {
+        text.erase(0, pos1);
+        const std::string end_markup = "<span>" + std::to_string(verse + 1) + "</span>";
+        if (const size_t pos2 = text.find(end_markup); pos2 != std::string::npos)
+        {
+            text.erase(pos2);
+        }
+    }
+
+    return text;
+}
+
+
 bool resource_logic_is_bible(const std::string& resource)
 {
     const std::vector<std::string> names = database::bibles::get_bibles();
@@ -2580,6 +2862,13 @@ bool resource_logic_is_youversion(const std::string& resource)
 bool resource_logic_is_bible_study_tools (const std::string& resource)
 {
     const std::vector<std::string> names = resource_logic_bible_study_tools_module_list_get();
+    return filter::string::in_array(resource, names);
+}
+
+
+bool resource_logic_is_bible_server (const std::string& resource)
+{
+    const std::vector<std::string> names = resource_logic_bible_server_module_list_get();
     return filter::string::in_array(resource, names);
 }
 

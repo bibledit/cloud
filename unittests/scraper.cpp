@@ -791,17 +791,6 @@ TEST(scraper, net_bible)
 }
 
 
-TEST(scraper, bible_server)
-{
-    using ::testing::HasSubstr;
-    constexpr int hebrews{static_cast<int>(book_id::_hebrews)}; // Book consisting of one word.
-    const char* bible{resource_external_elberfelder_bibel_name()};
-    const std::string text = resource_external_cloud_fetch_cache_extract(bible, hebrews, 2, 3);
-    EXPECT_THAT(text, HasSubstr("wie werden wir entfliehen")); // Text.
-    EXPECT_THAT(text, HasSubstr("so große Rettung")); // Text.
-}
-
-
 static void set_you_version_api_key()
 {
     // A YouVersion API key can be obtained from https://platform.youversion.com for free.
@@ -827,6 +816,17 @@ TEST(scraper, you_version_get)
     constexpr int verse = 10;
     const std::string html = resource_logic_you_version_get (resource, book, chapter, verse);
     EXPECT_EQ(html, R"(Kodwa ingilosi yathi kubo, “Lingesabi. Ngizolitshela izindaba ezinhle ezizaletha intokozo enkulu ebantwini bonke. )");
+}
+
+
+TEST(scraper, bible_server_get)
+{
+    using ::testing::HasSubstr;
+    constexpr auto bible{"Elberfelder Bibel (bibleserver-ELB)"};
+    constexpr int hebrews{static_cast<int>(book_id::_hebrews)};
+    const std::string text = resource_logic_bible_server_get(bible, hebrews, 2, 3);
+    EXPECT_THAT(text, HasSubstr("wie werden wir entfliehen"));
+    EXPECT_THAT(text, HasSubstr("so große Rettung"));
 }
 
 

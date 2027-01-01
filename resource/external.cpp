@@ -478,7 +478,7 @@ std::string gbs_plus_processor(std::string url, int book, [[maybe_unused]] int c
 
 
 // This filters Bibles from www.bibleserver.com.
-static std::string bibleserver_processor(std::string directory, int book, int chapter, int verse)
+static std::string bibleserver_processor(std::string directory, int book, int chapter, int verse) // Todo out here.
 {
     const std::string bookname = resource_external_convert_book_bibleserver(book);
 
@@ -1148,7 +1148,7 @@ static std::string resource_external_get_blue_letter_bible(int book, int chapter
 
 
 // This displays the text of the Elberfelder Bibel.
-static std::string resource_external_get_elberfelder_bibel(int book, int chapter, int verse)
+static std::string resource_external_get_elberfelder_bibel(int book, int chapter, int verse) // This whole Elberfelder stuff goes out from here.
 {
     // The directory on bibleserver.com
     std::string directory = "ELB";
@@ -1508,7 +1508,7 @@ static std::string resource_external_convert_book_blueletterbible(int book)
 }
 
 
-static std::string resource_external_convert_book_bibleserver(int book)
+static std::string resource_external_convert_book_bibleserver(int book) // Todo goed out.
 {
     // On bibleserver.com, Genesis is "1.Mose", Exodus is "2.Mose", and so on.
     std::map<int, std::string> mapping = {

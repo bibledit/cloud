@@ -266,6 +266,20 @@ std::string resource_select(Webserver_Request& webserver_request)
         view.set_variable("biblestudytools", block.str());
     }
 
+    {
+        pugi::xml_document document{};
+        for (const std::string& name : resource_logic_bible_server_module_list_get())
+        {
+            pugi::xml_node p = document.append_child("p");
+            pugi::xml_node a = p.append_child("a");
+            a.append_attribute("href") = href(name).c_str();
+            a.text().set(name.c_str());
+        }
+        std::stringstream block{};
+        document.print(block, "", pugi::format_raw);
+        view.set_variable("bibleserver", block.str());
+    }
+
     // The comparative resources are stored as one resource per line.
     // The line contains multiple properties of the resource.
     // One of those properties is the title.

@@ -91,6 +91,9 @@ std::string resource_logic_you_version_module_list_refresh ();
 std::vector <std::string> resource_logic_you_version_module_list_get ();
 std::string resource_logic_you_version_get (std::string resource, int book, int chapter, int verse);
 
+std::vector <std::string> resource_logic_bible_study_tools_module_list_get ();
+std::string resource_logic_bible_study_tools_get (const std::string& resource, int book, int chapter, int verse);
+
 bool resource_logic_is_bible (const std::string& resource);
 bool resource_logic_is_usfm (const std::string& resource);
 bool resource_logic_is_external (const std::string& resource);
@@ -100,6 +103,7 @@ bool resource_logic_is_divider (const std::string& resource);
 bool resource_logic_is_biblegateway (const std::string& resource);
 bool resource_logic_is_studylight (const std::string& resource);
 bool resource_logic_is_youversion (const std::string& resource);
+bool resource_logic_is_bible_study_tools (const std::string& resource);
 bool resource_logic_is_comparative (const std::string & resource);
 bool resource_logic_is_translated (const std::string & resource);
 

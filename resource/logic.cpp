@@ -153,16 +153,17 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
                                     bool add_verse_numbers)
 {
     // Determine the type of the resource.
-    bool is_bible = resource_logic_is_bible(resource);
-    bool is_usfm = resource_logic_is_usfm(resource);
-    bool is_external = resource_logic_is_external(resource);
-    bool is_lexicon = resource_logic_is_lexicon(resource);
-    bool is_sword = resource_logic_is_sword(resource);
-    bool is_bible_gateway = resource_logic_is_biblegateway(resource);
-    bool is_study_light = resource_logic_is_studylight(resource);
-    bool is_you_version = resource_logic_is_youversion(resource);
-    bool is_comparative = resource_logic_is_comparative(resource);
-    bool is_translated = resource_logic_is_translated(resource);
+    const bool is_bible = resource_logic_is_bible(resource);
+    const bool is_usfm = resource_logic_is_usfm(resource);
+    const bool is_external = resource_logic_is_external(resource);
+    const bool is_lexicon = resource_logic_is_lexicon(resource);
+    const bool is_sword = resource_logic_is_sword(resource);
+    const bool is_bible_gateway = resource_logic_is_biblegateway(resource);
+    const bool is_study_light = resource_logic_is_studylight(resource);
+    const bool is_you_version = resource_logic_is_youversion(resource);
+    const bool is_bible_study_tools = resource_logic_is_bible_study_tools(resource);
+    const bool is_comparative = resource_logic_is_comparative(resource);
+    const bool is_translated = resource_logic_is_translated(resource);
 
     // Handle a comparative resource.
     // This type of resource is special.
@@ -228,6 +229,10 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
         resource_versification = filter::string::english();
     }
     else if (is_you_version)
+    {
+        resource_versification = filter::string::english();
+    }
+    else if (is_bible_study_tools)
     {
         resource_versification = filter::string::english();
     }
@@ -319,20 +324,21 @@ std::string resource_logic_get_verse(Webserver_Request& webserver_request, const
     std::string data{};
 
     // Determine the type of the current resource.
-    bool is_bible = resource_logic_is_bible(resource);
-    std::vector local_usfms{database::usfm_resources::get_resources()};
-    bool is_local_usfm = filter::string::in_array(resource, local_usfms);
+    const bool is_bible = resource_logic_is_bible(resource);
+    const std::vector local_usfms{database::usfm_resources::get_resources()};
+    const bool is_local_usfm = filter::string::in_array(resource, local_usfms);
     std::vector<std::string> remote_usfms{};
 #if !HAVE_CLOUD
     remote_usfms = client_logic_usfm_resources_get();
 #endif
-    bool is_remote_usfm = filter::string::in_array(resource, remote_usfms);
-    bool is_external = resource_logic_is_external(resource);
-    bool is_lexicon = resource_logic_is_lexicon(resource);
-    bool is_sword = resource_logic_is_sword(resource);
-    bool is_bible_gateway = resource_logic_is_biblegateway(resource);
-    bool is_study_light = resource_logic_is_studylight(resource);
-    bool is_you_version = resource_logic_is_youversion(resource);
+    const bool is_remote_usfm = filter::string::in_array(resource, remote_usfms);
+    const bool is_external = resource_logic_is_external(resource);
+    const bool is_lexicon = resource_logic_is_lexicon(resource);
+    const bool is_sword = resource_logic_is_sword(resource);
+    const bool is_bible_gateway = resource_logic_is_biblegateway(resource);
+    const bool is_study_light = resource_logic_is_studylight(resource);
+    const bool is_you_version = resource_logic_is_youversion(resource);
+    const bool is_bible_study_tools = resource_logic_is_bible_study_tools(resource);
 
     if (is_bible or is_local_usfm)
     {
@@ -383,6 +389,10 @@ std::string resource_logic_get_verse(Webserver_Request& webserver_request, const
     else if (is_you_version)
     {
         data = resource_logic_you_version_get(resource, book, chapter, verse);
+    }
+    else if (is_bible_study_tools)
+    {
+        data = resource_logic_bible_study_tools_get(resource, book, chapter, verse);
     }
     else
     {
@@ -532,14 +542,15 @@ std::string resource_logic_cloud_get_translation(Webserver_Request& webserver_re
 std::string resource_logic_get_contents_for_client(const std::string& resource, int book, int chapter, int verse)
 {
     // Determine the type of the current resource.
-    bool is_external = resource_logic_is_external(resource);
-    bool is_usfm = resource_logic_is_usfm(resource);
-    bool is_sword = resource_logic_is_sword(resource);
-    bool is_bible_gateway = resource_logic_is_biblegateway(resource);
-    bool is_study_light = resource_logic_is_studylight(resource);
-    bool is_you_version = resource_logic_is_youversion(resource);
-    bool is_comparative = resource_logic_is_comparative(resource);
-    bool is_translated = resource_logic_is_translated(resource);
+    const bool is_external = resource_logic_is_external(resource);
+    const bool is_usfm = resource_logic_is_usfm(resource);
+    const bool is_sword = resource_logic_is_sword(resource);
+    const bool is_bible_gateway = resource_logic_is_biblegateway(resource);
+    const bool is_study_light = resource_logic_is_studylight(resource);
+    const bool is_you_version = resource_logic_is_youversion(resource);
+    const bool is_bible_study_tools = resource_logic_is_bible_study_tools(resource);
+    const bool is_comparative = resource_logic_is_comparative(resource);
+    const bool is_translated = resource_logic_is_translated(resource);
 
     if (is_external)
     {
@@ -584,6 +595,12 @@ std::string resource_logic_get_contents_for_client(const std::string& resource, 
     {
         // The server fetches it from the web.
         return resource_logic_you_version_get(resource, book, chapter, verse);
+    }
+
+    if (is_bible_study_tools)
+    {
+        // The server fetches it from the web.
+        return resource_logic_bible_study_tools_get(resource, book, chapter, verse);
     }
 
     if (is_comparative)
@@ -2259,6 +2276,232 @@ std::string resource_logic_you_version_get(std::string resource, int book, int c
 }
 
 
+std::vector <std::string> resource_logic_bible_study_tools_module_list_get ()
+{
+    return {
+        "Holman Christian Standard Bible (biblestudytools-csb)",
+        "English Standard Version (biblestudytools-esv)",
+        "King James Version (biblestudytools-kjv)",
+        "The Message Bible (biblestudytools-msg)",
+        "New American Standard Bible 1995 (biblestudytools-nasb95)",
+        "New International Version (biblestudytools-niv)",
+        "New King James Version (biblestudytools-nkjv)",
+        "New Living Translation (biblestudytools-nlt)",
+        "New Revised Standard (biblestudytools-nrs)",
+        "The Bible in Basic English (biblestudytools-bbe)",
+        "Berean Standard Bible (biblestudytools-bsb)",
+        "Common English Bible (biblestudytools-ceb)",
+        "The Complete Jewish Bible (biblestudytools-cjb)",
+        "Good News Translation (biblestudytools-gnt)",
+        "GOD'S WORD Translation (biblestudytools-gw)",
+        "Hebrew Names Version (biblestudytools-hnv)",
+        "Jubilee Bible 2000 (biblestudytools-jub)",
+        "Lexham English Bible (biblestudytools-leb)",
+        "New Century Version (biblestudytools-ncv)",
+        "New International Reader's Version (biblestudytools-nirv)",
+        "Orthodox Jewish Bible (biblestudytools-ojb)",
+        "Third Millennium Bible (biblestudytools-tmb)",
+        "World English Bible (biblestudytools-web)",
+        "Young's Literal Translation (biblestudytools-ylt)",
+        "American Standard Version (biblestudytools-asv)",
+        "The Darby Translation (biblestudytools-dby)",
+        "Douay-Rheims Catholic Bible (biblestudytools-rhe)",
+        "Revised Standard Version (biblestudytools-rsv)",
+        "Tyndale (biblestudytools-tyn)",
+        "The Latin Vulgate (biblestudytools-vul)",
+        "The Webster Bible (biblestudytools-wbt)",
+        "Wycliffe (biblestudytools-wyc)",
+        "SBL Greek New Testament (biblestudytools-sblgnt)",
+        "Weymouth New Testament (biblestudytools-wnt)",
+        "La Biblia de las Américas (Español) (biblestudytools-lbla)",
+        "La Biblia del Jubileo 2000 (biblestudytools-jbs)",
+        "Nueva Traducción Viviente (biblestudytools-ntv)",
+        "Nueva Versión Internacional (biblestudytools-nvi)",
+        "La Biblia Reina-Valera (Español) (biblestudytools-rvr)",
+        "Sagradas Escrituras (1569) (Español) (biblestudytools-sev)",
+        "Almeida Atualizada (Portuguese) (biblestudytools-aa)",
+        "Nova Versão Internacional (biblestudytools-nvi-pt)",
+        "Louis Segond 1910 (French) (biblestudytools-lsg)",
+        "Ostervald (French) (biblestudytools-ost)",
+        "Elberfelder 1905 (German) (biblestudytools-elb)",
+        "Luther Bible 1912 (German) (biblestudytools-lut)",
+        "Giovanni Diodati 1649 (Italian) (biblestudytools-gdb)",
+        "Riveduta 1927 (Italian) (biblestudytools-riv)",
+        "Statenvertaling (Dutch) (biblestudytools-svv)",
+        "Chinese Union Version - Traditional (biblestudytools-cuv)",
+        "Chinese Union Version - Pinyin (biblestudytools-cuvp)",
+        "Chinese Union Version - Simplified (biblestudytools-cuvs)",
+    };
+}
+
+
+// Converts e.g. "Holman Christian Standard Bible (biblestudytools-csb)" to "csb".
+// Returns an empty string_view if the input doesn't have that form.
+// The result points into the input, so keep the input alive while using it.
+static constexpr std::string_view get_bible_study_tools_resource_abbreviation (const std::string_view resource)
+{
+    const auto open = resource.rfind('(');
+    if (open == std::string_view::npos)
+        return {};
+    const auto close = resource.find(')', open);
+    if (close == std::string_view::npos)
+        return {};
+    const auto inside = resource.substr(open + 1, close - open - 1);
+    const auto hyphen = inside.find('-');
+    if (hyphen == std::string_view::npos)
+        return {};
+    return inside.substr(hyphen + 1);
+}
+static_assert(get_bible_study_tools_resource_abbreviation("Holman Christian Standard Bible (biblestudytools-csb)") == "csb");
+
+
+// Book names as used in the URLs, e.g. https://www.biblestudytools.com/csb/genesis/
+// Returns an empty string_view for IDs that have no name here.
+static constexpr std::string_view get_bible_study_tools_book_name(const book_id id) {
+    switch (id) {
+        case book_id::_genesis: return "genesis";
+        case book_id::_exodus: return "exodus";
+        case book_id::_leviticus: return "leviticus";
+        case book_id::_numbers: return "numbers";
+        case book_id::_deuteronomy: return "deuteronomy";
+        case book_id::_joshua: return "joshua";
+        case book_id::_judges: return "judges";
+        case book_id::_ruth: return "ruth";
+        case book_id::_1_samuel: return "1-samuel";
+        case book_id::_2_samuel: return "2-samuel";
+        case book_id::_1_kings: return "1-kings";
+        case book_id::_2_kings: return "2-kings";
+        case book_id::_1_chronicles: return "1-chronicles";
+        case book_id::_2_chronicles: return "2-chronicles";
+        case book_id::_ezra: return "ezra";
+        case book_id::_nehemiah: return "nehemiah";
+        case book_id::_esther: return "esther";
+        case book_id::_job: return "job";
+        case book_id::_psalms: return "psalms";
+        case book_id::_proverbs: return "proverbs";
+        case book_id::_ecclesiastes: return "ecclesiastes";
+        case book_id::_song_of_solomon: return "song-of-songs";
+        case book_id::_isaiah: return "isaiah";
+        case book_id::_jeremiah: return "jeremiah";
+        case book_id::_lamentations: return "lamentations";
+        case book_id::_ezekiel: return "ezekiel";
+        case book_id::_daniel: return "daniel";
+        case book_id::_hosea: return "hosea";
+        case book_id::_joel: return "joel";
+        case book_id::_amos: return "amos";
+        case book_id::_obadiah: return "obadiah";
+        case book_id::_jonah: return "jonah";
+        case book_id::_micah: return "micah";
+        case book_id::_nahum: return "nahum";
+        case book_id::_habakkuk: return "habakkuk";
+        case book_id::_zephaniah: return "zephaniah";
+        case book_id::_haggai: return "haggai";
+        case book_id::_zechariah: return "zechariah";
+        case book_id::_malachi: return "malachi";
+        case book_id::_matthew: return "matthew";
+        case book_id::_mark: return "mark";
+        case book_id::_luke: return "luke";
+        case book_id::_john: return "john";
+        case book_id::_acts: return "acts";
+        case book_id::_romans: return "romans";
+        case book_id::_1_corinthians: return "1-corinthians";
+        case book_id::_2_corinthians: return "2-corinthians";
+        case book_id::_galatians: return "galatians";
+        case book_id::_ephesians: return "ephesians";
+        case book_id::_philippians: return "philippians";
+        case book_id::_colossians: return "colossians";
+        case book_id::_1_thessalonians: return "1-thessalonians";
+        case book_id::_2_thessalonians: return "2-thessalonians";
+        case book_id::_1_timothy: return "1-timothy";
+        case book_id::_2_timothy: return "2-timothy";
+        case book_id::_titus: return "titus";
+        case book_id::_philemon: return "philemon";
+        case book_id::_hebrews: return "hebrews";
+        case book_id::_james: return "james";
+        case book_id::_1_peter: return "1-peter";
+        case book_id::_2_peter: return "2-peter";
+        case book_id::_1_john: return "1-john";
+        case book_id::_2_john: return "2-john";
+        case book_id::_3_john: return "3-john";
+        case book_id::_jude: return "jude";
+        case book_id::_revelation: return "revelation";
+        case book_id::_unknown:
+        case book_id::_front_matter:
+        case book_id::_back_matter:
+        case book_id::_other_material:
+        case book_id::_tobit:
+        case book_id::_judith:
+        case book_id::_esther_greek:
+        case book_id::_wisdom_of_solomon:
+        case book_id::_sirach:
+        case book_id::_baruch:
+        case book_id::_letter_of_jeremiah:
+        case book_id::_song_of_the_three_children:
+        case book_id::_susanna:
+        case book_id::_bel_and_the_dragon:
+        case book_id::_1_maccabees:
+        case book_id::_2_maccabees:
+        case book_id::_1_esdras_greek:
+        case book_id::_prayer_of_manasses:
+        case book_id::_psalm_151:
+        case book_id::_3_maccabees:
+        case book_id::_2_esdras_latin:
+        case book_id::_4_maccabees:
+        case book_id::_daniel_greek:
+        case book_id::_odes:
+        case book_id::_psalms_of_solomon:
+        case book_id::_ezra_apocalypse:
+        case book_id::_5_ezra:
+        case book_id::_6_ezra:
+        case book_id::_psalms_152_155:
+        case book_id::_2_baruch_apocalypse:
+        case book_id::_letter_of_baruch:
+        case book_id::_jubilees:
+        case book_id::_enoch:
+        case book_id::_1_meqabyan_mekabis:
+        case book_id::_2_meqabyan_mekabis:
+        case book_id::_3_meqabyan_mekabis:
+        case book_id::_reproof:
+        case book_id::_4_baruch:
+        case book_id::_letter_to_the_laodiceans:
+        case book_id::_introduction_matter:
+        case book_id::_concordance:
+        case book_id::_glossary_wordlist:
+        case book_id::_topical_index:
+        case book_id::_names_index:
+        default: return {};
+    }
+}
+
+
+std::string resource_logic_bible_study_tools_get (const std::string& resource, int book, int chapter, int verse)
+{
+    const std::string_view abbreviation = get_bible_study_tools_resource_abbreviation (resource);
+
+    const std::string_view bookname = get_bible_study_tools_book_name(static_cast<book_id>(book));
+
+    std::ostringstream link;
+    link << "https://www.biblestudytools.com/" << abbreviation << "/" << bookname << "/" << chapter << "-" << verse << ".html";
+
+    pugi::xml_document document;
+
+    // The BibleStudyTools website prevents embedding and extraction.
+    // So open them in a separate reusable window.
+    // The target has a fixed name.
+    // Later clicks reuse that window or tab rather than opening a new one each time.
+    pugi::xml_node a = document.append_child("a");
+    a.append_attribute("class").set_value("external");
+    a.append_attribute("href").set_value(std::move(link).str().c_str());
+    a.append_attribute("target").set_value(abbreviation);
+    a.text().set(resource);
+
+    std::ostringstream oss;
+    document.print(oss, "", pugi::format_raw | pugi::format_no_declaration);
+
+    return std::move(oss).str();
+}
+
+
 bool resource_logic_is_bible(const std::string& resource)
 {
     const std::vector<std::string> names = database::bibles::get_bibles();
@@ -2330,6 +2573,13 @@ bool resource_logic_is_studylight(const std::string& resource)
 bool resource_logic_is_youversion(const std::string& resource)
 {
     const std::vector<std::string> names = resource_logic_you_version_module_list_get();
+    return filter::string::in_array(resource, names);
+}
+
+
+bool resource_logic_is_bible_study_tools (const std::string& resource)
+{
+    const std::vector<std::string> names = resource_logic_bible_study_tools_module_list_get();
     return filter::string::in_array(resource, names);
 }
 

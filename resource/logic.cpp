@@ -177,7 +177,7 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
                                                    add_verse_numbers);
 #endif
 #if !HAVE_CLOUD
-        return resource_logic_client_fetch_cache_from_cloud(resource, book, chapter, verse);
+        return resource_logic_client_fetch_from_cloud_or_cache(resource, book, chapter, verse);
 #endif
     }
 
@@ -192,7 +192,7 @@ std::string resource_logic_get_html(Webserver_Request& webserver_request,
                                                     add_verse_numbers);
 #endif
 #if !HAVE_CLOUD
-        return resource_logic_client_fetch_cache_from_cloud(resource, book, chapter, verse);
+        return resource_logic_client_fetch_from_cloud_or_cache(resource, book, chapter, verse);
 #endif
     }
 
@@ -362,13 +362,13 @@ std::string resource_logic_get_verse(Webserver_Request& webserver_request, const
     }
     else if (is_remote_usfm)
     {
-        data = resource_logic_client_fetch_cache_from_cloud(resource, book, chapter, verse);
+        data = resource_logic_client_fetch_from_cloud_or_cache(resource, book, chapter, verse);
     }
     else if (is_external)
     {
 #if !HAVE_CLOUD
         // A client fetches it from the cache or from the Cloud.
-        data = resource_logic_client_fetch_cache_from_cloud(resource, book, chapter, verse);
+        data = resource_logic_client_fetch_from_cloud_or_cache(resource, book, chapter, verse);
 #else
         // The server fetches it from the web, via the http cache.
         data.append(resource_external_cloud_fetch_cache_extract(resource, book, chapter, verse));
@@ -647,10 +647,10 @@ std::string resource_logic_get_contents_for_client(const std::string& resource, 
 // or from its local cache,
 // and to update the local cache with the fetched content, if needed,
 // and to return the requested content.
-std::string resource_logic_client_fetch_cache_from_cloud(std::string resource, int book, int chapter, int verse)
+std::string resource_logic_client_fetch_from_cloud_or_cache(std::string resource, int book, int chapter, int verse)
 {
     // Whether the client should cache this resource.
-    bool cache = !filter::string::in_array(resource, client_logic_no_cache_resources_get());
+    bool cache = not filter::string::in_array(resource, client_logic_no_cache_resources_get());
 
     // Ensure that the cache for this resource exists on the client.
     if (cache && !database::cache::sql::exists(resource, book))
@@ -1376,7 +1376,7 @@ std::string resource_logic_bible_gateway_get(std::string resource, int book, int
     result = filter::string::trim(result);
 #endif
 #if !HAVE_CLOUD
-    result = resource_logic_client_fetch_cache_from_cloud(resource, book, chapter, verse);
+    result = resource_logic_client_fetch_from_cloud_or_cache(resource, book, chapter, verse);
 #endif
     return result;
 }
@@ -1486,7 +1486,7 @@ std::string resource_logic_study_light_get(std::string resource, int book, int c
 
     // It appears that the html from this website is not well-formed.
     // It cannot be loaded as an XML document without errors and missing text.
-    // Therefore the html is tidied first.
+    // Therefore, the html is tidied first.
     //  html = filter::string::fix_invalid_html_gumbo (html);
     html = filter::string::fix_invalid_html_tidy(html);
 
@@ -1533,7 +1533,7 @@ std::string resource_logic_study_light_get(std::string resource, int book, int c
 #endif
 
 #if !HAVE_CLOUD
-    result = resource_logic_client_fetch_cache_from_cloud(resource, book, chapter, verse);
+    result = resource_logic_client_fetch_from_cloud_or_cache(resource, book, chapter, verse);
 #endif
 
     return result;
@@ -1698,7 +1698,7 @@ std::string resource_logic_easy_english_bible_get(int book, int chapter, int ver
     // The client will fetch the data from the Cloud.
 #if !HAVE_CLOUD
     std::string resource = resource_logic_easy_english_bible_name();
-    return resource_logic_client_fetch_cache_from_cloud(resource, book, chapter, verse);
+    return resource_logic_client_fetch_from_cloud_or_cache(resource, book, chapter, verse);
 #endif
 
     // Now handle the Cloud part: Fetch and parse the text.
@@ -2282,7 +2282,7 @@ std::string resource_logic_you_version_get(std::string resource, int book, int c
 #endif
 
 #if !HAVE_CLOUD
-        return resource_logic_client_fetch_cache_from_cloud(resource, book, chapter, verse);
+        return resource_logic_client_fetch_from_cloud_or_cache(resource, book, chapter, verse);
 #endif
     }
     catch (const std::exception& exception)
@@ -2590,7 +2590,7 @@ std::vector<std::string> resource_logic_bible_server_module_list_get() // Todo
 
 // On bibleserver.com, Genesis is "1.Mose", Exodus is "2.Mose", and so on.
 // Returns an empty string_view for books without a mapping.
-static constexpr std::string_view resource_external_convert_book_bibleserver(const book_id book)
+[[maybe_unused]] constexpr std::string_view resource_external_convert_book_bibleserver(const book_id book)
 {
     switch (book) {
         case book_id::_genesis:         return "1.Mose";
@@ -2711,6 +2711,7 @@ static constexpr std::string_view resource_external_convert_book_bibleserver(con
 
 std::string resource_logic_bible_server_get (const std::string& resource, const int book, const int chapter, const int verse) // Todo
 {
+#if HAVE_CLOUD
     // Converts e.g. "Elberfelder Bibel (bibleserver-ELB)" to "ELB".
     // Returns an empty string_view if the pattern isn't found.
     constexpr auto extract_bibleserver_abbreviation = [] (const std::string_view name) -> std::string_view
@@ -2781,6 +2782,11 @@ std::string resource_logic_bible_server_get (const std::string& resource, const 
     }
 
     return text;
+#endif
+
+#if !HAVE_CLOUD
+    return resource_logic_client_fetch_from_cloud_or_cache(resource, book, chapter, verse);
+#endif
 }
 
 

@@ -34,7 +34,7 @@ std::string resource_logic_cloud_get_translation (Webserver_Request& webserver_r
                                                   const std::string & resource, int book, int chapter, int verse,
                                                   bool add_verse_numbers);
 std::string resource_logic_get_contents_for_client (const std::string& resource, int book, int chapter, int verse);
-std::string resource_logic_client_fetch_cache_from_cloud (std::string resource, int book, int chapter, int verse);
+std::string resource_logic_client_fetch_from_cloud_or_cache (std::string resource, int book, int chapter, int verse);
 
 std::vector <std::string> resource_logic_get_names (Webserver_Request& webserver_request, bool bibles_only);
 

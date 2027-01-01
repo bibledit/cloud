@@ -24,10 +24,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <string>
 #include <vector>
 #include <gtest/gtest.h>
+#include <database/config/general.h>
 #include <database/userresources.h>
 #include <database/usfmresources.h>
 #include <resource/external.h>
+#include <resource/youversion.h>
 #include <unittests/utilities.h>
+#include <webserver/request.h>
 
 
 TEST(database, resources)
@@ -36,6 +39,54 @@ TEST(database, resources)
     const std::vector<std::string> names = resource_external_names();
     const auto count = std::ranges::count(names, "Statenbijbel GBS");
     EXPECT_EQ(count, 1);
+}
+
+
+TEST(resource, youversion_api_key_settings)
+{
+    refresh_sandbox(true);
+
+    Webserver_Request initial_request{};
+    initial_request.get = resource_youversion_url();
+    std::string page = resource_youversion(initial_request);
+    EXPECT_TRUE(database::config::general::get_you_version_api_key().empty());
+    EXPECT_NE(page.find("Not configured"), std::string::npos);
+    EXPECT_NE(page.find("type=\"password\""), std::string::npos);
+
+    constexpr auto initial_key = "synthetic-youversion-key";
+    Webserver_Request set_request{};
+    set_request.get = resource_youversion_url();
+    set_request.is_post = true;
+    set_request.post.emplace_back("key", initial_key);
+    page = resource_youversion(set_request);
+    EXPECT_EQ(initial_key, database::config::general::get_you_version_api_key());
+    EXPECT_EQ(page.find(initial_key), std::string::npos);
+    EXPECT_NE(page.find("Configured"), std::string::npos);
+
+    constexpr auto replacement_key = "replacement-youversion-key";
+    Webserver_Request replace_request{};
+    replace_request.get = resource_youversion_url();
+    replace_request.is_post = true;
+    replace_request.post.emplace_back("key", replacement_key);
+    page = resource_youversion(replace_request);
+    EXPECT_EQ(replacement_key, database::config::general::get_you_version_api_key());
+    EXPECT_EQ(page.find(replacement_key), std::string::npos);
+
+    Webserver_Request empty_request{};
+    empty_request.get = resource_youversion_url();
+    empty_request.is_post = true;
+    empty_request.post.emplace_back("key", "");
+    page = resource_youversion(empty_request);
+    EXPECT_EQ(replacement_key, database::config::general::get_you_version_api_key());
+    EXPECT_EQ(page.find(replacement_key), std::string::npos);
+
+    Webserver_Request delete_request{};
+    delete_request.get = resource_youversion_url();
+    delete_request.is_post = true;
+    delete_request.post.emplace_back("delete_key", "1");
+    page = resource_youversion(delete_request);
+    EXPECT_TRUE(database::config::general::get_you_version_api_key().empty());
+    EXPECT_NE(page.find("Not configured"), std::string::npos);
 }
 
 

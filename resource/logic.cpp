@@ -843,8 +843,9 @@ static void throw_if_backing_youversion_off () {
     // e.g. Ezekiel. It would do 38 chapters of Ezekiel, then run into rate limiting again.
     // The same after 30 minutes. The result was that it never would complete Ezekiel.
     // Next the backoff time was set to 1 hour: Made no difference.
-    // Next the backoff time was set to 2 hours: ...
-    if (backoff_clock::now() - most_recent_rate_limit_moment < std::chrono::hours(2)) {
+    // Next the backoff time was set to 2 hours: Still the rate limit was not fully reset.
+    // Set backoff time to 4 hours: ...
+    if (backoff_clock::now() - most_recent_rate_limit_moment < std::chrono::hours(4)) {
         throw YouVersionRateLimitBackoffException();
     }
 }

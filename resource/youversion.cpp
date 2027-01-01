@@ -31,7 +31,6 @@
 #include <webserver/request.h>
 
 #include "database/config/general.h"
-#include "dialog/entry.h"
 
 
 std::string resource_youversion_url()
@@ -54,24 +53,18 @@ std::string resource_youversion(Webserver_Request& webserver_request)
     Assets_View view;
 
 
-    // API key.
-    if (webserver_request.query.contains("key"))
+    if (webserver_request.post_count("delete_key"))
     {
-        Dialog_Entry dialog_entry(
-            "youversion",
-            translate("Enter the YouVersion API key"),
-            database::config::general::get_you_version_api_key(),
-            "key",
-            {});
-        page += dialog_entry.run();
-        return page;
+        database::config::general::set_you_version_api_key({});
     }
-    if (webserver_request.post_count("key"))
+    else if (webserver_request.post_count("key"))
     {
-        database::config::general::set_you_version_api_key(webserver_request.post_get("entry"));
+        const std::string key = webserver_request.post_get("key");
+        if (!key.empty())
+            database::config::general::set_you_version_api_key(key);
     }
-    std::string key = database::config::general::get_you_version_api_key();
-    view.set_variable("key", key.empty() ? "--" : key);
+    const bool key_configured = !database::config::general::get_you_version_api_key().empty();
+    view.set_variable("key_status", key_configured ? translate("Configured") : translate("Not configured"));
 
 
     if (webserver_request.query.contains("refresh"))

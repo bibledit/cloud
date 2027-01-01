@@ -2492,8 +2492,8 @@ std::string resource_logic_bible_study_tools_get (const std::string& resource, i
     pugi::xml_node a = document.append_child("a");
     a.append_attribute("class").set_value("external");
     a.append_attribute("href").set_value(std::move(link).str().c_str());
-    a.append_attribute("target").set_value(abbreviation);
-    a.text().set(resource);
+    a.append_attribute("target").set_value(std::string(abbreviation).c_str());
+    a.text().set(resource.c_str());
 
     std::ostringstream oss;
     document.print(oss, "", pugi::format_raw | pugi::format_no_declaration);

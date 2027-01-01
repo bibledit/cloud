@@ -817,7 +817,7 @@ static void request_completed(
                 return "Unknown";
             }
         };
-        database::logs::log("Web request terminated:", termination_code_to_string(request_termination_code));
+        // Avoid irrelevant logging: database::logs::log("Web request terminated:", termination_code_to_string(request_termination_code));
     }
 }
 

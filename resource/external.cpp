@@ -34,7 +34,6 @@
 
 // Local function declarations:
 static unsigned int resource_external_count();
-static std::string bibleserver_processor(std::string directory, int book, int chapter, int verse);
 static std::string resource_external_get_statenbijbel_gbs(int book, int chapter, int verse);
 static std::string resource_external_get_statenbijbel_plus_gbs(int book, int chapter, int verse);
 static std::string resource_external_get_king_james_version_gbs(int book, int chapter, int verse);
@@ -44,11 +43,9 @@ static std::string resource_external_get_biblehub_scrivener(int book, int chapte
 static std::string resource_external_get_biblehub_westminster(int book, int chapter, int verse);
 static std::string resource_external_get_net_bible(int book, int chapter, int verse);
 static std::string resource_external_get_blue_letter_bible(int book, int chapter, int verse);
-static std::string resource_external_get_elberfelder_bibel(int book, int chapter, int verse);
 static std::string resource_external_convert_book_biblehub(int book);
 static std::string resource_external_convert_book_netbible(int book);
 static std::string resource_external_convert_book_blueletterbible(int book);
-static std::string resource_external_convert_book_bibleserver(int book);
 
 
 typedef struct
@@ -71,7 +68,10 @@ typedef struct
 
 resource_record resource_table[] =
 {
-    {"Statenbijbel GBS", "Dutch Traditional", "Dutch Traditional", BIBLE, &resource_external_get_statenbijbel_gbs},
+    {
+        "Statenbijbel GBS", "Dutch Traditional", "Dutch Traditional", BIBLE,
+        &resource_external_get_statenbijbel_gbs
+    },
     {
         "Statenbijbel Plus GBS", "Dutch Traditional", "Dutch Traditional", BIBLE,
         &resource_external_get_statenbijbel_plus_gbs
@@ -103,10 +103,6 @@ resource_record resource_table[] =
     {
         "Blue Letter Bible", filter::string::english(), filter::string::english(), ORIGINAL,
         &resource_external_get_blue_letter_bible
-    },
-    {
-        resource_external_elberfelder_bibel_name(), filter::string::english(), filter::string::english(), BIBLE,
-        &resource_external_get_elberfelder_bibel
     },
     {
         resource_logic_easy_english_bible_name(), filter::string::english(), filter::string::english(), BIBLE,
@@ -473,62 +469,6 @@ std::string gbs_plus_processor(std::string url, int book, [[maybe_unused]] int c
     }
 
     // Done.
-    return text;
-}
-
-
-// This filters Bibles from www.bibleserver.com.
-static std::string bibleserver_processor(std::string directory, int book, int chapter, int verse) // Todo out here.
-{
-    const std::string bookname = resource_external_convert_book_bibleserver(book);
-
-    const std::string url = "https://www.bibleserver.com/text/" + directory + "/" + bookname + std::to_string(chapter);
-
-    std::string error;
-    std::string text = resource_logic_web_or_cache_get(url, error);
-
-    text = filter::string::html_tidy(std::move(text));
-
-    // The canonical text starts after the second, that is, the last occurrence of "</header>".
-    for (int i{0}; i < 3; i++)
-    {
-        constexpr const std::string_view header{"</header>"};
-        const size_t pos = text.find(header);
-        if (pos == std::string::npos)
-            break;
-        text.erase(0, pos + header.length());
-    }
-
-    // Remove footnotes.
-    filter::string::replace_between(text, "<sup", "</sup>", std::string());
-
-    // Removing cross references was not done just now because it was not that simple.
-    //  filter::string::replace_between(tidy, "<a", "</a>", std::string());
-
-    // Remove some weird cruft.
-    text = filter::string::replace("<!--[-->", "", std::move(text));
-    text = filter::string::replace("<!---->", "", std::move(text));
-
-    // No new lines anymore.
-    text = filter::string::replace("\n", "", std::move(text));
-
-    // The canonical text ends at the location of this string: <footer
-    if (const size_t pos = text.find("<footer"); pos != std::string::npos)
-        text.erase(pos);
-
-    // The text having been cleaned up above, a verse starts like this: <span>1</span>
-    // So take the text between the verse marker and the next verse marker, if available.
-    const std::string start_markup = "<span>" + std::to_string(verse) + "</span>";
-    if (const size_t pos1 = text.find(start_markup); pos1 != std::string::npos)
-    {
-        text.erase(0, pos1);
-        const std::string end_markup = "<span>" + std::to_string(verse + 1) + "</span>";
-        if (const size_t pos2 = text.find(end_markup); pos2 != std::string::npos)
-        {
-            text.erase(pos2);
-        }
-    }
-
     return text;
 }
 
@@ -1147,15 +1087,6 @@ static std::string resource_external_get_blue_letter_bible(int book, int chapter
 }
 
 
-// This displays the text of the Elberfelder Bibel.
-static std::string resource_external_get_elberfelder_bibel(int book, int chapter, int verse) // This whole Elberfelder stuff goes out from here.
-{
-    // The directory on bibleserver.com
-    std::string directory = "ELB";
-    return bibleserver_processor(directory, book, chapter, verse);
-}
-
-
 // The number of available external resource scripts.
 static unsigned int resource_external_count()
 {
@@ -1508,81 +1439,6 @@ static std::string resource_external_convert_book_blueletterbible(int book)
 }
 
 
-static std::string resource_external_convert_book_bibleserver(int book) // Todo goed out.
-{
-    // On bibleserver.com, Genesis is "1.Mose", Exodus is "2.Mose", and so on.
-    std::map<int, std::string> mapping = {
-        std::pair(1, "1.Mose"),
-        std::pair(2, "2.Mose"),
-        std::pair(3, "3.Mose"),
-        std::pair(4, "4.Mose"),
-        std::pair(5, "5.Mose"),
-        std::pair(6, "Josua"),
-        std::pair(7, "Richter"),
-        std::pair(8, "Rut"),
-        std::pair(9, "1.Samuel"),
-        std::pair(10, "2.Samuel"),
-        std::pair(11, "1.Könige"),
-        std::pair(12, "2.Könige"),
-        std::pair(13, "1.Chronik"),
-        std::pair(14, "2.Chronik"),
-        std::pair(15, "Esra"),
-        std::pair(16, "Nehemia"),
-        std::pair(17, "Esther"),
-        std::pair(18, "Hiob"),
-        std::pair(19, "Psalm"),
-        std::pair(20, "Sprüche"),
-        std::pair(21, "Prediger"),
-        std::pair(22, "Hoheslied"),
-        std::pair(23, "Jesaja"),
-        std::pair(24, "Jeremia"),
-        std::pair(25, "Klagelieder"),
-        std::pair(26, "Hesekiel"),
-        std::pair(27, "Daniel"),
-        std::pair(28, "Hosea"),
-        std::pair(29, "Joel"),
-        std::pair(30, "Amos"),
-        std::pair(31, "Obadja"),
-        std::pair(32, "Jona"),
-        std::pair(33, "Micha"),
-        std::pair(34, "Nahum"),
-        std::pair(35, "Habakuk"),
-        std::pair(36, "Zefanja"),
-        std::pair(37, "Haggai"),
-        std::pair(38, "Sacharja"),
-        std::pair(39, "Maleachi"),
-        std::pair(40, "Matthäus"),
-        std::pair(41, "Markus"),
-        std::pair(42, "Lukas"),
-        std::pair(43, "Johannes"),
-        std::pair(44, "Apostelgeschichte"),
-        std::pair(45, "Römer"),
-        std::pair(46, "1.Korinther"),
-        std::pair(47, "2.Korinther"),
-        std::pair(48, "Galater"),
-        std::pair(49, "Epheser"),
-        std::pair(50, "Philipper"),
-        std::pair(51, "Kolosser"),
-        std::pair(52, "1.Thessalonicher"),
-        std::pair(53, "2.Thessalonicher"),
-        std::pair(54, "1.Timotheus"),
-        std::pair(55, "2.Timotheus"),
-        std::pair(56, "Titus"),
-        std::pair(57, "Philemon"),
-        std::pair(58, "Hebräer"),
-        std::pair(59, "Jakobus"),
-        std::pair(60, "1.Petrus"),
-        std::pair(61, "2.Petrus"),
-        std::pair(62, "1.Johannes"),
-        std::pair(63, "2.Johannes"),
-        std::pair(64, "3.Johannes"),
-        std::pair(65, "Judas"),
-        std::pair(66, "Offenbarung")
-    };
-    return mapping[book];
-}
-
-
 const char* resource_external_net_bible_name()
 {
     return "NET Bible";
@@ -1592,10 +1448,4 @@ const char* resource_external_net_bible_name()
 const char* resource_external_biblehub_interlinear_name()
 {
     return "Biblehub Interlinear";
-}
-
-
-const char* resource_external_elberfelder_bibel_name()
-{
-    return "Elberfelder Bibel";
 }

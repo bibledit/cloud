@@ -647,10 +647,10 @@ std::string resource_logic_get_contents_for_client(const std::string& resource, 
 // or from its local cache,
 // and to update the local cache with the fetched content, if needed,
 // and to return the requested content.
-std::string resource_logic_client_fetch_from_cloud_or_cache(std::string resource, int book, int chapter, int verse)
+std::string resource_logic_client_fetch_from_cloud_or_cache(const std::string& resource, int book, int chapter, int verse)
 {
     // Whether the client should cache this resource.
-    bool cache = not filter::string::in_array(resource, client_logic_no_cache_resources_get());
+    const bool cache = not filter::string::in_array(resource, client_logic_no_cache_resources_get());
 
     // Ensure that the cache for this resource exists on the client.
     if (cache && !database::cache::sql::exists(resource, book))
@@ -2521,7 +2521,7 @@ std::string resource_logic_bible_study_tools_get (const std::string& resource, i
 
 // This fixed list is generated from this page:
 // https://www.bibleserver.com/webmasters
-std::vector<std::string> resource_logic_bible_server_module_list_get() // Todo
+std::vector<std::string> resource_logic_bible_server_module_list_get()
 {
     return {
         "English Standard Version (bibleserver-ESV)",
@@ -2709,7 +2709,7 @@ std::vector<std::string> resource_logic_bible_server_module_list_get() // Todo
 }
 
 
-std::string resource_logic_bible_server_get (const std::string& resource, const int book, const int chapter, const int verse) // Todo
+std::string resource_logic_bible_server_get (const std::string& resource, const int book, const int chapter, const int verse)
 {
 #if HAVE_CLOUD
     // Converts e.g. "Elberfelder Bibel (bibleserver-ELB)" to "ELB".
